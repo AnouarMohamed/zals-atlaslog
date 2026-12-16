@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-16 — vérification de la racine et CRL initiale — Anouar
+
+- Capture complémentaire enregistrée et indexée. `openssl verify -CAfile certs/root.cert.pem certs/root.cert.pem` retourne OK.
+- Lecture de la CRL réussie. Émetteur AtlasLog Root CA GRP04, lastUpdate au 16 décembre 2026 à 20:32:29 GMT et nextUpdate au 14 juin 2027 à 20:32:29 GMT, soit 180 jours.
+- La commande de génération n'apparaît pas dans la capture. La lecture de l'émetteur et des dates ne vérifie pas la signature de la CRL.
+- Prochaines étapes, vérifier cette signature puis préparer la sauvegarde chiffrée sur un support dédié. Disponibilité du support à confirmer.
+
 ### 2026-12-16 — certificat racine créé — Anouar
 
 - Dossiers initialement créés sous `/root/root/pki/root`, puis déplacés vers `/root/pki/root`. Import de la configuration GRP04 confirmé par Anouar.

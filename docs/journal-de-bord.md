@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-16 — contrôle dans la console hors ligne — Anouar
+
+- Capture complémentaire enregistrée et indexée. `hostname` affiche `atl-rca-GRP04`, `ip -br a` montre uniquement `lo`, et `systemctl status ssh` indique que l'unité est introuvable.
+- Une première saisie `systemctl ssh` comporte une erreur corrigée dans la même capture. Elle n'affecte pas le résultat de la commande suivante.
+- Date affichée, 16 décembre 2026 à 19:45:03 UTC. Exactitude de l'heure à confirmer avant émission des certificats.
+- Prochaine étape, préparer les dossiers et la configuration de la racine avec des commandes courtes.
+
 ### 2026-12-16 — isolement de la racine — Anouar
 
 - Nom de la VM désormais `atl-rca-GRP04`. Hostname et redémarrage confirmés par les sorties terminal fournies par Anouar.

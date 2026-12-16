@@ -4,3 +4,4 @@ Chaque preuve est ajoutée ici avec sa capture ou sa sortie texte. Le relecteur 
 
 | Exigence | Niveau | Preuve (fichier) | VM ou PC | Auteur | Date | Rapport (section) | Statut |
 |---|---|---|---|---|---|---|---|
+| AN-01 (préparation) | S | [Capture de préparation](P1/AN-01-preparation_atl-rca-GRP01_20261216_anouar.png) | atl-rca-GRP01 (nom affiché) | Anouar | 2026-12-16 | P1-S1 | Contrôle assistant effectué, relecture Louki en attente. Ubuntu 24.04.3, OpenSSL 3.0.13, 3,1 Go libres sur /. Ne prouve pas les mises à jour, le redémarrage ou l'isolement réseau. |

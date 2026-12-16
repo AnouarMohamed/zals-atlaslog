@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-16 — isolement de la racine — Anouar
+
+- Nom de la VM désormais `atl-rca-GRP04`. Hostname et redémarrage confirmés par les sorties terminal fournies par Anouar.
+- Capture `P0-07-01` enregistrée et indexée. Elle montre la VM arrêtée et la liste du matériel sans carte réseau dans virt-manager. Contrôleur USB présent.
+- Relecture Louki en attente. La capture ne prouve pas la désinstallation d'OpenSSH.
+- Prochaine étape, démarrer via la console, vérifier les interfaces et l'heure avant de préparer la configuration de la racine.
+
 ### 2026-12-16 — reprise AN-01 — Anouar
 
 - Capture de préparation de la racine ajoutée dans `evidence/P1/` et indexée.

@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-16 — test de lecture de la sauvegarde réussi — Anouar
+
+- Capture enregistrée et indexée. Le déchiffrement de `rca-backup-20261216.tar.gz.enc` suivi de `tar tzf -` affiche les fichiers attendus, dont `root/private/root.key.pem`, le certificat, la CRL, la configuration et les fichiers de base de la CA.
+- Code de sortie affiché, 0. `pipefail` avait été activé pendant la préparation de la sauvegarde. Aucun secret ni contenu de clé privée affiché.
+- Test de déchiffrement et lecture validé sur cette capture, sans restauration complète ni essai après déconnexion physique du support.
+- Prochaines étapes, synchroniser et démonter le support, le détacher de la VM et le conserver séparément. Préparer la VM émettrice et un support distinct pour les échanges publics.
+
 ### 2026-12-16 — sauvegarde chiffrée en cours de validation — Anouar
 
 - Anouar a autorisé l'effacement de la clé USB. Ses sorties confirment une partition FAT32 ZALS-BACKUP, UUID 7838-73F7, et il confirme la réussite du test de copie/lecture de 32 Mo proposé. Ce test ne valide pas toute la capacité ni la fiabilité à long terme.

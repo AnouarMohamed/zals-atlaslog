@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-16 — sauvegarde chiffrée en cours de validation — Anouar
+
+- Anouar a autorisé l'effacement de la clé USB. Ses sorties confirment une partition FAT32 ZALS-BACKUP, UUID 7838-73F7, et il confirme la réussite du test de copie/lecture de 32 Mo proposé. Ce test ne valide pas toute la capacité ni la fiabilité à long terme.
+- Support attaché à la VM comme `/dev/sda1`. Capture complémentaire enregistrée, signature de la CRL vérifiée avec résultat `verify OK`.
+- Première tentative de sauvegarde échouée avec `Verify failure` et `bad password read`. Seconde tentative sans erreur visible, puis empreinte SHA-256 affichée pour `/mnt/usb/rca-backup-20261216.tar.gz.enc`.
+- La capture ne montre pas le test de déchiffrement et de lecture de l'archive. Sauvegarde non encore déclarée validée.
+- Travail enregistré sur la branche PKI depuis une copie de travail temporaire, afin de conserver le checkout utilisateur sur sa branche d'audit.
+
 ### 2026-12-16 — vérification de la racine et CRL initiale — Anouar
 
 - Capture complémentaire enregistrée et indexée. `openssl verify -CAfile certs/root.cert.pem certs/root.cert.pem` retourne OK.

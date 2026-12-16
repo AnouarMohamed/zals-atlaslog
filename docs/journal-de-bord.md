@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-16 — préparation de la configuration racine — Anouar
+
+- Anouar confirme la création des dossiers et fichiers initiaux de la CA, sans erreur signalée.
+- `pki/openssl/openssl-root.cnf` créé depuis le modèle de P1 §6.2, groupe remplacé par GRP04.
+- Pour éviter la saisie longue dans la console, préparation locale de `pki/atlaslog-pki-config.iso`, contenant uniquement cette configuration publique. Contenu de l'ISO contrôlé avec xorriso. ISO exclue de Git par les règles existantes.
+- Adaptation du transfert pour KVM, lecture par le CD-ROM virtuel sans ajout de carte réseau. Import dans la VM à confirmer. Aucune clé de CA générée à cette étape.
+
 ### 2026-12-16 — contrôle dans la console hors ligne — Anouar
 
 - Capture complémentaire enregistrée et indexée. `hostname` affiche `atl-rca-GRP04`, `ip -br a` montre uniquement `lo`, et `systemctl status ssh` indique que l'unité est introuvable.

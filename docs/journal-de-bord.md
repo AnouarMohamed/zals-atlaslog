@@ -1,5 +1,14 @@
 # Journal de bord
 
+### 2026-12-16 — certificat racine créé — Anouar
+
+- Dossiers initialement créés sous `/root/root/pki/root`, puis déplacés vers `/root/pki/root`. Import de la configuration GRP04 confirmé par Anouar.
+- Anouar confirme la génération de la clé chiffrée et la restriction de ses permissions. Aucune clé privée ni phrase de passe collectée.
+- Capture `P1-S1-01` enregistrée et indexée. Sujet et émetteur identiques, CN AtlasLog Root CA GRP04, CA:TRUE, usages critiques Certificate Sign et CRL Sign.
+- Validité affichée du 16 décembre 2026 à 20:30:29 GMT au 13 décembre 2036 à 20:30:29 GMT, soit les 3650 jours demandés.
+- Témoin de la cérémonie non communiqué, à compléter sans présumer sa présence. Relecture Louki en attente.
+- Prochaines étapes, vérification cryptographique du certificat, CRL initiale, sauvegarde chiffrée et transfert des fichiers publics.
+
 ### 2026-12-16 — préparation de la configuration racine — Anouar
 
 - Anouar confirme la création des dossiers et fichiers initiaux de la CA, sans erreur signalée.

@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-20 — certificat de l'émettrice créé sur la racine — Anouar
+
+- CSR copiée sur le disque de transfert et vérification de sa signature confirmée par les sorties fournies. Anouar confirme le détachement de l'émettrice avant attachement à la racine.
+- Sorties racine fournies, interface lo seule. Disque de transfert FAT16 UUID 3AA5-8DBD présenté comme vda dans cet invité, disque système présenté comme vdb. Utiliser l'UUID pour monter le support. Le nom cible libvirt et le nom de disque dans l'invité peuvent différer.
+- Capture des détails du certificat émettrice enregistrée et indexée. Sujet AtlasLog Issuing CA GRP04, émetteur AtlasLog Root CA GRP04, contraintes critiques CA:TRUE pathlen:0 et usages critiques Certificate Sign, CRL Sign.
+- Validité affichée du 20 décembre 2026 à 17:50:03 GMT au 19 décembre 2031 à 17:50:03 GMT, soit 1825 jours.
+- La sortie de vérification de chaîne n'est pas visible dans cette capture. P1-S1-02 reste à compléter avant de déclarer la chaîne vérifiée. Retour des certificats vers l'émettrice encore à effectuer.
+
 ### 2026-12-20 — CSR de l'émettrice et support de transfert — Anouar
 
 - Anouar confirme par sorties terminal que seule l'interface lo reste et que les dossiers CA sont initialisés sous `/root/pki/issuing` avec serial et crlnumber à 2000.

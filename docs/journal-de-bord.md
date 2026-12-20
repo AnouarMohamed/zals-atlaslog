@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — quatre refus S3 documentés dans CloudShell
+
+- Deux captures fournies par Anouar et contrôlées. Lectures anonymes GetObject et liste refusées, ACL publique bloquée par BlockPublicAcls, politique publique bloquée par BlockPublicPolicy.
+- Politique initiale enregistrée avant le test. Première commande de remise en place arrêtée sur le chemin local original.jso, puis commande corrigée avec original.json, retour à l'invite sans erreur visible. La tentative de politique publique avait elle-même été refusée.
+- Numéros de compte masqués, autres éléments des captures conservés. Deux preuves P6-S1-02 ajoutées et indexées. Relecture Zakaria en attente, remise des identifiants backup au coffre et essai Restic toujours à réaliser.
+
 ### 2026-12-20 — compléments de politiques S3 fournis par Anouar
 
 - Quatre captures de console reçues, partie TLS et partie restriction au compte pour chacun des deux buckets. Conditions et effets Deny lisibles, noms des buckets cohérents avec le rapport vérifié.

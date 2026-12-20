@@ -94,4 +94,4 @@ Après validation, Brave ouvre les propriétés et permissions des deux buckets 
 python3 cloud/capture_console.py --profile atlaslog --section s3
 ```
 
-À ce stade de préparation, les buckets ne sont pas déclarés créés. Seul un rapport réel vérifié et la revue des images permettront de compléter les preuves.
+Le relevé réel du 20 décembre à 22:07 UTC confirme la création des deux buckets et leurs paramètres de sécurité, ainsi que les permissions de svc-backup-grp04. L'exécution s'est arrêtée avant les essais de refus, le CLI get-object exigeant les arguments explicites --bucket et --key. Cet appel a été corrigé. Relancer la même commande reprend les ressources conservées dans cloud/resources.json. Les quatre essais et les captures restent à valider avant de déclarer l'étape complète.

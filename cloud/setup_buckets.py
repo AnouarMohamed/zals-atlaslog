@@ -192,8 +192,10 @@ def main():
             document.write_text("Document de test AtlasLog GRP04\n")
             cli.call("s3api", "put-object", {"Bucket": docs, "Key": key, "ContentType": "text/plain"},
                      extra=["--body", str(document)])
-            expect_denied("anonymous_object_read", "get-object", {"Bucket": docs, "Key": key},
-                          extra=[str(Path(folder)/"anonymous.txt")], unsigned=True)
+            # The CLI's streaming get-object command requires explicit flags.
+            expect_denied("anonymous_object_read", "get-object", None,
+                          extra=["--bucket", docs, "--key", key,
+                                 str(Path(folder)/"anonymous.txt")], unsigned=True)
             expect_denied("anonymous_bucket_list", "list-objects-v2", {"Bucket": docs}, unsigned=True)
             try:
                 expect_denied("public_object_acl", "put-object-acl", {"Bucket": docs, "Key": key, "ACL": "public-read"},

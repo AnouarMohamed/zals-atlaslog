@@ -1,0 +1,20 @@
+{
+  "group": "grp04",
+  "region": "eu-west-3",
+  "buckets": {
+    "backup": {
+      "name": "atlaslog-backup-grp04",
+      "region": "eu-west-3",
+      "status": "verified"
+    },
+    "documents": {
+      "name": "atlaslog-docs-grp04",
+      "region": "eu-west-3",
+      "status": "verified"
+    }
+  },
+  "backup_user": {
+    "name": "svc-backup-grp04",
+    "credential_status": "not_issued"
+  }
+}

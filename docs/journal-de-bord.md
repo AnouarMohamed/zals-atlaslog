@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — buckets créés et reprise des tests publics
+
+- Le relevé réel de 22:07 UTC confirme atlaslog-backup-grp04 et atlaslog-docs-grp04 à Paris, paramètres de sécurité relus et vérifiés pour les deux buckets. Identité svc-backup-grp04 créée avec politique limitée au backup, sans émission de clé.
+- La lecture anonyme a été arrêtée par le parseur CLI, get-object exige les arguments explicites --bucket et --key dans cette version. Aucun test de refus ni capture S3 n'a été validé lors de cette exécution.
+- Appel corrigé et arguments contrôlés avec le CLI installé contre une adresse locale sans service. La reprise conserve les buckets existants. Rapport partiel conservé et indexé, paramètres réels enregistrés dans cloud/resources.json.
+
 ### 2026-12-20 — destinataire budgétaire actif et préparation S3
 
 - Le relevé réel de 20:40 UTC confirme le contact email active après vérification du destinataire. Rapport ajouté et indexé. Réception d'une alerte de dépassement encore à confirmer.

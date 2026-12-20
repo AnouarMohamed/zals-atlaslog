@@ -73,7 +73,8 @@ def main():
     report = redact({"captured_at_utc": now.isoformat(), "profile": args.profile,
                      "region": args.region, "read_only": True, "checks": checks})
     root = Path(__file__).resolve().parents[1]
-    destination = root / "evidence" / "P6" / f"P6-00-01-audit_PC-ANOUAR_{now:%Y%m%d}_anouar.json"
+    report_kind = "audit" if identity is not None else "erreur"
+    destination = root / "evidence" / "P6" / f"P6-00-01-{report_kind}_PC-ANOUAR_{now:%Y%m%d}_anouar.json"
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     destination.chmod(0o600)

@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — règle EventBridge créée
+
+- Revue avant création contrôlée, alerte-sg-bucket-grp04, bus default, cinq événements conformes au playbook, cible SNS alertes-securite-grp04 avec matched event et rôle par défaut proposé.
+- Capture de la règle créée reçue, Enabled et motif confirmés. Comptes masqués dans les ARN avant classement et indexation. Le motif versionné correspond au motif affiché.
+- Cible après création, permissions IAM du rôle et email reçu après action de test encore à vérifier. Aucun test d'alerte déclaré réussi à ce stade.
+
 ### 2026-12-20 — abonnement email SNS confirmé
 
 - Topic alertes-securite-grp04 créé via CloudShell selon la sortie transmise. Tentative d'abonnement CLI arrêtée sur une adresse invalide, puis abonnement créé et confirmé via console et email.

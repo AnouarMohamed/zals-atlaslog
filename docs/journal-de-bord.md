@@ -1,5 +1,14 @@
 # Journal de bord
 
+### 2026-12-20 — reprise et préparation de l'émettrice — Anouar
+
+- Après récupération des nouvelles références par Anouar, intégration locale en avance rapide de main jusqu'à ebb9b05. Les anciennes branches PKI et audit client sont intégrées dans main. Suite du travail sur `feat/anouar/p1-s1-ica`.
+- L'installation précédente de l'émettrice a été interrompue par l'arrêt du PC. Anouar a supprimé puis recréé la VM via virt-manager.
+- Connexion SSH de préparation confirmée sur 192.168.122.5, MAC 52:54:00:ba:66:46. Disque 8 Go avec LVM confirmé par les sorties fournies. CPU et RAM actuels à relever.
+- Capture de préparation enregistrée et indexée. Hostname `atl-ica-GRP04`, Ubuntu affiché 24.04.5 LTS après les mises à jour, noyau 6.8.0-155-generic, OpenSSL 3.0.13 et 3,2 Go libres sur /. Changement du Boot ID confirmé après redémarrage.
+- OpenSSH utilisé temporairement à la demande d'Anouar. Retrait du service et de la carte réseau prévu avant génération de la clé de l'émettrice.
+- Configuration `pki/openssl/openssl-issuing.cnf` extraite du modèle P1 §6.3 pour GRP04. Transfert dans la VM et mise hors réseau à effectuer. Aucune clé d'émettrice générée à ce stade.
+
 ### 2026-12-16 — test de lecture de la sauvegarde réussi — Anouar
 
 - Capture enregistrée et indexée. Le déchiffrement de `rca-backup-20261216.tar.gz.enc` suivi de `tar tzf -` affiche les fichiers attendus, dont `root/private/root.key.pem`, le certificat, la CRL, la configuration et les fichiers de base de la CA.

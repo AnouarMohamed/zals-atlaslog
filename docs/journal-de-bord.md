@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — compléments de politiques S3 fournis par Anouar
+
+- Quatre captures de console reçues, partie TLS et partie restriction au compte pour chacun des deux buckets. Conditions et effets Deny lisibles, noms des buckets cohérents avec le rapport vérifié.
+- Recadrage des seules marges haute et basse, navigation S3 et noms des buckets conservés. Numéro de compte masqué dans les deux vues PrincipalAccount. Aucun réglage ni résultat remplacé. Images contrôlées et indexées.
+- La lacune des conditions de politiques est levée. Capture des quatre refus en terminal encore à effectuer pour P6-S1-02.
+
 ### 2026-12-20 — relecture des huit captures S3
 
 - Rapport réel de 22:09 UTC vérifié, deux buckets privés avec paramètres attendus et quatre essais d'accès public refusés. Aucun nouvel objet cloud créé pendant cette reprise hors nouvelle version du document fictif.

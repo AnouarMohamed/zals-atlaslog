@@ -15,7 +15,7 @@ Le rapport P6-S1-01-configuration confirme les paramètres des deux buckets et q
 
 ## Preuves encore à compléter pour S3
 
-- Captures des politiques montrant explicitement aws:SecureTransport et aws:PrincipalAccount, ainsi que leurs effets Deny. Plusieurs vues sont acceptables pour conserver la lisibilité.
+- Les captures des politiques ont été complétées par Anouar après cette première revue. Quatre vues acceptées, TLS et restriction au compte pour chacun des deux buckets. Elles montrent les conditions et leurs effets Deny. Recadrage sans redimensionnement, suppression du bandeau supérieur contenant le compte, navigation S3 et nom du bucket conservés. La valeur numérique du compte dans les deux vues PrincipalAccount est couverte par [ACCOUNT_ID]. Aucun autre texte de configuration modifié.
 - Capture P6-S1-02 des quatre commandes et de leurs refus, demandée dans le playbook. Le rapport JSON constitue une trace complémentaire et ne remplace pas cette capture.
 - Si le livrable impose exactement les sorties CloudShell de P6-S1-01, relever également les quatre get demandés. Les vues de console existantes sont des compléments, leur équivalence doit être validée par le relecteur.
 - Permissions de svc-backup-grp04 disponibles dans le rapport, sans vue console IAM dédiée dans ce lot. Remise des identifiants au coffre et essai Restic encore en attente.

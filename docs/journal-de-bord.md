@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — corrélation de l'alerte avec CloudTrail démontrée
+
+- Capture CloudShell reçue, lookup-events exécuté explicitement en eu-west-3 avec EventId a78ffed3-2e9a-4820-95a3-98fe34b29d16. Résultat PutBucketPolicy, anouar.mohamed et 23:48:05 UTC identiques à l'email.
+- Capture recadrée pour exclure le bandeau contenant le compte, sans modification des commandes ni du résultat. Chaîne action, événement, notification et réception corrélée démontrée. Relecture Louki encore en attente.
+- Identifiants de surveillance consignés dans cloud/resources.json. Captures CLI de configuration du trail et contrôle du bucket de logs encore à effectuer avant clôture documentaire de cette partie.
+
 ### 2026-12-20 — alerte de sécurité reçue dans Gmail
 
 - Email AWS Notification Message reçu après l'action de test, capture contrôlée. PutBucketPolicy, bucket atlaslog-docs-grp04, eventTime 23:48:05Z, awsRegion eu-west-3 et httpStatusCode 204 lisibles. Correspond à l'appel montré à 23:48:04 UTC, retour zéro.

@@ -38,5 +38,30 @@
     },
     "evidence_source": "User-provided AWS Console screenshots and CloudShell outputs, 2026-12-20",
     "admin_ssh_status": "closed_pending_hub_public_ip"
+  },
+  "monitoring": {
+    "trail_name": "cloud-trail-grp01",
+    "trail_bucket": "cloud-trail-logs-grp01",
+    "trail_reused": true,
+    "sns_topic_name": "alertes-securite-grp04",
+    "subscription_status": "confirmed",
+    "event_rule_name": "alerte-sg-bucket-grp04",
+    "event_bus": "default",
+    "execution_role": "Amazon_EventBridge_Invoke_Sns_790120380",
+    "test": {
+      "event_name": "PutBucketPolicy",
+      "bucket": "atlaslog-docs-grp04",
+      "event_id": "a78ffed3-2e9a-4820-95a3-98fe34b29d16",
+      "event_time_utc": "2026-12-20T23:48:05Z",
+      "event_region": "eu-west-3",
+      "email_received": true,
+      "cloudtrail_event_correlated": true
+    },
+    "evidence_source": "User-provided AWS Console, Gmail and CloudShell screenshots",
+    "remaining": [
+      "trail bucket controls review",
+      "CloudTrail configuration CLI screenshots",
+      "peer review"
+    ]
   }
 }

@@ -132,3 +132,12 @@ tags: [zals, reference, adressage]
 | Sous-réseau privé | `snet-private-{{grpnn}}`, 10.60.11.0/24 |
 | Trail | `trail-atlaslog-{{grpnn}}` |
 | Rôles IAM | `role-admin-{{grpnn}}`, `role-audit-{{grpnn}}`, `role-backup-{{grpnn}}` |
+## WireGuard `atl-vpn-GRP04` (3 instances par zone)
+
+| Zone / VLAN | Instance | Interface FW | Port UDP | Réseau tunnel | Passerelle WG | Zone locale cible | Clé publique serveur |
+|---|---|---|---|---|---|---|---|
+| Management | `atl-wg-mgmt` (`wg0`) | `WG_MGMT` | `51820` | `10.100.10.0/27` | `10.100.10.1` | `LAN` (`10.100.0.0/27`) | `E++rawsT1DsB8H9aFx0XTRaj6jSJpjqewQ4p161AkWA=` |
+| Production | `atl-wg-prod` (`wg1`) | `WG_PROD` | `51821` | `10.100.10.32/27` | `10.100.10.33` | `OPT1` (`10.100.0.32/27`) | `W/9meobiq/99sC2Ux/6/CjtxyyOzNIZREbhTD7zYcmI=` |
+| DMZ | `atl-wg-dmz` (`wg2`) | `WG_DMZ` | `51822` | `10.100.10.64/27` | `10.100.10.65` | `OPT2` (`10.100.0.64/27`) | `NBXkQ65n4of/EDldRBRn7PasyHc1bvgGQNCBjblADH4=` |
+
+Endpoint DDNS : à compléter après activation d'`os-ddclient` (et redirection UDP `51820–51822` côté box/routeur amont si `WAN` reste en RFC 1918).

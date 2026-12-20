@@ -1,0 +1,93 @@
+{
+  "captured_at_utc": "2026-12-20T19:55:21.627873+00:00",
+  "profile": "atlaslog",
+  "region": "eu-west-3",
+  "read_only": true,
+  "checks": {
+    "caller_identity": {
+      "status": "read",
+      "data": {
+        "UserId": "AIDATKB2DS6KAZMA7U3ZN",
+        "Account": "<ACCOUNT_ID>",
+        "Arn": "arn:aws:iam::<ACCOUNT_ID>:user/anouar.mohamed"
+      }
+    },
+    "account_aliases": {
+      "status": "read",
+      "data": {
+        "AccountAliases": []
+      }
+    },
+    "root_security_summary": {
+      "status": "read",
+      "data": {
+        "RootMFA": 1,
+        "RootAccessKeys": 0,
+        "Users": 3
+      }
+    },
+    "iam_usernames": {
+      "status": "read",
+      "data": [
+        "anouar-admin",
+        "anouar.mohamed",
+        "zakaria-admin"
+      ]
+    },
+    "mfa_count_anouar-admin": {
+      "status": "read",
+      "data": 1
+    },
+    "groups_anouar-admin": {
+      "status": "read",
+      "data": [
+        "Administrators"
+      ]
+    },
+    "mfa_count_anouar.mohamed": {
+      "status": "read",
+      "data": 1
+    },
+    "groups_anouar.mohamed": {
+      "status": "read",
+      "data": [
+        "grp01-admins"
+      ]
+    },
+    "atlaslog_buckets": {
+      "status": "read",
+      "data": []
+    },
+    "atlaslog_vpc": {
+      "status": "read",
+      "data": []
+    },
+    "atlaslog_trail": {
+      "status": "read",
+      "data": []
+    },
+    "budgets": {
+      "status": "read",
+      "data": [
+        {
+          "Name": "cloud-budget-grp01",
+          "Limit": {
+            "Amount": "100.0",
+            "Unit": "USD"
+          },
+          "Type": "COST",
+          "Period": "MONTHLY"
+        },
+        {
+          "Name": "gridguard-gross-usage",
+          "Limit": {
+            "Amount": "20.0",
+            "Unit": "USD"
+          },
+          "Type": "COST",
+          "Period": "MONTHLY"
+        }
+      ]
+    }
+  }
+}

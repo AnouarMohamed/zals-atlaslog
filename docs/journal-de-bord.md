@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-20 — accès IAM et relevé initial AWS
+
+- Ancien profil cloud lié à une session root expirée. Nouveau profil atlaslog connecté par Anouar avec la procédure de connexion à code, sous anouar.mohamed, région eu-west-3.
+- Rapport réel en lecture seule fourni depuis Fedora et indexé. MFA root activée, aucune clé root, une MFA utilisateur, appartenance actuelle à grp01-admins. Autres identités et budgets conservés.
+- Budgets existants cloud-budget-grp01 de 100 USD et gridguard-gross-usage de 20 USD. Absence de ressources AtlasLog ciblées dans le relevé. Le compte est partagé avec d'autres usages, aucune suppression prévue.
+- Préparation du paramétrage d'un budget dédié de 1 USD sur tout le compte, hors crédits et remboursements, avec destinataire saisi localement. Collecte des politiques IAM du groupe incluse avant toute modification ultérieure de ses accès.
+- Tests locaux avec réponses simulées réussis pour création, réexécution, mauvaise identité, refus de création et adresse invalide. Aucun appel de modification AWS réalisé par ces tests. Exécution réelle du paramétrage et captures console encore à effectuer.
+
 ### 2026-12-20 — actualisation après fetch des branches de l'équipe
 
 - Références récupérées par Anouar sur Fedora. La branche PKI distante contient désormais 93e3f3a, export du test de révocation inclus.

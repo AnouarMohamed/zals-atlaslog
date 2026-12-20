@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-20 — arborescence émettrice et préparation du test de révocation
+
+- Capture P1-S1-04 de l'émettrice enregistrée et indexée. Arborescence attendue visible sans contenu de clé privée. Arborescence racine à collecter lors de son prochain démarrage, sans imposer de la redémarrer pour cette seule capture.
+- Anouar indique avoir suivi l'arrêt et le retrait USB demandés pour la racine. Ne pas lui demander de répéter cette fermeture sans contrôler l'état.
+- Préparation de la suite AN-02 par un test de révocation indépendant des CSR serveurs des coéquipiers. Ajout d'une configuration de CSR et d'extensions dédiées au nom de test, pour éviter de donner au certificat de test les SAN du serveur web.
+- Ce test démontrera d'abord un certificat valide, puis sa révocation. La vérification du véritable certificat web encore valide prévue par P1-S1-05 reste à effectuer après son émission.
+- ISO de configuration de test créée localement, sans secrets, exclue de Git. Génération, signature et révocation du certificat de test encore à effectuer dans l'émettrice hors ligne. Actualiser sa sauvegarde après ces modifications de base CA.
+
 ### 2026-12-20 — empreintes des sauvegardes retenues
 
 - Capture SHA-256 de `rca-backup-20261220-v2.tar.gz.enc` enregistrée et indexée, associée au test de déchiffrement réussi déjà fourni.

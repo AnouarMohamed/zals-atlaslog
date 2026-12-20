@@ -1,5 +1,14 @@
 # Journal de bord
 
+### 2026-12-20 — revue des premières vues de console AWS
+
+- Trois vues réelles relevées dans Brave, tableau de bord IAM, informations d'identification de anouar.mohamed et liste des budgets. MFA root et utilisateur visibles, aucune clé pour l'utilisateur et budget AtlasLog à 1 USD dépassé à 1,71 USD.
+- Publication du premier lot différée, le numéro de compte reste partiellement visible sur la page utilisateur malgré les rectangles de masquage. Aucun de ces fichiers bruts n'est ajouté à Git.
+- Masquage corrigé pour dissimuler les identifiants et emails dans la vue de capture, avec contrôle du texte restant. Relevés limités à la fenêtre utile pour conserver une bonne lisibilité. Nouveau relevé requis avant publication.
+- Profil Brave distinct conservé localement pour les prochaines connexions, hors dépôt et réservé au propriétaire. Aucune modification AWS effectuée par le relevé de pages.
+- Bandeau Budgets signalant la vérification des nouvelles adresses. Confirmation par la documentation AWS officielle, seuls les destinataires vérifiés reçoivent les messages. Contrôle en lecture seule de l'état du contact ajouté au relevé, réception d'un message toujours distincte.
+- Le tableau de bord prouve la MFA root, pas à lui seul l'absence de clés root. Cette absence reste justifiée par le rapport API confirmé.
+
 ### 2026-12-20 — budget AtlasLog créé et relu
 
 - Résultat réel confirmé, atlaslog-budget-grp04, limite mensuelle 1 USD sur tout le compte, crédits et remboursements exclus. Notification de coût réel supérieure à 100 % et destinataire email vérifiés par relecture API.

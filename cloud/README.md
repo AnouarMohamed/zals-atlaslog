@@ -50,6 +50,10 @@ python3 cloud/capture_console.py --profile atlaslog
 
 Une fenêtre Brave distincte s'ouvre. Se connecter au compte attendu, terminer la MFA puis appuyer une fois sur Entrée dans le terminal. Les pages du tableau de bord IAM, des informations d'identification de l'utilisateur et des budgets sont ensuite ouvertes et capturées.
 
-Les images proviennent des pages AWS affichées. Les identifiants de compte et adresses électroniques détectés sont masqués lors de la capture. Aucune configuration AWS n'est modifiée par cette commande. Le profil temporaire de navigateur est conservé hors dépôt puis supprimé à la fermeture.
+Les images proviennent des pages AWS affichées. Les identifiants de compte et adresses électroniques détectés sont masqués dans la vue destinée à la capture, sans modification des paramètres du compte. Aucune configuration AWS n'est modifiée par cette commande. Un profil Brave distinct est conservé hors dépôt sous ~/.local/state/atlaslog/brave-console, avec accès limité au propriétaire, pour les prochaines connexions.
 
 Les résultats restent sous screenshots/aws, répertoire exclu de Git, avec un manifeste indiquant la nécessité d'une revue. Contrôler chaque image pour vérifier la lisibilité, les résultats attendus et l'absence de donnée sensible avant de la déplacer dans evidence/P6 et de l'indexer. Une capture de page ne vaut pas validation automatique des paramètres qu'elle doit montrer.
+
+La présence de MFA root est visible dans le tableau de bord. Le nombre nul de clés root est établi séparément par le rapport API, la recommandation sur les anciennes clés inutilisées du tableau de bord concerne l'utilisateur courant. La page de l'utilisateur montre sa MFA et ses propres clés, sans justifier à elle seule l'absence de clés root.
+
+Les nouveaux destinataires de budgets doivent vérifier leur adresse pour recevoir les alertes. Le manifeste relève l'état du contact lorsqu'il est accessible, sans assimiler l'existence d'un abonnement à la réception d'un email. Voir les [étapes de vérification des destinataires](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-email-recipients.html).

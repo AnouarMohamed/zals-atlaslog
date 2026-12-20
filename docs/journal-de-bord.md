@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-20 — CSR de l'émettrice et support de transfert — Anouar
+
+- Anouar confirme par sorties terminal que seule l'interface lo reste et que les dossiers CA sont initialisés sous `/root/pki/issuing` avec serial et crlnumber à 2000.
+- Capture de la vérification de CSR enregistrée et indexée. `Certificate request self-signature verify OK`, sujet AtlasLog Issuing CA GRP04, O Université Mundiapolis et OU 3ALI-SEC-2627.
+- Préparation d'une image brute FAT16 de 64 Mio, label ZALS-PKI, pour les échanges publics prévus dans la décision du 16 décembre. Image exclue de Git. Contient initialement les deux configurations publiques uniquement. Liste des fichiers et système de fichiers contrôlés avec mtools et fsck.fat en lecture seule.
+- Montage prévu directement sur le disque invité vdb, sans partition. Transfert effectif de la CSR et signature par la racine encore à effectuer. La sauvegarde chiffrée demeure sur sa clé USB dédiée.
+
 ### 2026-12-20 — émettrice sans réseau — Anouar
 
 - Transfert de la configuration dans `/root/pki/issuing/openssl-issuing.cnf` et lecture du CN GRP04 confirmés par Anouar.

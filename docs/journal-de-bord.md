@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-20 — export de la révocation contrôlé sur Fedora
+
+- Détachement du disque de transfert confirmé par Anouar. Import de la CSR de test, du certificat de test et de la nouvelle CRL émettrice après validation des copies temporaires.
+- CRL mise à jour, lastUpdate au 20 décembre 2026 à 18:50:04 GMT, nextUpdate au 19 janvier 2027 à 18:50:04 GMT.
+- Vérification de signature de CSR et de CRL réussie. Clés publiques CSR et certificat de test identiques. Avec la CRL exportée, test-revoke.cert.pem est rejeté avec error 23 certificate revoked et code de sortie 2 attendu.
+- Certificat émettrice contrôlé avec la CRL racine, résultat OK. Rapport texte des commandes et résultats ajouté aux preuves.
+- Aucun CSR de serveur réel encore disponible dans le dépôt. AN-02 reste ouvert pour certificats web, VPN et base de données, distribution de confiance et contrôle positif du vrai certificat web. Sauvegarde émettrice à actualiser après ces opérations.
+
 ### 2026-12-20 — certificat de test effectivement rejeté après révocation
 
 - Deux captures après révocation enregistrées et indexées. CRL émettrice, signature verify OK. Certificat test-revoke.grp04.atlaslog.local, rejet attendu error 23 at 0 depth lookup, certificate revoked.

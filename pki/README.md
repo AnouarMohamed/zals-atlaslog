@@ -8,8 +8,10 @@
 | `issued/issuing.cert.pem` | Certificat AtlasLog Issuing CA GRP04 signé par la racine |
 | `public/ca-chain.cert.pem` | Certificat émettrice suivi du certificat racine |
 | `csr/issuing.csr.pem` | Demande de signature de l'émettrice |
+| `csr/test-revoke.csr.pem` | Demande publique du certificat de test |
+| `issued/test-revoke.cert.pem` | Certificat de test révoqué, conservé pour reproduire la vérification |
 | `crl/root.crl.pem` | CRL racine, prochaine mise à jour le 14 juin 2027 à 20 h 32 min 29 s UTC |
-| `crl/issuing.crl.pem` | CRL émettrice, prochaine mise à jour le 19 janvier 2027 à 17 h 59 min 19 s UTC |
+| `crl/issuing.crl.pem` | CRL émettrice, prochaine mise à jour le 19 janvier 2027 à 18 h 50 min 04 s UTC |
 
 Les clés privées restent dans les VM hors ligne. Les sauvegardes chiffrées restent sur le support dédié et sont exclues du dépôt. Le fonctionnement des échanges publics est décrit dans [transfer/README.md](transfer/README.md).
 
@@ -27,7 +29,7 @@ Renouveler les CRL avant leurs échéances. La distribution de confiance et les 
 
 ## Sauvegardes initiales
 
-La révocation du certificat de test a été démontrée dans la VM après l'export public initial. La CRL émettrice actuellement versionnée précède cette révocation, son remplacement par la version actualisée reste à effectuer. La sauvegarde émettrice initiale précède également ce test et devra être actualisée après les opérations restantes.
+La révocation du certificat de test a été démontrée dans la VM puis reproduite sur les fichiers exportés dans le dépôt. La CRL versionnée contient désormais cette révocation. Le [rapport de révocation](../evidence/P1/P1-S1-05-export_atl-ica-GRP04_20261220_anouar.txt) consigne le rejet attendu avec error 23 et la validité du certificat émettrice. La sauvegarde émettrice initiale précède ce test et devra être actualisée après les opérations restantes. Le contrôle positif du vrai certificat web reste à effectuer.
 
 Les sauvegardes chiffrées de l'émettrice et de la racine actualisée ont passé le test de déchiffrement et de lecture de l'archive. Ceci ne constitue pas une restauration complète. Le [manifeste SHA-256](backup-checksums.sha256) contient leurs empreintes relevées dans les résultats fournis par Anouar.
 

@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-20 — actualisation après fetch des branches de l'équipe
+
+- Références récupérées par Anouar sur Fedora. La branche PKI distante contient désormais 93e3f3a, export du test de révocation inclus.
+- Main distant à 9fd8181, politique et registre de snapshots de Soufiane intégrés via PR 5. Fusion de ces changements dans la branche de travail émettrice.
+- Correction des propriétaires dans la politique selon le backlog et les VM d'Anouar, CA racine, CA émettrice et client à Anouar, DC à Soufiane, web et base de données à Zakaria.
+- Aucun CSR serveur réel trouvé dans les branches distantes récupérées. Cela ne permet pas de conclure à l'état d'installation des serveurs chez les coéquipiers. Les exemples du registre de snapshots restent des exemples à confirmer sur les hyperviseurs.
+
 ### 2026-12-20 — export de la révocation contrôlé sur Fedora
 
 - Détachement du disque de transfert confirmé par Anouar. Import de la CSR de test, du certificat de test et de la nouvelle CRL émettrice après validation des copies temporaires.

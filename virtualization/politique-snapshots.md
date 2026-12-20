@@ -35,8 +35,9 @@ secret.
 | VM | Responsable | Remarque |
 |---|---|---|
 | `atl-vpn-GRP04`, `atl-siem-GRP04`, `atl-admin-GRP04` | Louki | — |
-| `atl-dc-GRP04`, `atl-rca-GRP04`, `atl-ica-GRP04` | Soufiane | DC : restauration interdite ; CA : snapshots chiffrés sur le PC d'Anouar |
-| `atl-web-GRP04`, `atl-db-GRP04`, `atl-cli-GRP04` | Zakaria | `atl-db` contient la clé LUKS : snapshot = secret |
+| `atl-dc-GRP04` | Soufiane | DC, restauration interdite |
+| `atl-rca-GRP04`, `atl-ica-GRP04`, `atl-cli-GRP04` | Anouar | CA, snapshots chiffrés sur le PC d'Anouar |
+| `atl-web-GRP04`, `atl-db-GRP04` | Zakaria | `atl-db` contient la clé LUKS, snapshot sensible |
 | VM d'analyse BloodHound / Volatility (PC-ANOUAR) | Anouar | hors VM du labo |
 
 ## 3. Exception forensique (C12 — Volatility)

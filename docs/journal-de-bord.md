@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — détails des deux sous-réseaux AWS
+
+- Deux captures de console reçues et contrôlées, snet-public-grp04 et snet-private-grp04. CIDR, état Available, zone eu-west-3a et VPC cohérents avec les sorties de création.
+- Association publique à rtb-08b575048dff55958 et privée à rtb-0e40aa94433cf83e6 visibles dans les détails. Numéros de compte masqués avant classement, aucun réglage modifié.
+- Preuves ajoutées et indexées. Contenu des tables de routage et endpoint S3 encore à vérifier, aucune clôture globale de P6-S2 à ce stade.
+
 ### 2026-12-20 — revue de couverture des tâches d'Anouar
 
 - Résumé CLI des quatre groupes reçu en capture, contrôlé et indexé. Réunit avec les vues de console et le filtre SSH/RDP la partie de preuves collectée pour P6-S2-01, sans clôturer l'administration restreinte au hub ni la relecture Louki.

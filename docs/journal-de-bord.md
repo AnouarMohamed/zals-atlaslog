@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-20 — sauvegarde chiffrée de l'émettrice lisible — Anouar
+
+- Clé USB ZALS-BACKUP, UUID 7838-73F7, identifiée sur Fedora, démontée et attachée temporairement par USB à l'émettrice. Attachement actif uniquement, sans configuration persistante.
+- Capture de test enregistrée et indexée. Déchiffrement de `/mnt/usb/ica-backup-20261220.tar.gz.enc` suivi de lecture de l'archive réussi, code de sortie 0 et empreinte SHA-256 affichés.
+- Liste comprenant la clé privée chiffrée de l'émettrice, sa CSR, configuration, fichiers de base CA, certificats et deux CRL. Aucun contenu de clé privée ni mot de passe exposé dans la capture.
+- Contrôle limité à la lecture de l'archive déchiffrée. Restauration complète et lecture après reconnexion physique non effectuées à ce stade.
+- Prochaine étape, synchroniser, démonter et détacher la clé de l'émettrice avant de l'attacher à la racine pour sauvegarder sa base après émission.
+
 ### 2026-12-20 — export public PKI vérifié et versionné — Anouar
 
 - Synchronisation, démontage puis détachement du disque de transfert de l'émettrice confirmés par Anouar. Image rendue lisible sur Fedora, contenant uniquement les huit fichiers publics attendus.

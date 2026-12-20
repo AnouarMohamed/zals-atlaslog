@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-20 — export public PKI vérifié et versionné — Anouar
+
+- Synchronisation, démontage puis détachement du disque de transfert de l'émettrice confirmés par Anouar. Image rendue lisible sur Fedora, contenant uniquement les huit fichiers publics attendus.
+- Extraction par liste explicite de six fichiers dans pki, sans copie des configurations déjà versionnées. Aucun marqueur de clé privée trouvé dans les fichiers extraits.
+- Vérifications OpenSSL réussies sur les fichiers exportés, auto-signature racine, signature CSR, chaîne racine vers émettrice, révocation de l'émettrice contrôlée avec la CRL racine et signatures des deux CRL.
+- Clé publique de la CSR identique à celle du certificat émettrice. Fichier de chaîne comparé aux deux certificats dans l'ordre émettrice puis racine.
+- Rapport texte des contrôles ajouté à evidence/P1 et indexé. Sauvegarde de l'émettrice et nouvelle sauvegarde de la base racine après émission encore à effectuer. La validation de restauration complète reste distincte du test de lecture d'archive.
+
 ### 2026-12-20 — émettrice opérationnelle, vérifications initiales — Anouar
 
 - Certificats racine et émettrice ainsi que CRL racine copiés sur le disque de transfert depuis la racine, synchronisation et démontage confirmés dans les sorties terminal. Racine arrêtée après ces copies.

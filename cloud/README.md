@@ -2,6 +2,21 @@
 
 La préparation vise les tâches AN-03 et AN-05 à AN-08 du backlog, dans la région eu-west-3. Les modifications sont à cibler sur le compte AtlasLog identifié, en préservant les ressources des autres projets.
 
+## Livrables et état de clôture
+
+Le playbook demande des captures de console et de commandes, ainsi que des fichiers de politiques et de configuration. Les six rapports JSON de evidence/P6 sont des traces complémentaires, pas une exigence de rendu propre à chacun ni des substituts aux captures. cloud/resources.json conserve les noms des ressources pour les reprises. Les fichiers de politiques IAM, S3 et EventBridge explicitement demandés sont des configurations AWS distinctes de ces rapports.
+
+| Tâche | État vérifiable dans cette branche et points ouverts |
+|---|---|
+| AN-03, compte | MFA root et utilisateur, zéro clé root et utilisateur, budget et contact actif documentés. Groupe actuel grp01-admins, groupe GRP04 et politique de refus sans MFA non finalisés. Réception d'alerte budgétaire non démontrée. |
+| AN-05, backup | Bucket et permissions du compte technique vérifiés. Clé d'accès non émise et remise au coffre non réalisée, critère d'acceptation encore ouvert. |
+| AN-06, documents | Paramètres, politiques et quatre refus illustrés. Sorties des quatre get exigées au format CloudShell encore à relever si ce format est retenu par le relecteur. |
+| AN-07, réseau | Groupes illustrés par trois vues de console, résumé CLI et recherche SSH/RDP vide. Sous-réseaux, routes et endpoint créés selon les sorties transmises, vérifications finales et captures de routage encore à collecter. IP Louki attendue pour SSH restreint. |
+| AN-08, journalisation | CloudTrail, bucket dédié, EventBridge, SNS et test avec email reçu non réalisés dans les preuves actuelles. |
+| Fichiers de configuration P6 | Les chemins cloud/iam/deny-without-mfa.json, cloud/s3/policy-docs.json, cloud/s3/policy-backup-user.json, cloud/s3/policy-trail.json, cloud/vpc/create-vpc.sh et cloud/cloudtrail/alerte-eventbridge.json demandés par le playbook ne sont pas encore présents. À produire avec les étapes correspondantes, sans déclarer déployée une configuration seulement préparée. |
+
+La présence d'images ne clôt pas seule une tâche. Le critère fonctionnel et la relecture par le membre désigné restent nécessaires. Ce tableau concerne P6, pas la clôture des autres tâches d'Anouar.
+
 ## Relevé initial en lecture seule
 
 Depuis Fedora, utiliser le profil atlaslog connecté avec l'utilisateur IAM du projet.

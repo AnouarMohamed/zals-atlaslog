@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — revue de couverture des tâches d'Anouar
+
+- Résumé CLI des quatre groupes reçu en capture, contrôlé et indexé. Réunit avec les vues de console et le filtre SSH/RDP la partie de preuves collectée pour P6-S2-01, sans clôturer l'administration restreinte au hub ni la relecture Louki.
+- Comparaison du backlog AN-00 à AN-22 et des exigences P1/P6 au contenu de cette branche. Pas de clôture globale, certificats serveurs et confiance, préparation du client, durcissement, inventaire consolidé, rapport final et relectures restent à terminer ou à vérifier. Les challenges et bonus demandent leur propre suivi, sans les déduire de l'avancement du socle AWS.
+- Tableau P6 ajouté dans cloud/README.md, avec critères encore ouverts et fichiers de configuration demandés mais absents. Les rapports JSON de diagnostic sont identifiés comme compléments, sans les présenter comme des livrables de capture obligatoires.
+
 ### 2026-12-20 — contrôle du classement des preuves
 
 - Vérification de l'historique local evidence, aucune suppression de capture PNG relevée. Trois TXT de vérification PKI ajoutés comme journaux distincts, six JSON de relevés AWS conservés comme compléments, sans les assimiler à des captures.

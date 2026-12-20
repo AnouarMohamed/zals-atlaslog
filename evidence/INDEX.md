@@ -6,7 +6,7 @@ Les captures PNG constituent les preuves visuelles. Les rapports JSON et journau
 
 Captures encore à collecter pour le travail d'Anouar en cours, sans considérer les rapports comme substituts :
 
-- P6-S2-01, résumé CLI des quatre groupes. Vues de console et résultat du filtre SSH/RDP déjà présents.
+- P6-S2-01, résumé CLI, vues de console et résultat du filtre SSH/RDP présents. SSH restreint du groupe administration en attente de l'IP publique du hub, sans ouverture en attendant.
 - P6-S2-02, sous-réseaux et routes, vérification finale encore à capturer.
 - P6-S1-01, sorties CloudShell des quatre get demandés par le playbook. Vues de console S3 présentes, équivalence à valider par le relecteur si ces vues sont retenues.
 - P1-S1-03 et complément positif P1-S1-05, véritable certificat web attendu de l'équipe. Le certificat révoqué de test est déjà illustré.
@@ -16,6 +16,7 @@ Les preuves CloudTrail et de réception d'alerte P6-S3 restent à réaliser avec
 
 | Exigence | Niveau | Preuve (fichier) | VM ou PC | Auteur | Date | Rapport (section) | Statut |
 |---|---|---|---|---|---|---|---|
+| P6-S2-01 (résumé CLI) | S | [Règles des quatre groupes](P6/P6-S2-01-regles_cloudshell_20261220_anouar.png) | cloudshell | Anouar | 2026-12-20 | P6-S2 | VPC filtré visible dans la commande. Web port 443 et source publique, données 5432 depuis sg-0af43447bd3961552, admin et défaut sans entrée. Capture fournie par Anouar conservée sans modification, à lire avec la vue du filtre [] et les trois vues de console. Relecture Louki en attente. |
 | P6-S2-01 (console des groupes) | S | [Web HTTPS](P6/P6-S2-01-web_console-aws_20261220_anouar.png), [données PostgreSQL](P6/P6-S2-01-data_console-aws_20261220_anouar.png), [défaut sans sortie](P6/P6-S2-01-default_console-aws_20261220_anouar.png) | console-aws | Anouar | 2026-12-20 | P6-S2 | VPC filtré, web TCP 443 public, données TCP 5432 depuis le groupe web, admin et défaut sans entrée selon les compteurs. Défaut sans sortie dans sa vue dédiée. Comptes masqués, marges inférieures recadrées, règles inchangées. Résumé CLI encore à capturer, SSH admin en attente de l'IP Louki. |
 | P6-S2-01 (filtre SSH/RDP) | S | [Recherche des règles publiques 22 et 3389](P6/P6-S2-01-ssh-rdp_cloudshell_20261220_anouar.png) | cloudshell | Anouar | 2026-12-20 | P6-S2 | Commande du playbook filtrée sur vpc-03d80fbb4e8fb75d0, résultat []. À lire avec le résumé complet des règles, le filtre par FromPort ne constitue pas à lui seul un contrôle de toutes les plages de ports. Résumé CLI encore à capturer. |
 | P6-S1-02 (quatre refus) | S | [Lecture, liste et ACL](P6/P6-S1-02-lectures-acl_cloudshell_20261220_anouar.png), [politique publique et remise en place](P6/P6-S1-02-politique_cloudshell_20261220_anouar.png) | cloudshell | Anouar | 2026-12-20 | P6-S1 | Quatre AccessDenied visibles dans CloudShell eu-west-3. Lectures anonymes, ACL bloquée par BlockPublicAcls et politique publique bloquée par BlockPublicPolicy. Erreur locale original.jso conservée, puis commande original.json terminée sans erreur visible. Numéros de compte masqués uniquement. Relecture Zakaria en attente. |

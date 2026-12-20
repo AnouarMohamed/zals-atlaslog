@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — échec de lecture du backup racine actualisé
+
+- Deux tentatives de déchiffrement de `rca-backup-20261220.tar.gz.enc` fournies par Anouar échouent avec `bad decrypt`, puis erreurs gzip et tar.
+- Ce fichier reste non validé malgré la réussite de la création et le checksum affiché. Cause non établie, mot de passe différent, paramètres ou contenu altéré restent à distinguer sans présumer la cause.
+- Reprise prévue depuis les fichiers CA présents dans la VM, vers un nouveau fichier de sauvegarde avec un nouveau mot de passe enregistré. Conserver les sauvegardes précédentes et celle de l'émettrice.
+
 ### 2026-12-20 — création du backup racine actualisé — Anouar
 
 - Démontage puis détachement USB de l'émettrice confirmés avec succès. Support ensuite attaché à la racine.

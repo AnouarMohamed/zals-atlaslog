@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-20 — certificat de test valide avant révocation
+
+- Montage du CD de configuration de test confirmé par Anouar.
+- Capture avant révocation enregistrée et indexée. `openssl verify` avec la racine, l'émettrice en certificat intermédiaire, la CRL émettrice et `-crl_check` retourne `certs/test-revoke.cert.pem: OK`.
+- L'émettrice a donc émis un certificat de test et sa base a changé depuis la sauvegarde initiale. Sauvegarde à actualiser après la séquence de tests et d'émissions.
+- Étape suivante, révoquer uniquement ce certificat de test avec le motif superseded, renouveler la CRL puis constater certificate revoked. Le contrôle positif du véritable certificat web reste à faire après son émission.
+
 ### 2026-12-20 — arborescence émettrice et préparation du test de révocation
 
 - Capture P1-S1-04 de l'émettrice enregistrée et indexée. Arborescence attendue visible sans contenu de clé privée. Arborescence racine à collecter lors de son prochain démarrage, sans imposer de la redémarrer pour cette seule capture.

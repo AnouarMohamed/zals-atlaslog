@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-20 — action de test PutBucketPolicy exécutée
+
+- Capture fournie, politique du bucket documents lue dans un fichier local puis réappliquée, horodatage 23:48:04 UTC et retour zéro de l'appel PutBucketPolicy. Compte masqué avant classement.
+- Console et onglet CloudShell affichent us-east-2, aucune conclusion sur la région effective de l'événement S3 avant une recherche CloudTrail explicite en eu-west-3. Email reçu et corrélation de l'événement encore attendus. Test de bout en bout non encore déclaré réussi.
+
 ### 2026-12-20 — droits de publication du rôle EventBridge contrôlés
 
 - Politique du rôle Amazon_EventBridge_Invoke_Sns_790120380 reçue en capture, une politique attachée affichée, Allow sns:Publish sur le seul topic alertes-securite-grp04. Compte masqué avant classement.

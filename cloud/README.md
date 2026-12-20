@@ -31,6 +31,8 @@ La vue Targets reçue après création confirme le topic, le matched event et le
 
 Pour ce test, l'action prévue est une remise en place à l'identique de la politique privée du bucket documents, après lecture de sa politique courante dans CloudShell. PutBucketPolicy fait partie des opérations surveillées. Cette variante remplace l'ouverture temporaire du port 8081 du playbook, l'IP du hub n'étant pas encore connue. Elle conserve les restrictions du bucket. Horodatage, commande, réussite de l'appel, email reçu et événement CloudTrail correspondant doivent encore être collectés avant de déclarer le test réussi.
 
+La capture de test reçue confirme maintenant la lecture puis la remise en place de la politique, date -u affichant le 20 décembre à 23:48:04 UTC et code de retour zéro après PutBucketPolicy. Le navigateur et l'onglet CloudShell affichent Ohio dans cette capture. La région effective de l'événement S3 doit être vérifiée par recherche CloudTrail explicite en eu-west-3. Réception du mail et événement corrélé restent requis avant de déclarer l'alerte fonctionnelle.
+
 ## Relevé initial en lecture seule
 
 Depuis Fedora, utiliser le profil atlaslog connecté avec l'utilisateur IAM du projet.

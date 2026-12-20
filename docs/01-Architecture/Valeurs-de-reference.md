@@ -12,11 +12,11 @@ tags: [zals, reference, adressage]
 
 | Variable | Valeur | Remarque |
 |---|---|---|
-| `GRP04` | à recevoir de l'enseignant (ex. `GRP03`) | obligatoire pour toute notation (CdC §6.1) |
-| `04` | numéro seul (ex. `03`) | |
-| `grp04` | minuscules (ex. `grp03`) | pour le DNS et le cloud |
-| Nom d'équipe | `ZALS` | utilisé dans les documents, **jamais** à la place de `GRP04` |
-| Domaine AD | `grp04.atlaslog.local` | NetBIOS : `GRP04` |
+| `{{GRPnn}}` | à recevoir de l'enseignant (ex. `GRP03`) | obligatoire pour toute notation (CdC §6.1) |
+| `{{nn}}` | numéro seul (ex. `03`) | |
+| `{{grpnn}}` | minuscules (ex. `grp03`) | pour le DNS et le cloud |
+| Nom d'équipe | `ZALS` | utilisé dans les documents, **jamais** à la place de `{{GRPnn}}` |
+| Domaine AD | `{{grpnn}}.atlaslog.local` | NetBIOS : `{{GRPnn}}` |
 | DN des certificats | `O=Université Mundiapolis, OU=3ALI-SEC-2627, CN=<fqdn>` | valeur littérale du CdC §6.1 |
 | `{{DDNS_HUB}}` | nom DDNS de la box de Louki (ex. `zals-hub.duckdns.org`) | à créer en P0 |
 | `{{WAN_HUB}}` | IP locale réservée pour le WAN d'OPNsense sur la box de Louki (ex. `192.168.1.250`) | réservation DHCP sur la box |
@@ -42,16 +42,16 @@ tags: [zals, reference, adressage]
 
 | VM (= hostname) | Rôle CdC | OS | vCPU | RAM | Disque | PC hôte | Zone | Adresse | Accès réseau |
 |---|---|---|---|---|---|---|---|---|---|
-| `atl-vpn-GRP04` | atl-vpn01 (remplacé par OPNsense) | OPNsense 26.x ⚠ | 2 | 3 Go | 40 Go | Louki | toutes | .2 / .33 / .65 / .161 (/.129) | WAN Bridged + VMnet2 |
-| `atl-siem-GRP04` | atl-siem01 | Ubuntu Server 24.04 LTS | 2 (4 si possible) | 4 Go | 50 Go | Louki | MGMT | 10.100.0.3 | VMnet2 uniquement |
-| `atl-admin-GRP04` | ajout (poste d'administration) | Ubuntu 24.04 + Xfce | 2 | 2 Go | 25 Go | Louki | MGMT | 10.100.0.4 | VMnet2 uniquement |
-| `atl-dc-GRP04` | atl-dc01 | Windows Server 2022 Éval. | 2 | 4 Go | 40 Go | Soufiane | PROD | 10.100.0.34 | NAT + WireGuard |
-| `atl-web-GRP04` | atl-web01 | Ubuntu Server 24.04 LTS | 1 | 1 Go | 15 Go | Zakaria | DMZ | 10.100.0.66 | NAT + WireGuard |
-| `atl-db-GRP04` | atl-db01 | Ubuntu Server 24.04 LTS | 1 | 1 Go | 20 Go + 10 Go (LUKS) | Zakaria | DMZ | 10.100.0.67 | NAT + WireGuard |
-| `atl-cli-GRP04` | atl-cli01 (client de test) | Ubuntu 24.04 + outils de test | 1 | 2 Go | 20 Go | Anouar | EXT | 10.100.0.162 | NAT + WireGuard |
-| `atl-rca-GRP04` | ajout (AC racine) | Ubuntu Server 24.04 minimal | 1 | 512 Mo | 8 Go | Anouar | aucune | **aucune carte réseau** | — |
-| `atl-ica-GRP04` | ajout (AC émettrice) | Ubuntu Server 24.04 minimal | 1 | 512 Mo | 8 Go | Anouar | aucune | **aucune carte réseau** | — |
-| `atl-k3s-GRP04` | bonus A | Ubuntu Server 24.04 + K3s | 2 | 3 Go | 25 Go | Anouar | APP | 10.100.0.130 | NAT + WireGuard |
+| `atl-vpn-{{GRPnn}}` | atl-vpn01 (remplacé par OPNsense) | OPNsense 26.x ⚠ | 2 | 3 Go | 40 Go | Louki | toutes | .2 / .33 / .65 / .161 (/.129) | WAN Bridged + VMnet2 |
+| `atl-siem-{{GRPnn}}` | atl-siem01 | Ubuntu Server 24.04 LTS | 2 (4 si possible) | 4 Go | 50 Go | Louki | MGMT | 10.100.0.3 | VMnet2 uniquement |
+| `atl-admin-{{GRPnn}}` | ajout (poste d'administration) | Ubuntu 24.04 + Xfce | 2 | 2 Go | 25 Go | Louki | MGMT | 10.100.0.4 | VMnet2 uniquement |
+| `atl-dc-{{GRPnn}}` | atl-dc01 | Windows Server 2022 Éval. | 2 | 4 Go | 40 Go | Soufiane | PROD | 10.100.0.34 | NAT + WireGuard |
+| `atl-web-{{GRPnn}}` | atl-web01 | Ubuntu Server 24.04 LTS | 1 | 1 Go | 15 Go | Zakaria | DMZ | 10.100.0.66 | NAT + WireGuard |
+| `atl-db-{{GRPnn}}` | atl-db01 | Ubuntu Server 24.04 LTS | 1 | 1 Go | 20 Go + 10 Go (LUKS) | Zakaria | DMZ | 10.100.0.67 | NAT + WireGuard |
+| `atl-cli-{{GRPnn}}` | atl-cli01 (client de test) | Ubuntu 24.04 + outils de test | 1 | 2 Go | 20 Go | Anouar | EXT | 10.100.0.162 | NAT + WireGuard |
+| `atl-rca-{{GRPnn}}` | ajout (AC racine) | Ubuntu Server 24.04 minimal | 1 | 512 Mo | 8 Go | Anouar | aucune | **aucune carte réseau** | — |
+| `atl-ica-{{GRPnn}}` | ajout (AC émettrice) | Ubuntu Server 24.04 minimal | 1 | 512 Mo | 8 Go | Anouar | aucune | **aucune carte réseau** | — |
+| `atl-k3s-{{GRPnn}}` | bonus A | Ubuntu Server 24.04 + K3s | 2 | 3 Go | 25 Go | Anouar | APP | 10.100.0.130 | NAT + WireGuard |
 
 ## 4. Budget mémoire par PC (CdC §7.1)
 
@@ -96,16 +96,16 @@ tags: [zals, reference, adressage]
 | NTP | OPNsense | 123/udp | — | chaque VM interroge la passerelle de sa zone |
 | AD (DNS, Kerberos, LDAP) | dc | 53, 88, 389, 636, 445… | — | depuis OPNsense (Unbound) et `atl-admin` |
 
-## 7. Noms DNS internes (zone AD `grp04.atlaslog.local`)
+## 7. Noms DNS internes (zone AD `{{grpnn}}.atlaslog.local`)
 
 | Nom | Adresse |
 |---|---|
-| `atl-vpn-GRP04` | 10.100.0.2 |
-| `atl-siem-GRP04` | 10.100.0.3 |
-| `atl-admin-GRP04` | 10.100.0.4 |
-| `atl-dc-GRP04` | 10.100.0.34 |
-| `atl-web-GRP04` | 10.100.0.66 |
-| `atl-db-GRP04` | 10.100.0.67 |
+| `atl-vpn-{{GRPnn}}` | 10.100.0.2 |
+| `atl-siem-{{GRPnn}}` | 10.100.0.3 |
+| `atl-admin-{{GRPnn}}` | 10.100.0.4 |
+| `atl-dc-{{GRPnn}}` | 10.100.0.34 |
+| `atl-web-{{GRPnn}}` | 10.100.0.66 |
+| `atl-db-{{GRPnn}}` | 10.100.0.67 |
 | `www` (vue externe) | 10.100.0.161 — défini dans `/etc/hosts` de `atl-cli` uniquement (simule le DNS public) |
 
 ## 8. Comptes
@@ -124,14 +124,14 @@ tags: [zals, reference, adressage]
 | Élément | Valeur |
 |---|---|
 | Région | `eu-west-3` (Paris) |
-| Bucket documents | `atlaslog-docs-grp04` |
-| Bucket sauvegardes | `atlaslog-backup-grp04` |
-| Bucket CloudTrail | `atlaslog-trail-grp04` |
-| VPC | `vpc-atlaslog-grp04`, 10.60.0.0/16 |
-| Sous-réseau public | `snet-public-grp04`, 10.60.1.0/24 |
-| Sous-réseau privé | `snet-private-grp04`, 10.60.11.0/24 |
-| Trail | `trail-atlaslog-grp04` |
-| Rôles IAM | `role-admin-grp04`, `role-audit-grp04`, `role-backup-grp04` |
+| Bucket documents | `atlaslog-docs-{{grpnn}}` |
+| Bucket sauvegardes | `atlaslog-backup-{{grpnn}}` |
+| Bucket CloudTrail | `atlaslog-trail-{{grpnn}}` |
+| VPC | `vpc-atlaslog-{{grpnn}}`, 10.60.0.0/16 |
+| Sous-réseau public | `snet-public-{{grpnn}}`, 10.60.1.0/24 |
+| Sous-réseau privé | `snet-private-{{grpnn}}`, 10.60.11.0/24 |
+| Trail | `trail-atlaslog-{{grpnn}}` |
+| Rôles IAM | `role-admin-{{grpnn}}`, `role-audit-{{grpnn}}`, `role-backup-{{grpnn}}` |
 ## WireGuard `atl-vpn-GRP04` (3 instances par zone)
 
 | Zone / VLAN | Instance | Interface FW | Port UDP | Réseau tunnel | Passerelle WG | Zone locale cible | Clé publique serveur |

@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-20 — correction du paramétrage budgétaire et préparation des captures
+
+- La première exécution du paramétrage s'est arrêtée avant toute modification AWS, lors du chargement JSON pour list-mfa-devices.
+- Erreur reproduite avec le parseur de la version installée du CLI, la lecture de file:///dev/stdin échoue. Remplacement par des fichiers de requête temporaires privés, permissions 0600, supprimés après chaque appel.
+- Validation réussie du parseur CLI avec un fichier régulier et sans appel de service. Tests de création, réexécution et refus réalisés avec des réponses simulées, y compris suppression des fichiers temporaires et masquage des données personnelles. Budget réel encore à configurer puis vérifier.
+- Préparation d'un relevé de pages réelles IAM et budget dans Brave, après connexion et MFA du titulaire. Les images candidates restent dans screenshots/aws jusqu'à leur revue, sans les déclarer valides ou les ajouter aux preuves avant inspection. Aucune capture AWS réelle obtenue à ce stade.
+
 ### 2026-12-20 — accès IAM et relevé initial AWS
 
 - Ancien profil cloud lié à une session root expirée. Nouveau profil atlaslog connecté par Anouar avec la procédure de connexion à code, sous anouar.mohamed, région eu-west-3.

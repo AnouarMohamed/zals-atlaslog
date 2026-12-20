@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import time
 
 from audit_account import redact
@@ -37,10 +38,18 @@ def main():
 
     def call(service, operation, payload=None):
         command = base + [service, operation, "--output", "json"]
-        if payload is not None:
-            command += ["--cli-input-json", "file:///dev/stdin"]
-        result = subprocess.run(command, input=json.dumps(payload) if payload is not None else None,
-                                capture_output=True, text=True, timeout=120, env=env)
+        if payload is None:
+            result = subprocess.run(command, stdin=subprocess.DEVNULL,
+                                    capture_output=True, text=True, timeout=120, env=env)
+        else:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".json",
+                                             prefix="atlaslog-budget-") as request:
+                request.write(json.dumps(payload))
+                request.flush()
+                os.chmod(request.name, 0o600)
+                command += ["--cli-input-json", Path(request.name).as_uri()]
+                result = subprocess.run(command, stdin=subprocess.DEVNULL,
+                                        capture_output=True, text=True, timeout=120, env=env)
         if result.returncode:
             raise AWSFailure(f"{service} {operation}\n{result.stderr.strip()}")
         return json.loads(result.stdout) if result.stdout.strip() else {}

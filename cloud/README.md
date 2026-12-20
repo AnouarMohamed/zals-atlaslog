@@ -37,3 +37,17 @@ Le programme vérifie l'identité attendue et les MFA déjà présentes, lit les
 Ce budget suit 1 USD de coûts mensuels sur tout le compte, avant crédits et remboursements. Les autres projets du compte contribuent donc à ce seuil. Les budgets existants sont conservés. Une notification de coût réel est configurée lorsque le coût dépasse 100 % du montant. Le contrôle final relit le budget et son destinataire avant d'enregistrer un résultat vérifié.
 
 Une alerte ne bloque pas la facturation et sa réception peut être différée. Voir les [limites des notifications AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html). Le résultat CLI complète les captures de la véritable console, encore à collecter.
+
+## Captures de console avec Brave
+
+Une fois le budget vérifié, exécuter depuis Fedora la commande suivante avec Brave et Playwright installés.
+
+```bash
+python3 cloud/capture_console.py --profile atlaslog
+```
+
+Une fenêtre Brave distincte s'ouvre. Se connecter au compte attendu, terminer la MFA puis appuyer une fois sur Entrée dans le terminal. Les pages du tableau de bord IAM, des informations d'identification de l'utilisateur et des budgets sont ensuite ouvertes et capturées.
+
+Les images proviennent des pages AWS affichées. Les identifiants de compte et adresses électroniques détectés sont masqués lors de la capture. Aucune configuration AWS n'est modifiée par cette commande. Le profil temporaire de navigateur est conservé hors dépôt puis supprimé à la fermeture.
+
+Les résultats restent sous screenshots/aws, répertoire exclu de Git, avec un manifeste indiquant la nécessité d'une revue. Contrôler chaque image pour vérifier la lisibilité, les résultats attendus et l'absence de donnée sensible avant de la déplacer dans evidence/P6 et de l'indexer. Une capture de page ne vaut pas validation automatique des paramètres qu'elle doit montrer.

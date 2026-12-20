@@ -1,5 +1,66 @@
 # Journal de bord
 
+### 2026-12-16 — test de lecture de la sauvegarde réussi — Anouar
+
+- Capture enregistrée et indexée. Le déchiffrement de `rca-backup-20261216.tar.gz.enc` suivi de `tar tzf -` affiche les fichiers attendus, dont `root/private/root.key.pem`, le certificat, la CRL, la configuration et les fichiers de base de la CA.
+- Code de sortie affiché, 0. `pipefail` avait été activé pendant la préparation de la sauvegarde. Aucun secret ni contenu de clé privée affiché.
+- Test de déchiffrement et lecture validé sur cette capture, sans restauration complète ni essai après déconnexion physique du support.
+- Prochaines étapes, synchroniser et démonter le support, le détacher de la VM et le conserver séparément. Préparer la VM émettrice et un support distinct pour les échanges publics.
+
+### 2026-12-16 — sauvegarde chiffrée en cours de validation — Anouar
+
+- Anouar a autorisé l'effacement de la clé USB. Ses sorties confirment une partition FAT32 ZALS-BACKUP, UUID 7838-73F7, et il confirme la réussite du test de copie/lecture de 32 Mo proposé. Ce test ne valide pas toute la capacité ni la fiabilité à long terme.
+- Support attaché à la VM comme `/dev/sda1`. Capture complémentaire enregistrée, signature de la CRL vérifiée avec résultat `verify OK`.
+- Première tentative de sauvegarde échouée avec `Verify failure` et `bad password read`. Seconde tentative sans erreur visible, puis empreinte SHA-256 affichée pour `/mnt/usb/rca-backup-20261216.tar.gz.enc`.
+- La capture ne montre pas le test de déchiffrement et de lecture de l'archive. Sauvegarde non encore déclarée validée.
+- Travail enregistré sur la branche PKI depuis une copie de travail temporaire, afin de conserver le checkout utilisateur sur sa branche d'audit.
+
+### 2026-12-16 — vérification de la racine et CRL initiale — Anouar
+
+- Capture complémentaire enregistrée et indexée. `openssl verify -CAfile certs/root.cert.pem certs/root.cert.pem` retourne OK.
+- Lecture de la CRL réussie. Émetteur AtlasLog Root CA GRP04, lastUpdate au 16 décembre 2026 à 20:32:29 GMT et nextUpdate au 14 juin 2027 à 20:32:29 GMT, soit 180 jours.
+- La commande de génération n'apparaît pas dans la capture. La lecture de l'émetteur et des dates ne vérifie pas la signature de la CRL.
+- Prochaines étapes, vérifier cette signature puis préparer la sauvegarde chiffrée sur un support dédié. Disponibilité du support à confirmer.
+
+### 2026-12-16 — certificat racine créé — Anouar
+
+- Dossiers initialement créés sous `/root/root/pki/root`, puis déplacés vers `/root/pki/root`. Import de la configuration GRP04 confirmé par Anouar.
+- Anouar confirme la génération de la clé chiffrée et la restriction de ses permissions. Aucune clé privée ni phrase de passe collectée.
+- Capture `P1-S1-01` enregistrée et indexée. Sujet et émetteur identiques, CN AtlasLog Root CA GRP04, CA:TRUE, usages critiques Certificate Sign et CRL Sign.
+- Validité affichée du 16 décembre 2026 à 20:30:29 GMT au 13 décembre 2036 à 20:30:29 GMT, soit les 3650 jours demandés.
+- Témoin de la cérémonie non communiqué, à compléter sans présumer sa présence. Relecture Louki en attente.
+- Prochaines étapes, vérification cryptographique du certificat, CRL initiale, sauvegarde chiffrée et transfert des fichiers publics.
+
+### 2026-12-16 — préparation de la configuration racine — Anouar
+
+- Anouar confirme la création des dossiers et fichiers initiaux de la CA, sans erreur signalée.
+- `pki/openssl/openssl-root.cnf` créé depuis le modèle de P1 §6.2, groupe remplacé par GRP04.
+- Pour éviter la saisie longue dans la console, préparation locale de `pki/atlaslog-pki-config.iso`, contenant uniquement cette configuration publique. Contenu de l'ISO contrôlé avec xorriso. ISO exclue de Git par les règles existantes.
+- Adaptation du transfert pour KVM, lecture par le CD-ROM virtuel sans ajout de carte réseau. Import dans la VM à confirmer. Aucune clé de CA générée à cette étape.
+
+### 2026-12-16 — contrôle dans la console hors ligne — Anouar
+
+- Capture complémentaire enregistrée et indexée. `hostname` affiche `atl-rca-GRP04`, `ip -br a` montre uniquement `lo`, et `systemctl status ssh` indique que l'unité est introuvable.
+- Une première saisie `systemctl ssh` comporte une erreur corrigée dans la même capture. Elle n'affecte pas le résultat de la commande suivante.
+- Date affichée, 16 décembre 2026 à 19:45:03 UTC. Exactitude de l'heure à confirmer avant émission des certificats.
+- Prochaine étape, préparer les dossiers et la configuration de la racine avec des commandes courtes.
+
+### 2026-12-16 — isolement de la racine — Anouar
+
+- Nom de la VM désormais `atl-rca-GRP04`. Hostname et redémarrage confirmés par les sorties terminal fournies par Anouar.
+- Capture `P0-07-01` enregistrée et indexée. Elle montre la VM arrêtée et la liste du matériel sans carte réseau dans virt-manager. Contrôleur USB présent.
+- Relecture Louki en attente. La capture ne prouve pas la désinstallation d'OpenSSH.
+- Prochaine étape, démarrer via la console, vérifier les interfaces et l'heure avant de préparer la configuration de la racine.
+
+### 2026-12-16 — reprise AN-01 — Anouar
+
+- Capture de préparation de la racine ajoutée dans `evidence/P1/` et indexée.
+- Groupe confirmé par Anouar, GRP04. Utiliser GRP04 pour la suite. Conserver les anciennes captures et leurs noms tels quels. Cette capture affiche encore `atl-rca-GRP01`.
+- Capture vérifiée par l'assistant. Relecture du livrable AN-01 par Louki à effectuer.
+- Ubuntu 24.04.3 LTS, OpenSSL 3.0.13 et 3,1 Go disponibles sur la partition racine visibles. Les mises à jour et le redémarrage ne sont pas confirmés par cette capture.
+- Préparation réalisée via SSH temporaire à la demande d'Anouar, écart à l'installation sans SSH du playbook. Retirer SSH et l'interface réseau avant la génération des clés de la CA.
+- Prochaine étape, nommer la VM active pour GRP04, terminer la préparation et documenter son isolement réseau.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

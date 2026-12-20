@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-20 — chaîne racine vers émettrice vérifiée — Anouar
+
+- Capture P1-S1-02 enregistrée et indexée, liée à la capture complémentaire des détails du certificat.
+- Sur la racine, `openssl verify -CAfile certs/root.cert.pem certs/issuing.cert.pem` retourne `certs/issuing.cert.pem: OK`.
+- Vérification de la chaîne confirmée par l'assistant. Relecture Louki et nom du témoin de la cérémonie racine restent à compléter.
+- Prochaine étape, copier les certificats racine et émettrice et la CRL racine sur le disque de transfert, puis les importer dans l'émettrice. La clé privée racine reste dans sa VM.
+
 ### 2026-12-20 — certificat de l'émettrice créé sur la racine — Anouar
 
 - CSR copiée sur le disque de transfert et vérification de sa signature confirmée par les sorties fournies. Anouar confirme le détachement de l'émettrice avant attachement à la racine.

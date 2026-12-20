@@ -32,12 +32,12 @@ Chaque capture est annoncée par un encadré :
 
 > [!example] 📸 CAPTURE `P1-S3-02` — titre
 > **Quoi :** ce qui doit être visible.
-> **Fichier :** `evidence/P1/P1-S3-02_atl-dc-{{GRPnn}}_AAAAMMJJ_auteur.png`
+> **Fichier :** `evidence/P1/P1-S3-02_atl-dc-GRP04_AAAAMMJJ_auteur.png`
 > **Rapport :** section du rapport d'audit où elle sera insérée.
 
 ### Règles obligatoires (CdC §6.2)
 
-1. **Le hostname doit être visible** dans chaque capture de terminal. Les invites sont configurées en P0 pour l'afficher en clair (`zakaria.{{nom}}@atl-web-{{GRPnn}}:~$`).
+1. **Le hostname doit être visible** dans chaque capture de terminal. Les invites sont configurées en P0 pour l'afficher en clair (`zakaria.{{nom}}@atl-web-GRP04:~$`).
 2. **Lisible sans zoom** : police du terminal ≥ 14 pt, capture limitée à la fenêtre utile.
 3. **Pas de secret visible** : masquer mots de passe, clés privées, codes TOTP, clés AWS. Un secret visible = capture refaite.
 4. **Nommage** : `<ID>-<n°>_<vm>_<AAAAMMJJ>_<prenom>.png`, rangée dans `evidence/P<partie>/`.
@@ -59,7 +59,7 @@ Chaque capture est annoncée par un encadré :
 Les sorties de commandes (rapports Lynis, `openssl verify`, `nft list ruleset`…) sont aussi enregistrées en texte, à côté de la capture :
 
 ```bash
-commande | tee evidence/P2/P2-S1-01_atl-web-{{GRPnn}}_20261215_zakaria.txt
+commande | tee evidence/P2/P2-S1-01_atl-web-GRP04_20261215_zakaria.txt
 ```
 
 Le texte sert de preuve vérifiable ; la capture sert au rapport.

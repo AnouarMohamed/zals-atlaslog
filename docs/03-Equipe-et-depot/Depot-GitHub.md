@@ -36,7 +36,7 @@ zals-atlaslog/
 ├── README.md                         # présentation, membres, schéma, comment naviguer
 ├── CODEOWNERS -> .github/CODEOWNERS
 ├── vars/
-│   └── group.yml                     # GRPnn, domaine, DN, noms : source unique pour les scripts
+│   └── group.yml                     # GRP04, domaine, DN, noms : source unique pour les scripts
 ├── inventory/
 │   ├── hosts.md                      # inventaire matériel des 4 PC
 │   ├── vms.md                        # inventaire daté des VM (P4-S2)
@@ -99,7 +99,7 @@ zals-atlaslog/
 │   ├── INDEX.md                      # exigence → preuve → auteur → date → statut
 │   ├── P0/ P1/ P2/ P3/ P4/ P5/ P6/ BONUS/
 ├── tools/
-│   ├── render.sh                     # remplace {{GRPnn}} etc. à partir de vars/group.yml
+│   ├── render.sh                     # remplace GRP04 etc. à partir de vars/group.yml
 │   └── check_evidence.sh             # vérifie le nommage des preuves
 └── .github/
     ├── CODEOWNERS
@@ -343,6 +343,6 @@ Lancer `bash tools/check_evidence.sh` avant chaque jalon : le script vérifie le
 
 1. Geler `main` (tag `v1.0-depot`).
 2. Exporter le dossier d'architecture et le rapport d'audit en PDF.
-3. Archive unique `atlas-groupe-{{nn}}.zip` : les deux PDF + `evidence/` + lien du dépôt (`LIEN-DEPOT.txt`).
-4. Vérifier l'absence de secret dans l'archive (`gitleaks dir --redact --no-banner atlas-groupe-{{nn}}/`).
+3. Archive unique `atlas-groupe-04.zip` : les deux PDF + `evidence/` + lien du dépôt (`LIEN-DEPOT.txt`).
+4. Vérifier l'absence de secret dans l'archive (`gitleaks dir --redact --no-banner atlas-groupe-04/`).
 5. Cloud : supprimer ou couper toute ressource facturable (checklist dans `cloud/README.md`).

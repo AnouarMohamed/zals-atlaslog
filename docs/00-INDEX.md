@@ -6,7 +6,7 @@ statut: architecture validée par le groupe, en attente de validation enseignant
 tags: [zals, atlaslog, index]
 ---
 
-# Projet AtlasLog — Groupe ZALS (identifiant officiel : `{{GRPnn}}`)
+# Projet AtlasLog — Groupe ZALS (identifiant officiel : `GRP04`)
 
 > [!important] Comment lire ce coffre
 > 1. Lire d'abord [Valeurs-de-reference](01-Architecture/Valeurs-de-reference.md) : c'est la **source unique** de toutes les adresses, noms, ports et tailles. Si une valeur diffère ailleurs, c'est la fiche de référence qui a raison.
@@ -17,10 +17,10 @@ tags: [zals, atlaslog, index]
 
 | Membre | Rôle principal | PC (RAM) | VM hébergées |
 |---|---|---|---|
-| Soufiane | Identité (AD, GPO, PingCastle, BloodHound, Kerberoasting) | 32 Go | `atl-dc-{{GRPnn}}` |
-| Louki | Réseau (OPNsense, WireGuard, NAT, Suricata) et SIEM | 16 Go | `atl-vpn-{{GRPnn}}`, `atl-siem-{{GRPnn}}`, `atl-admin-{{GRPnn}}` |
-| Zakaria | Web, PostgreSQL, données (LUKS, bcrypt, sauvegardes) | 8 Go | `atl-web-{{GRPnn}}`, `atl-db-{{GRPnn}}` |
-| Anouar | PKI, tests, Cloud AWS, K3s, Volatility | 32 Go | `atl-cli-{{GRPnn}}`, `atl-rca-{{GRPnn}}`, `atl-ica-{{GRPnn}}`, `atl-k3s-{{GRPnn}}` (bonus) |
+| Soufiane | Identité (AD, GPO, PingCastle, BloodHound, Kerberoasting) | 32 Go | `atl-dc-GRP04` |
+| Louki | Réseau (OPNsense, WireGuard, NAT, Suricata) et SIEM | 16 Go | `atl-vpn-GRP04`, `atl-siem-GRP04`, `atl-admin-GRP04` |
+| Zakaria | Web, PostgreSQL, données (LUKS, bcrypt, sauvegardes) | 8 Go | `atl-web-GRP04`, `atl-db-GRP04` |
+| Anouar | PKI, tests, Cloud AWS, K3s, Volatility | 32 Go | `atl-cli-GRP04`, `atl-rca-GRP04`, `atl-ica-GRP04`, `atl-k3s-GRP04` (bonus) |
 
 ## Documents
 
@@ -66,5 +66,5 @@ tags: [zals, atlaslog, index]
 
 > [!note] Légende utilisée partout
 > - ⚠ **À VÉRIFIER** : valeur ou chemin d'interface qui dépend de la version installée. Vérifiez sur votre écran avant d'appliquer et corrigez la page si besoin (commit `docs:`).
-> - `{{GRPnn}}` : identifiant fourni par l'enseignant (ex. `GRP03`). `{{nn}}` : son numéro seul (ex. `03`). `{{grpnn}}` : en minuscules (ex. `grp03`).
+> - `GRP04` : identifiant fourni par l'enseignant (ex. `GRP03`). `04` : son numéro seul (ex. `03`). `grp04` : en minuscules (ex. `grp03`).
 > - `<VAULT:nom>` : secret rangé dans le coffre KeePassXC, **jamais** écrit dans le dépôt.

@@ -38,7 +38,7 @@ Test : abaisser temporairement le seuil d'alerte à un montant déjà atteint (e
 
 ### SCP ⚠
 
-Une SCP ne s'applique **pas** au compte de gestion d'une organisation. Il faut donc : créer l'organisation (`aws organizations create-organization`), créer un **compte membre** `atlaslog-workload-{{grpnn}}`, et y attacher la SCP. ⚠ À VÉRIFIER : disponibilité d'AWS Organizations sur un compte en « Free Plan ».
+Une SCP ne s'applique **pas** au compte de gestion d'une organisation. Il faut donc : créer l'organisation (`aws organizations create-organization`), créer un **compte membre** `atlaslog-workload-grp04`, et y attacher la SCP. ⚠ À VÉRIFIER : disponibilité d'AWS Organizations sur un compte en « Free Plan ».
 
 `cloud/scp/deny-cloudtrail-stop-and-regions.json` :
 
@@ -172,7 +172,7 @@ ssl_trusted_certificate /etc/nginx/tls/ca-chain.cert.pem;
 
 ```bash
 # [atl-cli] — preuve exigée
-openssl s_client -connect www.{{grpnn}}.atlaslog.local:443 -status -servername www.{{grpnn}}.atlaslog.local </dev/null 2>/dev/null \
+openssl s_client -connect www.grp04.atlaslog.local:443 -status -servername www.grp04.atlaslog.local </dev/null 2>/dev/null \
   | sed -n '/OCSP response:/,/====/p' | egrep "OCSP Response Status|Cert Status|Next Update"
 #   attendu : successful ; Cert Status: good
 ```
@@ -216,8 +216,8 @@ Côté atl-db : 3e dépôt restic `s3:https://s3.eu-west-3.amazonaws.com/$BI/res
 
 ```bash
 # [atl-db] — avec les identifiants de svc-backup
-aws s3api list-object-versions --bucket atlaslog-immutable-{{grpnn}} --prefix restic/ --max-items 1 --query 'Versions[0].[Key,VersionId]'
-aws s3api delete-object --bucket atlaslog-immutable-{{grpnn}} --key <Key> --version-id <VersionId>
+aws s3api list-object-versions --bucket atlaslog-immutable-grp04 --prefix restic/ --max-items 1 --query 'Versions[0].[Key,VersionId]'
+aws s3api delete-object --bucket atlaslog-immutable-grp04 --key <Key> --version-id <VersionId>
 #   attendu : AccessDenied (rétention active + droits absents)
 ```
 
@@ -247,13 +247,13 @@ aws s3api delete-object --bucket atlaslog-immutable-{{grpnn}} --key <Key> --vers
 
 | | |
 |---|---|
-| **VM** | `atl-k3s-{{GRPnn}}`, PC d'Anouar, zone APP, 10.100.0.130 (instance `wg-app`, port 51824) |
+| **VM** | `atl-k3s-GRP04`, PC d'Anouar, zone APP, 10.100.0.130 (instance `wg-app`, port 51824) |
 | **Prérequis** | instance `wg-app` + interface `WG_APP` + règles F26/F27 dans OPNsense ; certificat `atl-k3s` émis par la PKI |
 
 ### 1. Installation
 
 ```bash
-# [atl-k3s-{{GRPnn}}] root — tunnel wg-app actif, sysctl ip_forward=1 (voir P2)
+# [atl-k3s-GRP04] root — tunnel wg-app actif, sysctl ip_forward=1 (voir P2)
 curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--secrets-encryption --write-kubeconfig-mode 600 --disable servicelb" sh -
 kubectl get nodes -o wide
 k3s secrets-encrypt status          # Encryption Status: Enabled
@@ -371,7 +371,7 @@ kubectl -n atlasapp get pods,svc,networkpolicy
 
 Publication : OPNsense port forward `WG_EXT 10.100.0.161:8444 → 10.100.0.130:30500` (F27). ⚠ L'application est servie en HTTP dans le cluster : pour un HTTPS de bout en bout, ajouter un Ingress Traefik avec le certificat `atl-k3s` (secret TLS).
 
-**Tests** : ⚠ l'image doit contenir le certificat racine de la PKI (ajouter `COPY root.cert.pem /usr/local/share/ca-certificates/atlaslog-root.crt` puis `RUN update-ca-certificates` dans le Dockerfile, avant `USER`) pour que `verify-full` fonctionne ; `kubectl -n atlasapp exec deploy/atlasapp -- id` (uid 10001) ; un pod de test sans label ne peut joindre ni la base ni Internet ; `curl http://www.{{grpnn}}.atlaslog.local:8444/` depuis atl-cli fonctionne.
+**Tests** : ⚠ l'image doit contenir le certificat racine de la PKI (ajouter `COPY root.cert.pem /usr/local/share/ca-certificates/atlaslog-root.crt` puis `RUN update-ca-certificates` dans le Dockerfile, avant `USER`) pour que `verify-full` fonctionne ; `kubectl -n atlasapp exec deploy/atlasapp -- id` (uid 10001) ; un pod de test sans label ne peut joindre ni la base ni Internet ; `curl http://www.grp04.atlaslog.local:8444/` depuis atl-cli fonctionne.
 
 > [!example] 📸 CAPTURE `BA-01` à `BA-03` — Objets du namespace ; tests NetworkPolicy ; application publiée
 

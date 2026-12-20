@@ -5,7 +5,7 @@ Dépôt de travail du groupe ZALS pour le projet intégrateur de sécurité des 
 ## Par où commencer
 
 1. Lire le [cahier des charges](docs/cahier_de_charges_projet_integrateur.pdf), puis l’[index du projet](docs/00-INDEX.md).
-2. Utiliser les [valeurs de référence](docs/01-Architecture/Valeurs-de-reference.md) pour les noms, adresses, ports et tailles. `{{GRPnn}}` sera remplacé après réception de l’identifiant officiel.
+2. Utiliser les [valeurs de référence](docs/01-Architecture/Valeurs-de-reference.md) pour les noms, adresses, ports et tailles. `GRP04` sera remplacé après réception de l’identifiant officiel.
 3. Lire les [conventions de captures et de commits](docs/02-Playbook/Conventions-captures-commits.md) avant de commencer une tâche.
 4. Consulter les [tâches par membre](docs/03-Equipe-et-depot/Taches-par-membre.md), puis suivre le playbook dans l’ordre.
 

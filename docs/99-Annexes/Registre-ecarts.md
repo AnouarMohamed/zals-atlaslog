@@ -19,7 +19,7 @@ tags: [zals, ecarts, validation]
 | E-05 | §9.3 : /27 attribué par poste de membre | /27 attribué par **zone de sécurité** (MGMT, PROD, DMZ, EXT, APP) | Le CdC précise que le plan s'applique « indépendamment du poste hôte » ; les adresses imposées (.2, .3, .34, .66, .67) sont conservées | ☐ |
 | E-06 | §4.4 P4-S1 : réseaux virtuels distincts sur l'hyperviseur | Zones réalisées par **une instance WireGuard = une interface OPNsense** par zone (+ VMnet2 Host-only pour MGMT) | Les VM sont réparties sur 4 PC (mode à distance §9.2) : un VMnet n'existe que sur un PC | ☐ |
 | E-07 | §3.2 : liste des VM | VM ajoutées : `atl-admin` (poste d'administration MGMT), `atl-rca` et `atl-ica` (PKI hors ligne), `atl-cli` (client de test, prévu comme optionnel) | Séparation des rôles d'administration, AC racine réellement hors ligne | ☐ |
-| E-08 | §4.1 P1-S1 : « certificats… pour le VPN » | WireGuard n'utilise pas de certificats X.509. Le certificat « VPN » est celui de l'**interface d'administration d'OPNsense** (`atl-vpn-{{GRPnn}}`) | Seule lecture techniquement possible avec WireGuard | ☐ |
+| E-08 | §4.1 P1-S1 : « certificats… pour le VPN » | WireGuard n'utilise pas de certificats X.509. Le certificat « VPN » est celui de l'**interface d'administration d'OPNsense** (`atl-vpn-GRP04`) | Seule lecture techniquement possible avec WireGuard | ☐ |
 | E-09 | §4.1 P1-S5 : matrice appliquée par pare-feu local | Appliquée **deux fois** : OPNsense (central) **et** nftables/ufw sur chaque VM Linux + pare-feu Windows sur le DC | Conforme à la lettre, renforcé par le filtrage central | ☐ (information) |
 | E-10 | Décision du groupe : web → DB en L2 direct | Le flux web → DB **passe par OPNsense** (`wg-dmz`) | Chaque VM est un peer WireGuard : pas de L2 entre VM. Le flux est filtré, journalisé et visible par Suricata | ☐ (information) |
 | E-11 | §8 : Debian ou Ubuntu | **Ubuntu Server 24.04 LTS** pour toutes les VM Linux | Benchmarks CIS et politiques SCA de Wazuh disponibles, AppArmor actif par défaut | ☐ (information) |
@@ -29,7 +29,7 @@ tags: [zals, ecarts, validation]
 
 ## 2. Questions à l'enseignant (par ordre de priorité)
 
-1. Quel est notre identifiant `GRPnn` ?
+1. Quel est notre identifiant `GRP04` ?
 2. Validez-vous les écarts E-02 à E-08 et E-13 ?
 3. P4-S1 : l'isolation MGMT / PROD est-elle acceptée si le flux de journaux **tcp/1514 vers le SIEM uniquement** est autorisé de PROD vers MGMT (tout le reste, dont le ping, étant refusé et journalisé) ?
 4. La redirection 80 → 443 est-elle validée si elle est constatée sur l'adresse publiée (ports internes 8080 / 8443) ?

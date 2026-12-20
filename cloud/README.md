@@ -12,10 +12,18 @@ Le playbook demande des captures de console et de commandes, ainsi que des fichi
 | AN-05, backup | Bucket et permissions du compte technique vérifiés. Clé d'accès non émise et remise au coffre non réalisée, critère d'acceptation encore ouvert. |
 | AN-06, documents | Paramètres, politiques et quatre refus illustrés. Sorties des quatre get exigées au format CloudShell encore à relever si ce format est retenu par le relecteur. |
 | AN-07, réseau | Groupes illustrés par trois vues de console, résumé CLI et recherche SSH/RDP vide. Deux sous-réseaux et leurs tables capturés, route Internet uniquement dans la table publique, endpoint privé S3 Gateway Available confirmé. Relecture Louki et IP du hub pour SSH restreint encore attendues. Identifiants conservés dans cloud/resources.json. |
-| AN-08, journalisation | CloudTrail, bucket dédié, EventBridge, SNS et test avec email reçu non réalisés dans les preuves actuelles. |
+| AN-08, journalisation | Trail existant cloud-trail-grp01 actif, multi-régions, validation des fichiers activée, tous les événements de gestion en lecture/écriture selon les sorties fournies. Vue de console classée. Réutilisation sous son nom existant documentée ci-dessous. Contrôle du bucket, captures CLI, EventBridge/SNS et test avec email reçu encore à compléter. |
 | Fichiers de configuration P6 | Les chemins cloud/iam/deny-without-mfa.json, cloud/s3/policy-docs.json, cloud/s3/policy-backup-user.json, cloud/s3/policy-trail.json, cloud/vpc/create-vpc.sh et cloud/cloudtrail/alerte-eventbridge.json demandés par le playbook ne sont pas encore présents. À produire avec les étapes correspondantes, sans déclarer déployée une configuration seulement préparée. |
 
 La présence d'images ne clôt pas seule une tâche. Le critère fonctionnel et la relecture par le membre désigné restent nécessaires. Ce tableau concerne P6, pas la clôture des autres tâches d'Anouar.
+
+## Trail existant retenu pour la suite
+
+Le compte contient déjà cloud-trail-grp01 à Paris, avec stockage dans cloud-trail-logs-grp01. Les sorties transmises par Anouar montrent IsLogging true, IsMultiRegionTrail true, LogFileValidationEnabled true, ReadWriteType All et IncludeManagementEvents true, sans données objet sélectionnées. La capture de console confirme le trail actif et les validations. Aucun nouveau trail ni changement de sa configuration n'a été effectué pendant ces contrôles.
+
+Pour la suite GRP04, ce trail existant est réutilisé sous son nom d'origine. Écart à la création de trail-atlaslog-grp04 du playbook, à relire par Louki. Un trail à événements de gestion du compte n'est pas limité aux ressources du groupe désigné dans son nom. Ce choix évite de créer une collecte en double, dont les livraisons supplémentaires peuvent être facturées, selon les [coûts des trails CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trail-manage-costs.html).
+
+Le champ SNS notification delivery du trail concerne les livraisons de fichiers de logs. Son état Disabled ne constitue pas une preuve de l'état de la future alerte EventBridge/SNS. Cette alerte de sécurité reste à configurer et tester séparément, avec une preuve d'email reçu. La protection du bucket de logs reste à contrôler avant de clôturer cette partie.
 
 ## Relevé initial en lecture seule
 

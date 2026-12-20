@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — trail CloudTrail préexistant identifié
+
+- Relevé CloudShell transmis, un trail cloud-trail-grp01, Paris, multi-régions. Statut IsLogging true avec livraison récente, validation des fichiers true et sélecteurs All avec événements de gestion inclus.
+- Vue de console reçue et classée après masquage du compte dans l'ARN et le chemin de stockage. Logging, multi-régions et validation visibles, bucket cloud-trail-logs-grp01 conservé.
+- Réutilisation du trail existant documentée pour éviter une seconde collecte. Écart de nom au playbook à relire par Louki. Contrôle du bucket, captures CLI et alerte EventBridge/SNS testée encore à réaliser. Aucun trail créé ni modifié pendant cette étape.
+
 ### 2026-12-20 — endpoint S3 confirmé dans la console
 
 - Capture de vpce-0ed0bf2a99b177f4a reçue et indexée sans modification, type Gateway, état Available, service com.amazonaws.eu-west-3.s3 et VPC GRP04 visibles. La capture précédente de la table privée montre sa route vers cet endpoint.

@@ -23,4 +23,10 @@ Pour répéter la vérification de chaîne depuis la racine du dépôt, exécute
 openssl verify -CAfile pki/public/root.cert.pem -crl_check -CRLfile pki/crl/root.crl.pem pki/issued/issuing.cert.pem
 ```
 
-Renouveler les CRL avant leurs échéances. La distribution de confiance et les certificats de serveurs relèvent de la suite AN-02. Avant clôture de la préparation, effectuer la sauvegarde chiffrée de l'émettrice et actualiser celle de la racine après émission, puis obtenir la relecture de Louki.
+Renouveler les CRL avant leurs échéances. La distribution de confiance et les certificats de serveurs relèvent de la suite AN-02.
+
+## Sauvegardes initiales
+
+Les sauvegardes chiffrées de l'émettrice et de la racine actualisée ont passé le test de déchiffrement et de lecture de l'archive. Ceci ne constitue pas une restauration complète. Le [manifeste SHA-256](backup-checksums.sha256) contient leurs empreintes relevées dans les résultats fournis par Anouar.
+
+Retenir `rca-backup-20261220-v2.tar.gz.enc` pour la racine. Le fichier du même jour sans suffixe v2 a échoué à la lecture et reste non validé. Les archives demeurent sur ZALS-BACKUP, hors Git. Mettre les sauvegardes à jour après les opérations modifiant la base CA. Les captures d'arborescence et la relecture de Louki restent à compléter pour la clôture.

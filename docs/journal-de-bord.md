@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-20 — empreintes des sauvegardes retenues
+
+- Capture SHA-256 de `rca-backup-20261220-v2.tar.gz.enc` enregistrée et indexée, associée au test de déchiffrement réussi déjà fourni.
+- Manifeste public `pki/backup-checksums.sha256` créé avec les empreintes finales racine v2 et émettrice, relevées dans les sorties et captures fournies. Le fichier racine sans suffixe v2, dont le test a échoué, n'y figure pas.
+- Aucun fichier de sauvegarde ni secret ajouté au dépôt. Arrêt de la racine, démontage et retrait physique du support demandés, confirmation de fin encore à recevoir.
+- Éléments de clôture restants, captures d'arborescence P1-S1-04, relevé CPU/RAM/snapshots, relecture Louki et témoin de la cérémonie racine. Suite technique AN-02, certificats serveurs, confiance et révocation testée.
+
 ### 2026-12-20 — backup racine actualisé v2 lisible — Anouar
 
 - Nouvelle sauvegarde créée sous `/mnt/usb/rca-backup-20261220-v2.tar.gz.enc`, avec un nouveau mot de passe conservé par Anouar. Aucun ancien fichier remplacé.

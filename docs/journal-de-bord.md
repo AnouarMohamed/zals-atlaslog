@@ -1,76 +1,12 @@
 # Journal de bord
 
-### 2026-12-20 — quatre refus S3 documentés dans CloudShell
+### 2026-12-20 — revue des preuves OPNsense de la PR 7
 
-- Deux captures fournies par Anouar et contrôlées. Lectures anonymes GetObject et liste refusées, ACL publique bloquée par BlockPublicAcls, politique publique bloquée par BlockPublicPolicy.
-- Politique initiale enregistrée avant le test. Première commande de remise en place arrêtée sur le chemin local original.jso, puis commande corrigée avec original.json, retour à l'invite sans erreur visible. La tentative de politique publique avait elle-même été refusée.
-- Numéros de compte masqués, autres éléments des captures conservés. Deux preuves P6-S1-02 ajoutées et indexées. Relecture Zakaria en attente, remise des identifiants backup au coffre et essai Restic toujours à réaliser.
-
-### 2026-12-20 — compléments de politiques S3 fournis par Anouar
-
-- Quatre captures de console reçues, partie TLS et partie restriction au compte pour chacun des deux buckets. Conditions et effets Deny lisibles, noms des buckets cohérents avec le rapport vérifié.
-- Recadrage des seules marges haute et basse, navigation S3 et noms des buckets conservés. Numéro de compte masqué dans les deux vues PrincipalAccount. Aucun réglage ni résultat remplacé. Images contrôlées et indexées.
-- La lacune des conditions de politiques est levée. Capture des quatre refus en terminal encore à effectuer pour P6-S1-02.
-
-### 2026-12-20 — relecture des huit captures S3
-
-- Rapport réel de 22:09 UTC vérifié, deux buckets privés avec paramètres attendus et quatre essais d'accès public refusés. Aucun nouvel objet cloud créé pendant cette reprise hors nouvelle version du document fictif.
-- Huit captures consultées individuellement. Six acceptées et indexées, versioning, chiffrement et blocage public pour chacun des deux buckets. Identifiants masqués et valeurs utiles lisibles.
-- Deux captures de politique non classées comme preuves, les conditions sont tronquées. Vues complètes TLS et compte à reprendre. Capture des quatre refus et éventuelles sorties CloudShell exactes demandées par le playbook encore à collecter.
-- Revue détaillée enregistrée, remise de la clé backup au coffre et test Restic toujours en attente.
-
-### 2026-12-20 — buckets créés et reprise des tests publics
-
-- Le relevé réel de 22:07 UTC confirme atlaslog-backup-grp04 et atlaslog-docs-grp04 à Paris, paramètres de sécurité relus et vérifiés pour les deux buckets. Identité svc-backup-grp04 créée avec politique limitée au backup, sans émission de clé.
-- La lecture anonyme a été arrêtée par le parseur CLI, get-object exige les arguments explicites --bucket et --key dans cette version. Aucun test de refus ni capture S3 n'a été validé lors de cette exécution.
-- Appel corrigé et arguments contrôlés avec le CLI installé contre une adresse locale sans service. La reprise conserve les buckets existants. Rapport partiel conservé et indexé, paramètres réels enregistrés dans cloud/resources.json.
-
-### 2026-12-20 — destinataire budgétaire actif et préparation S3
-
-- Le relevé réel de 20:40 UTC confirme le contact email active après vérification du destinataire. Rapport ajouté et indexé. Réception d'une alerte de dépassement encore à confirmer.
-- Préparation des deux buckets documents et backup à Paris, chiffrement SSE-S3, versioning, blocage public, propriété imposée au bucket et refus du HTTP et des autres comptes. Vérification par relecture et quatre essais d'accès public prévus.
-- Permissions prévues pour svc-backup-grp04, liste et localisation du bucket backup, lecture, écriture et suppression des objets sous restic/*. Aucune clé d'accès créée, remise au coffre et essai Restic encore à effectuer.
-- Relevé Brave étendu aux propriétés et permissions S3. Aucun bucket ni capture S3 n'est déclaré réalisé avant exécution et revue des résultats réels.
-
-### 2026-12-20 — captures IAM et budget contrôlées
-
-- Nouveau lot de trois captures de la console consulté. Identifiants de compte et adresses email masqués, valeurs de MFA, de clés et de budget conservées. Fichiers classés dans evidence/P6 et indexés.
-- Tableau de bord, MFA root et utilisateur activées. Page utilisateur, anouar.mohamed, une MFA, accès console avec MFA et zéro clé d'accès utilisateur. Aucune clé root selon le rapport API séparé.
-- Liste des budgets, atlaslog-budget-grp04 à 1 USD, état Healthy et seuil Exceeded, montant du compte 1,71 USD avant crédits. Les budgets préexistants sont présents.
-- État du contact relevé avec AWS User Notifications Contacts, inactive. Ce résultat ne démontre pas la réception d'une alerte. Activation du destinataire à effectuer avant de considérer les notifications opérationnelles.
-- Le budget couvre les coûts du compte entier, dont les autres projets, et ne constitue ni une attribution de crédits ni un arrêt de la consommation au seuil.
-
-### 2026-12-20 — revue des premières vues de console AWS
-
-- Trois vues réelles relevées dans Brave, tableau de bord IAM, informations d'identification de anouar.mohamed et liste des budgets. MFA root et utilisateur visibles, aucune clé pour l'utilisateur et budget AtlasLog à 1 USD dépassé à 1,71 USD.
-- Publication du premier lot différée, le numéro de compte reste partiellement visible sur la page utilisateur malgré les rectangles de masquage. Aucun de ces fichiers bruts n'est ajouté à Git.
-- Masquage corrigé pour dissimuler les identifiants et emails dans la vue de capture, avec contrôle du texte restant. Relevés limités à la fenêtre utile pour conserver une bonne lisibilité. Nouveau relevé requis avant publication.
-- Profil Brave distinct conservé localement pour les prochaines connexions, hors dépôt et réservé au propriétaire. Aucune modification AWS effectuée par le relevé de pages.
-- Bandeau Budgets signalant la vérification des nouvelles adresses. Confirmation par la documentation AWS officielle, seuls les destinataires vérifiés reçoivent les messages. Contrôle en lecture seule de l'état du contact ajouté au relevé, réception d'un message toujours distincte.
-- Le tableau de bord prouve la MFA root, pas à lui seul l'absence de clés root. Cette absence reste justifiée par le rapport API confirmé.
-
-### 2026-12-20 — budget AtlasLog créé et relu
-
-- Résultat réel confirmé, atlaslog-budget-grp04, limite mensuelle 1 USD sur tout le compte, crédits et remboursements exclus. Notification de coût réel supérieure à 100 % et destinataire email vérifiés par relecture API.
-- Budget en état HEALTHY. Montant mensuel observé 1,712 USD et prévision 2,876 USD. Ce périmètre inclut les autres usages du compte et ne permet pas d'isoler les seuls coûts AtlasLog ou le montant net après crédits.
-- MFA root active, aucune clé root et une MFA pour anouar.mohamed confirmées dans ce nouveau relevé. Groupe grp01-admins avec AdministratorAccess, aucune politique inline. Aucun accès IAM modifié pendant cette étape.
-- Rapport masqué enregistré et indexé. Les budgets préexistants de 100 et 20 USD sont conservés. Réception du message budgétaire non encore confirmée.
-- Prochaine étape, relever les écrans réels IAM, utilisateur et budget dans Brave, puis contrôler les images avant classement dans les preuves. Le reste du socle AWS demeure à configurer.
-
-### 2026-12-20 — correction du paramétrage budgétaire et préparation des captures
-
-- La première exécution du paramétrage s'est arrêtée avant toute modification AWS, lors du chargement JSON pour list-mfa-devices.
-- Erreur reproduite avec le parseur de la version installée du CLI, la lecture de file:///dev/stdin échoue. Remplacement par des fichiers de requête temporaires privés, permissions 0600, supprimés après chaque appel.
-- Validation réussie du parseur CLI avec un fichier régulier et sans appel de service. Tests de création, réexécution et refus réalisés avec des réponses simulées, y compris suppression des fichiers temporaires et masquage des données personnelles. Budget réel encore à configurer puis vérifier.
-- Préparation d'un relevé de pages réelles IAM et budget dans Brave, après connexion et MFA du titulaire. Les images candidates restent dans screenshots/aws jusqu'à leur revue, sans les déclarer valides ou les ajouter aux preuves avant inspection. Aucune capture AWS réelle obtenue à ce stade.
-
-### 2026-12-20 — accès IAM et relevé initial AWS
-
-- Ancien profil cloud lié à une session root expirée. Nouveau profil atlaslog connecté par Anouar avec la procédure de connexion à code, sous anouar.mohamed, région eu-west-3.
-- Rapport réel en lecture seule fourni depuis Fedora et indexé. MFA root activée, aucune clé root, une MFA utilisateur, appartenance actuelle à grp01-admins. Autres identités et budgets conservés.
-- Budgets existants cloud-budget-grp01 de 100 USD et gridguard-gross-usage de 20 USD. Absence de ressources AtlasLog ciblées dans le relevé. Le compte est partagé avec d'autres usages, aucune suppression prévue.
-- Préparation du paramétrage d'un budget dédié de 1 USD sur tout le compte, hors crédits et remboursements, avec destinataire saisi localement. Collecte des politiques IAM du groupe incluse avant toute modification ultérieure de ses accès.
-- Tests locaux avec réponses simulées réussis pour création, réexécution, mauvaise identité, refus de création et adresse invalide. Aucun appel de modification AWS réalisé par ces tests. Exécution réelle du paramétrage et captures console encore à effectuer.
+- La PR était fusionnable sans conflit Git, mais bloquée par la revue requise. CodeRabbit indiquait succès, sans revue humaine enregistrée dans les métadonnées fournies par Anouar.
+- Régression repérée dans le diff, restauration de variables GRPnn/grpnn dans les noms de VM, DNS et ressources cloud. Valeurs de référence rétablies à la version GRP04 de main, en conservant les données réseau déjà intégrées.
+- Deux captures consultées et conservées sans modification de leur contenu. Fichiers renommés selon la convention et le hostname serveur réellement visible, puis indexés et légendés.
+- Inventaire OPNsense actualisé sur les informations observées, version 26.7.11p3, WAN 10.0.0.23/27 et interfaces WireGuard. em2 et em3 sont non attribuées dans cette capture.
+- LO-01 reste partiel, restriction LAN seule, origine atl-admin, HTTPS et vérification des mises à jour non démontrés. Divergence entre adresses de tunnels de référence et interfaces observées signalée, sans changement arbitraire du plan réseau.
 
 ### 2026-12-20 — actualisation après fetch des branches de l'équipe
 

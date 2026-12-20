@@ -16,5 +16,27 @@
   "backup_user": {
     "name": "svc-backup-grp04",
     "credential_status": "not_issued"
+  },
+  "network": {
+    "vpc_id": "vpc-03d80fbb4e8fb75d0",
+    "cidr": "10.60.0.0/16",
+    "subnets": {
+      "public": "subnet-0fb543c719d8763b5",
+      "private": "subnet-070bf1a3de61e0437"
+    },
+    "route_tables": {
+      "public": "rtb-08b575048dff55958",
+      "private": "rtb-0e40aa94433cf83e6"
+    },
+    "internet_gateway_id": "igw-0dff78f1630f18e65",
+    "s3_gateway_endpoint_id": "vpce-0ed0bf2a99b177f4a",
+    "security_groups": {
+      "web": "sg-0af43447bd3961552",
+      "data": "sg-000324ad54ddb9080",
+      "admin": "sg-078a38626053998fd",
+      "default": "sg-006ed3ff83a55e2ee"
+    },
+    "evidence_source": "User-provided AWS Console screenshots and CloudShell outputs, 2026-12-20",
+    "admin_ssh_status": "closed_pending_hub_public_ip"
   }
 }

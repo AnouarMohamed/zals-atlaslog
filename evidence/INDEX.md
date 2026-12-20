@@ -7,7 +7,7 @@ Les captures PNG constituent les preuves visuelles. Les rapports JSON et journau
 Captures encore à collecter pour le travail d'Anouar en cours, sans considérer les rapports comme substituts :
 
 - P6-S2-01, résumé CLI, vues de console et résultat du filtre SSH/RDP présents. SSH restreint du groupe administration en attente de l'IP publique du hub, sans ouverture en attendant.
-- P6-S2-02, détails des deux sous-réseaux et de leurs routes capturés. Service, type et disponibilité de l'endpoint S3 encore à confirmer dans ses détails.
+- P6-S2-02, détails des deux sous-réseaux, routes et endpoint S3 Gateway Available capturés. Relecture Louki en attente.
 - P6-S1-01, sorties CloudShell des quatre get demandés par le playbook. Vues de console S3 présentes, équivalence à valider par le relecteur si ces vues sont retenues.
 - P1-S1-03 et complément positif P1-S1-05, véritable certificat web attendu de l'équipe. Le certificat révoqué de test est déjà illustré.
 - P1-S1-04, arborescence racine encore à capturer, émettrice déjà illustrée. La lecture du backup racine v2 existe en TXT avec une capture séparée de son empreinte, pas en capture de déchiffrement v2.
@@ -16,6 +16,7 @@ Les preuves CloudTrail et de réception d'alerte P6-S3 restent à réaliser avec
 
 | Exigence | Niveau | Preuve (fichier) | VM ou PC | Auteur | Date | Rapport (section) | Statut |
 |---|---|---|---|---|---|---|---|
+| P6-S2-02 (endpoint S3) | S | [Endpoint S3 Gateway disponible](P6/P6-S2-02-endpoint_console-aws_20261220_anouar.png) | console-aws | Anouar | 2026-12-20 | P6-S2 | vpce-0ed0bf2a99b177f4a, VPC GRP04, type Gateway, état Available et service com.amazonaws.eu-west-3.s3 lisibles. Association à la table privée corroborée par la capture de ses routes. Capture conservée sans modification. Relecture Louki en attente. |
 | P6-S2-02 (routes privées) | S | [Routes du sous-réseau privé](P6/P6-S2-02-routes-private_console-aws_20261220_anouar.png) | console-aws | Anouar | 2026-12-20 | P6-S2 | snet-private-grp04 associé à rtb-0e40aa94433cf83e6. Liste complète de deux routes, 10.60.0.0/16 vers local et pl-23ad484a vers vpce-0ed0bf2a99b177f4a, aucune route 0.0.0.0/0. Capture conservée sans modification. Service, type et disponibilité de l'endpoint à confirmer dans sa vue dédiée. |
 | P6-S2-02 (routes publiques) | S | [Routes du sous-réseau public](P6/P6-S2-02-routes-public_console-aws_20261220_anouar.png) | console-aws | Anouar | 2026-12-20 | P6-S2 | snet-public-grp04 associé à rtb-08b575048dff55958, deux routes visibles, 10.60.0.0/16 vers local et 0.0.0.0/0 vers igw-0dff78f1630f18e65. Capture fournie conservée sans modification. Routes privées et endpoint encore à capturer. |
 | P6-S2-02 (sous-réseaux) | S | [Sous-réseau public](P6/P6-S2-02-subnet-public_console-aws_20261220_anouar.png), [sous-réseau privé](P6/P6-S2-02-subnet-private_console-aws_20261220_anouar.png) | console-aws | Anouar | 2026-12-20 | P6-S2 | Deux CIDR 10.60.1.0/24 et 10.60.11.0/24, VPC GRP04, zone eu-west-3a, état Available et associations rt-public/rt-private lisibles. Numéros de compte masqués dans ARN et Owner, autres éléments conservés. Contenu des routes et endpoint encore à capturer. |

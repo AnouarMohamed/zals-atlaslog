@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — endpoint S3 confirmé dans la console
+
+- Capture de vpce-0ed0bf2a99b177f4a reçue et indexée sans modification, type Gateway, état Available, service com.amazonaws.eu-west-3.s3 et VPC GRP04 visibles. La capture précédente de la table privée montre sa route vers cet endpoint.
+- Collection des vues de sous-réseaux, routes et endpoint réalisée. Identifiants réseau regroupés dans cloud/resources.json à partir des captures et sorties transmises. Relecture Louki et IP du hub pour l'administration restreinte encore en attente.
+- Prochaine étape, relever les trails CloudTrail existants avant de préparer la journalisation et l'alerte testée.
+
 ### 2026-12-20 — routes du sous-réseau privé vérifiées
 
 - Capture complète de snet-private-grp04 reçue, deux routes dans rt-private-grp04, 10.60.0.0/16 vers local et pl-23ad484a vers vpce-0ed0bf2a99b177f4a. Aucune route par défaut vers Internet visible dans cette liste complète.

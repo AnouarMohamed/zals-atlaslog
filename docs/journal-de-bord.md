@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — réseau AWS créé et premières preuves des groupes
+
+- Sorties CloudShell transmises par Anouar, VPC vpc-03d80fbb4e8fb75d0, public subnet-0fb543c719d8763b5 et privé subnet-070bf1a3de61e0437. Passerelle igw-0dff78f1630f18e65, table publique rtb-08b575048dff55958 associée au public, table principale privée rtb-0e40aa94433cf83e6 et endpoint S3 vpce-0ed0bf2a99b177f4a. Vérifications finales des routes encore à capturer.
+- Groupe web sg-0af43447bd3961552, TCP 443 public. Groupe données sg-000324ad54ddb9080, TCP 5432 depuis le web. Groupe administration sg-078a38626053998fd sans règle entrante, IP publique du hub Louki encore attendue. Groupe par défaut sg-006ed3ff83a55e2ee, règles entrantes et sortantes retirées avec succès selon les sorties transmises.
+- Résumé des règles fourni dans la conversation et trois vues de console contrôlées, web, données et défaut sans sortie. Capture CloudShell du filtre public 22/3389 retournant [] ajoutée à l'index. Résumé CLI complet et preuves des sous-réseaux et routes encore à collecter.
+
 ### 2026-12-20 — quatre refus S3 documentés dans CloudShell
 
 - Deux captures fournies par Anouar et contrôlées. Lectures anonymes GetObject et liste refusées, ACL publique bloquée par BlockPublicAcls, politique publique bloquée par BlockPublicPolicy.

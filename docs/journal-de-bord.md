@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-20 — backup racine actualisé v2 lisible — Anouar
+
+- Nouvelle sauvegarde créée sous `/mnt/usb/rca-backup-20261220-v2.tar.gz.enc`, avec un nouveau mot de passe conservé par Anouar. Aucun ancien fichier remplacé.
+- Sortie fournie par Anouar enregistrée sous forme de preuve texte. Déchiffrement et lecture d'archive réussis, code de sortie 0.
+- Fichiers actuels présents dans la liste, certificat et CSR émettrice, index, serial et `newcerts/1000.pem`, ainsi que clé privée racine chiffrée et CRL.
+- Validation limitée à la lecture d'archive. Le fichier sans suffixe v2 a échoué au test et reste non validé. Empreinte SHA-256 v2 et fermeture propre du support à effectuer.
+
 ### 2026-12-20 — échec de lecture du backup racine actualisé
 
 - Deux tentatives de déchiffrement de `rca-backup-20261220.tar.gz.enc` fournies par Anouar échouent avec `bad decrypt`, puis erreurs gzip et tar.

@@ -33,6 +33,8 @@ Pour ce test, l'action prévue est une remise en place à l'identique de la poli
 
 La capture de test reçue confirme maintenant la lecture puis la remise en place de la politique, date -u affichant le 20 décembre à 23:48:04 UTC et code de retour zéro après PutBucketPolicy. Le navigateur et l'onglet CloudShell affichent Ohio dans cette capture. La région effective de l'événement S3 doit être vérifiée par recherche CloudTrail explicite en eu-west-3. Réception du mail et événement corrélé restent requis avant de déclarer l'alerte fonctionnelle.
 
+L'email SNS du test a ensuite été reçu et capturé dans Gmail. Il contient PutBucketPolicy, bucketName atlaslog-docs-grp04, eventTime 2026-12-20T23:48:05Z, awsRegion eu-west-3 et httpStatusCode 204. L'eventID est a78ffed3-2e9a-4820-95a3-98fe34b29d16. Le payload confirme donc la région Paris de l'action malgré l'onglet Ohio, ainsi que la livraison de l'alerte jusqu'à la messagerie. Identité, compte, identifiant de clé temporaire et IP ont été masqués dans la capture, et le pied contenant le lien de désabonnement a été exclu. Recherche du même événement dans CloudTrail et relecture Louki encore à compléter.
+
 ## Relevé initial en lecture seule
 
 Depuis Fedora, utiliser le profil atlaslog connecté avec l'utilisateur IAM du projet.

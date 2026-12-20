@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — alerte de sécurité reçue dans Gmail
+
+- Email AWS Notification Message reçu après l'action de test, capture contrôlée. PutBucketPolicy, bucket atlaslog-docs-grp04, eventTime 23:48:05Z, awsRegion eu-west-3 et httpStatusCode 204 lisibles. Correspond à l'appel montré à 23:48:04 UTC, retour zéro.
+- EventID a78ffed3-2e9a-4820-95a3-98fe34b29d16 relevé pour la recherche CloudTrail. Le payload reçu établit la livraison à la messagerie et la région Paris de l'événement, malgré l'affichage Ohio du terminal de lancement.
+- Capture classée après masquage des comptes, métadonnées d'identité, identifiant de clé temporaire et IP. Pied de mail contenant le lien de désabonnement exclu par recadrage. Recherche CloudTrail corrélée et relecture Louki encore attendues.
+
 ### 2026-12-20 — action de test PutBucketPolicy exécutée
 
 - Capture fournie, politique du bucket documents lue dans un fichier local puis réappliquée, horodatage 23:48:04 UTC et retour zéro de l'appel PutBucketPolicy. Compte masqué avant classement.

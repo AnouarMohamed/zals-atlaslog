@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-20 — relecture des huit captures S3
+
+- Rapport réel de 22:09 UTC vérifié, deux buckets privés avec paramètres attendus et quatre essais d'accès public refusés. Aucun nouvel objet cloud créé pendant cette reprise hors nouvelle version du document fictif.
+- Huit captures consultées individuellement. Six acceptées et indexées, versioning, chiffrement et blocage public pour chacun des deux buckets. Identifiants masqués et valeurs utiles lisibles.
+- Deux captures de politique non classées comme preuves, les conditions sont tronquées. Vues complètes TLS et compte à reprendre. Capture des quatre refus et éventuelles sorties CloudShell exactes demandées par le playbook encore à collecter.
+- Revue détaillée enregistrée, remise de la clé backup au coffre et test Restic toujours en attente.
+
 ### 2026-12-20 — buckets créés et reprise des tests publics
 
 - Le relevé réel de 22:07 UTC confirme atlaslog-backup-grp04 et atlaslog-docs-grp04 à Paris, paramètres de sécurité relus et vérifiés pour les deux buckets. Identité svc-backup-grp04 créée avec politique limitée au backup, sans émission de clé.

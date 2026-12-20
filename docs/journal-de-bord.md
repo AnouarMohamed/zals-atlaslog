@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-20 — captures IAM et budget contrôlées
+
+- Nouveau lot de trois captures de la console consulté. Identifiants de compte et adresses email masqués, valeurs de MFA, de clés et de budget conservées. Fichiers classés dans evidence/P6 et indexés.
+- Tableau de bord, MFA root et utilisateur activées. Page utilisateur, anouar.mohamed, une MFA, accès console avec MFA et zéro clé d'accès utilisateur. Aucune clé root selon le rapport API séparé.
+- Liste des budgets, atlaslog-budget-grp04 à 1 USD, état Healthy et seuil Exceeded, montant du compte 1,71 USD avant crédits. Les budgets préexistants sont présents.
+- État du contact relevé avec AWS User Notifications Contacts, inactive. Ce résultat ne démontre pas la réception d'une alerte. Activation du destinataire à effectuer avant de considérer les notifications opérationnelles.
+- Le budget couvre les coûts du compte entier, dont les autres projets, et ne constitue ni une attribution de crédits ni un arrêt de la consommation au seuil.
+
 ### 2026-12-20 — revue des premières vues de console AWS
 
 - Trois vues réelles relevées dans Brave, tableau de bord IAM, informations d'identification de anouar.mohamed et liste des budgets. MFA root et utilisateur visibles, aucune clé pour l'utilisateur et budget AtlasLog à 1 USD dépassé à 1,71 USD.

@@ -57,3 +57,17 @@ Les résultats restent sous screenshots/aws, répertoire exclu de Git, avec un m
 La présence de MFA root est visible dans le tableau de bord. Le nombre nul de clés root est établi séparément par le rapport API, la recommandation sur les anciennes clés inutilisées du tableau de bord concerne l'utilisateur courant. La page de l'utilisateur montre sa MFA et ses propres clés, sans justifier à elle seule l'absence de clés root.
 
 Les nouveaux destinataires de budgets doivent vérifier leur adresse pour recevoir les alertes. Le manifeste relève l'état du contact lorsqu'il est accessible, sans assimiler l'existence d'un abonnement à la réception d'un email. Voir les [étapes de vérification des destinataires](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-email-recipients.html).
+
+Les trois vues IAM et budget du 20 décembre ont été contrôlées et classées sous evidence/P6. Le budget est sain et son seuil de 1 USD est dépassé. Le contact email est encore inactive au relevé, la notification n'est donc pas déclarée opérationnelle.
+
+Pour demander l'email de vérification du destinataire déjà configuré, exécuter la commande suivante.
+
+```bash
+python3 cloud/verify_budget_email.py --profile atlaslog
+```
+
+Le destinataire doit ouvrir le message AWS, suivre son lien et se connecter au même compte pour confirmer. Le statut peut ensuite être relu sans renvoi de message.
+
+```bash
+python3 cloud/verify_budget_email.py --profile atlaslog --check
+```

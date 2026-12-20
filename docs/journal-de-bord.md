@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-20 — route Internet du sous-réseau public vérifiée
+
+- Capture console du sous-réseau public reçue et indexée sans modification. Table rt-public-grp04 et deux routes cohérentes, réseau local 10.60.0.0/16 et route 0.0.0.0/0 vers igw-0dff78f1630f18e65.
+- Route privée sans passerelle Internet et endpoint S3 encore à vérifier visuellement avant clôture des preuves réseau.
+
 ### 2026-12-20 — détails des deux sous-réseaux AWS
 
 - Deux captures de console reçues et contrôlées, snet-public-grp04 et snet-private-grp04. CIDR, état Available, zone eu-west-3a et VPC cohérents avec les sorties de création.

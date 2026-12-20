@@ -27,6 +27,10 @@ Le champ SNS notification delivery du trail concerne les livraisons de fichiers 
 
 Le topic SNS alertes-securite-grp04 dispose d'un abonnement EMAIL Confirmed, illustré dans evidence/P6. La règle alerte-sg-bucket-grp04 a été créée et sa vue de console confirme Enabled, bus default et motif conforme à [alerte-eventbridge.json](cloudtrail/alerte-eventbridge.json). Ce fichier est la configuration de filtrage demandée par le playbook, sans identifiant de compte ni adresse email. Le motif reprend cinq opérations de sécurité EC2/S3 et ne filtre pas encore par ressource du projet. La revue avant création montrait le topic attendu, le matched event et un rôle d'exécution par défaut. Cible déployée et permissions de ce rôle restent à relire avant le test de bout en bout. Confirmation d'abonnement et réception d'une alerte de sécurité sont deux preuves distinctes.
 
+La vue Targets reçue après création confirme le topic, le matched event et le rôle Amazon_EventBridge_Invoke_Sns_790120380. La politique attachée affichée dans IAM autorise uniquement sns:Publish sur le topic alertes-securite-grp04. Le fonctionnement de la chaîne reste à établir par le test et son email.
+
+Pour ce test, l'action prévue est une remise en place à l'identique de la politique privée du bucket documents, après lecture de sa politique courante dans CloudShell. PutBucketPolicy fait partie des opérations surveillées. Cette variante remplace l'ouverture temporaire du port 8081 du playbook, l'IP du hub n'étant pas encore connue. Elle conserve les restrictions du bucket. Horodatage, commande, réussite de l'appel, email reçu et événement CloudTrail correspondant doivent encore être collectés avant de déclarer le test réussi.
+
 ## Relevé initial en lecture seule
 
 Depuis Fedora, utiliser le profil atlaslog connecté avec l'utilisateur IAM du projet.

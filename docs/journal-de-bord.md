@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-20 — droits de publication du rôle EventBridge contrôlés
+
+- Politique du rôle Amazon_EventBridge_Invoke_Sns_790120380 reçue en capture, une politique attachée affichée, Allow sns:Publish sur le seul topic alertes-securite-grp04. Compte masqué avant classement.
+- Test prévu, réappliquer à l'identique la politique privée du bucket documents via PutBucketPolicy, opération incluse dans le motif, au lieu d'ouvrir un port temporaire sans connaître l'IP du hub. Aucune exécution ni réception d'email de test encore déclarée.
+
 ### 2026-12-20 — cible SNS de la règle déployée vérifiée
 
 - Capture Targets de alerte-sg-bucket-grp04 reçue, topic alertes-securite-grp04, Matched event et rôle Amazon_EventBridge_Invoke_Sns_790120380 confirmés sur la règle créée.

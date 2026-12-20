@@ -1,5 +1,14 @@
 # Journal de bord
 
+### 2026-12-20 — émettrice opérationnelle, vérifications initiales — Anouar
+
+- Certificats racine et émettrice ainsi que CRL racine copiés sur le disque de transfert depuis la racine, synchronisation et démontage confirmés dans les sorties terminal. Racine arrêtée après ces copies.
+- Cible libvirt de l'image de transfert sur la racine confirmée vdb par domblklist. Anouar a ensuite attaché le disque à l'émettrice, avec succès confirmé par virsh.
+- Trois captures enregistrées et indexées. Chaîne importée vérifiée avec résultat OK. Signature de la CRL émettrice vérifiée avec résultat verify OK.
+- CRL émettrice valide du 20 décembre 2026 à 17:59:19 GMT au 19 janvier 2027 à 17:59:19 GMT, soit 30 jours. Prévoir son renouvellement avant cette échéance.
+- Création de la chaîne et import de la CRL racine demandés dans la procédure précédente, contenu des fichiers à contrôler lors de l'export public.
+- Étapes restantes avant clôture technique, exporter les fichiers publics dans le dépôt et sauvegarder l'émettrice sous forme chiffrée. La sauvegarde racine du 16 décembre précède l'émission de l'émettrice, donc une nouvelle sauvegarde de la base racine actualisée reste à effectuer. Relecture Louki et témoin de cérémonie à compléter.
+
 ### 2026-12-20 — chaîne racine vers émettrice vérifiée — Anouar
 
 - Capture P1-S1-02 enregistrée et indexée, liée à la capture complémentaire des détails du certificat.

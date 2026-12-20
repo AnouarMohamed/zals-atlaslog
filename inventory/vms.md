@@ -6,7 +6,7 @@ Chaque propriétaire ajoute ses VM et actualise leur état après un changement.
 
 | VM | Rôle | Hôte | OS affiché | vCPU | RAM | Disque | Réseau de préparation | État | Snapshot | Date |
 |---|---|---|---|---|---|---|---|---|---|---|
-| atl-ica-GRP04 | AC émettrice | PC-ANOUAR | Ubuntu 24.04.5 LTS, noyau 6.8.0-155-generic | à relever | à relever | 8 Go | aucune carte réseau, ancienne IP de préparation 192.168.122.5 retirée avec la NIC | arrêtée, préparation hors ligne | à relever | 2026-12-20 |
+| atl-ica-GRP04 | AC émettrice | PC-ANOUAR | Ubuntu 24.04.5 LTS, noyau 6.8.0-155-generic | à relever | à relever | 8 Go | aucune carte réseau, ancienne IP de préparation 192.168.122.5 retirée avec la NIC | allumée hors ligne, certificat et CRL initiale vérifiés | à relever | 2026-12-20 |
 
 ## Inventaire partagé
 

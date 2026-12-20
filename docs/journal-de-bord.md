@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-20 — routes du sous-réseau privé vérifiées
+
+- Capture complète de snet-private-grp04 reçue, deux routes dans rt-private-grp04, 10.60.0.0/16 vers local et pl-23ad484a vers vpce-0ed0bf2a99b177f4a. Aucune route par défaut vers Internet visible dans cette liste complète.
+- Image ajoutée et indexée sans modification. Vérification du service S3, du type Gateway et de l'état Available encore à collecter dans les détails de l'endpoint.
+
 ### 2026-12-20 — route Internet du sous-réseau public vérifiée
 
 - Capture console du sous-réseau public reçue et indexée sans modification. Table rt-public-grp04 et deux routes cohérentes, réseau local 10.60.0.0/16 et route 0.0.0.0/0 vers igw-0dff78f1630f18e65.

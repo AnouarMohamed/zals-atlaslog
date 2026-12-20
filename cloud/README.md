@@ -24,6 +24,8 @@ Pour le contrôle de MFA root et des clés root, utiliser les champs fournis par
 
 Le rapport initial confirme MFA root activé, aucune clé root et une MFA pour anouar.mohamed. Cet utilisateur appartient encore au groupe grp01-admins. Les buckets, VPC et trail AtlasLog n'existent pas dans les résultats de ce relevé. Deux budgets préexistants, de 100 USD et 20 USD, restent hors du périmètre des modifications AtlasLog.
 
+Le budget atlaslog-budget-grp04 a ensuite été créé et vérifié à 1 USD mensuel, avec une notification de coût réel à 100 % et un destinataire email. Au relevé, les coûts du compte avant crédits s'élèvent à 1,712 USD, autres projets inclus. La réception du message d'alerte et les captures de console restent à confirmer. La politique MFA du groupe n'a pas été modifiée, seule la présence des dispositifs MFA a été contrôlée.
+
 ## Alerte budgétaire de 1 USD
 
 Depuis Fedora, exécuter la commande suivante.

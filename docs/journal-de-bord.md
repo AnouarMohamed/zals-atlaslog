@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-20 — budget AtlasLog créé et relu
+
+- Résultat réel confirmé, atlaslog-budget-grp04, limite mensuelle 1 USD sur tout le compte, crédits et remboursements exclus. Notification de coût réel supérieure à 100 % et destinataire email vérifiés par relecture API.
+- Budget en état HEALTHY. Montant mensuel observé 1,712 USD et prévision 2,876 USD. Ce périmètre inclut les autres usages du compte et ne permet pas d'isoler les seuls coûts AtlasLog ou le montant net après crédits.
+- MFA root active, aucune clé root et une MFA pour anouar.mohamed confirmées dans ce nouveau relevé. Groupe grp01-admins avec AdministratorAccess, aucune politique inline. Aucun accès IAM modifié pendant cette étape.
+- Rapport masqué enregistré et indexé. Les budgets préexistants de 100 et 20 USD sont conservés. Réception du message budgétaire non encore confirmée.
+- Prochaine étape, relever les écrans réels IAM, utilisateur et budget dans Brave, puis contrôler les images avant classement dans les preuves. Le reste du socle AWS demeure à configurer.
+
 ### 2026-12-20 — correction du paramétrage budgétaire et préparation des captures
 
 - La première exécution du paramétrage s'est arrêtée avant toute modification AWS, lors du chargement JSON pour list-mfa-devices.

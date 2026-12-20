@@ -1,0 +1,29 @@
+Résultat fourni par Anouar depuis la console de atl-rca-GRP04 le 20 décembre 2026.
+Les lignes ci-dessous reprennent la commande et sa sortie utile, sans les artefacts de rafraîchissement du terminal ni les invites de mot de passe.
+
+$ openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in /mnt/usb/rca-backup-20261220-v2.tar.gz.enc | tar tzf -
+root/
+root/crl/
+root/crl/root.crl.pem
+root/crlnumber
+root/crlnumber.old
+root/certs/
+root/certs/issuing.cert.pem
+root/certs/root.cert.pem
+root/csr/
+root/csr/issuing.csr.pem
+root/index.txt
+root/index.txt.attr
+root/openssl-root.cnf
+root/index.txt.old
+root/serial.old
+root/serial
+root/newcerts/
+root/newcerts/1000.pem
+root/private/
+root/private/root.key.pem
+
+$ echo $?
+0
+
+Déchiffrement et lecture d'archive réussis. Ceci ne constitue pas une restauration complète. Empreinte du fichier v2 à relever séparément.

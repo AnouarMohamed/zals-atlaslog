@@ -1,0 +1,42 @@
+[ ca ]
+default_ca = CA_issuing
+
+[ CA_issuing ]
+dir               = /root/pki/issuing
+certs             = $dir/certs
+crl_dir           = $dir/crl
+new_certs_dir     = $dir/newcerts
+database          = $dir/index.txt
+serial            = $dir/serial
+crlnumber         = $dir/crlnumber
+private_key       = $dir/private/issuing.key.pem
+certificate       = $dir/certs/issuing.cert.pem
+crl               = $dir/crl/issuing.crl.pem
+default_md        = sha256
+default_days      = 397
+default_crl_days  = 30
+preserve          = no
+policy            = policy_server
+unique_subject    = no
+copy_extensions   = none
+
+[ policy_server ]
+organizationName        = match
+organizationalUnitName  = match
+commonName              = supplied
+
+[ req ]
+default_bits        = 4096
+distinguished_name  = req_dn
+string_mask         = utf8only
+utf8                = yes
+prompt              = no
+default_md          = sha256
+
+[ req_dn ]
+O  = Université Mundiapolis
+OU = 3ALI-SEC-2627
+CN = AtlasLog Issuing CA GRP04
+
+[ crl_ext ]
+authorityKeyIdentifier = keyid:always

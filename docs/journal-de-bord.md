@@ -1,5 +1,134 @@
 # Journal de bord
 
+### 2026-12-20 — actualisation après fetch des branches de l'équipe
+
+- Références récupérées par Anouar sur Fedora. La branche PKI distante contient désormais 93e3f3a, export du test de révocation inclus.
+- Main distant à 9fd8181, politique et registre de snapshots de Soufiane intégrés via PR 5. Fusion de ces changements dans la branche de travail émettrice.
+- Correction des propriétaires dans la politique selon le backlog et les VM d'Anouar, CA racine, CA émettrice et client à Anouar, DC à Soufiane, web et base de données à Zakaria.
+- Aucun CSR serveur réel trouvé dans les branches distantes récupérées. Cela ne permet pas de conclure à l'état d'installation des serveurs chez les coéquipiers. Les exemples du registre de snapshots restent des exemples à confirmer sur les hyperviseurs.
+
+### 2026-12-20 — export de la révocation contrôlé sur Fedora
+
+- Détachement du disque de transfert confirmé par Anouar. Import de la CSR de test, du certificat de test et de la nouvelle CRL émettrice après validation des copies temporaires.
+- CRL mise à jour, lastUpdate au 20 décembre 2026 à 18:50:04 GMT, nextUpdate au 19 janvier 2027 à 18:50:04 GMT.
+- Vérification de signature de CSR et de CRL réussie. Clés publiques CSR et certificat de test identiques. Avec la CRL exportée, test-revoke.cert.pem est rejeté avec error 23 certificate revoked et code de sortie 2 attendu.
+- Certificat émettrice contrôlé avec la CRL racine, résultat OK. Rapport texte des commandes et résultats ajouté aux preuves.
+- Aucun CSR de serveur réel encore disponible dans le dépôt. AN-02 reste ouvert pour certificats web, VPN et base de données, distribution de confiance et contrôle positif du vrai certificat web. Sauvegarde émettrice à actualiser après ces opérations.
+
+### 2026-12-20 — certificat de test effectivement rejeté après révocation
+
+- Deux captures après révocation enregistrées et indexées. CRL émettrice, signature verify OK. Certificat test-revoke.grp04.atlaslog.local, rejet attendu error 23 at 0 depth lookup, certificate revoked.
+- Résultat avant OK et résultat après rejet démontrés. La partie test révoqué est réalisée. Le contrôle positif du vrai certificat web reste requis par le playbook.
+- Export dans le dépôt du certificat de test, de sa CSR et de la nouvelle CRL encore à effectuer. La CRL actuellement versionnée précède cette révocation et ne doit pas être présentée comme la dernière version.
+- La sauvegarde émettrice du début de séance précède la signature et la révocation du test. Prévoir une nouvelle sauvegarde après les émissions et tests restants.
+- Aucune CSR serveur web, VPN ou base de données n'est présente dans le dépôt à cet instant. Les obtenir depuis les serveurs de Zakaria et Louki pour poursuivre AN-02, avec génération des clés privées sur leurs serveurs respectifs.
+
+### 2026-12-20 — certificat de test valide avant révocation
+
+- Montage du CD de configuration de test confirmé par Anouar.
+- Capture avant révocation enregistrée et indexée. `openssl verify` avec la racine, l'émettrice en certificat intermédiaire, la CRL émettrice et `-crl_check` retourne `certs/test-revoke.cert.pem: OK`.
+- L'émettrice a donc émis un certificat de test et sa base a changé depuis la sauvegarde initiale. Sauvegarde à actualiser après la séquence de tests et d'émissions.
+- Étape suivante, révoquer uniquement ce certificat de test avec le motif superseded, renouveler la CRL puis constater certificate revoked. Le contrôle positif du véritable certificat web reste à faire après son émission.
+
+### 2026-12-20 — arborescence émettrice et préparation du test de révocation
+
+- Capture P1-S1-04 de l'émettrice enregistrée et indexée. Arborescence attendue visible sans contenu de clé privée. Arborescence racine à collecter lors de son prochain démarrage, sans imposer de la redémarrer pour cette seule capture.
+- Anouar indique avoir suivi l'arrêt et le retrait USB demandés pour la racine. Ne pas lui demander de répéter cette fermeture sans contrôler l'état.
+- Préparation de la suite AN-02 par un test de révocation indépendant des CSR serveurs des coéquipiers. Ajout d'une configuration de CSR et d'extensions dédiées au nom de test, pour éviter de donner au certificat de test les SAN du serveur web.
+- Ce test démontrera d'abord un certificat valide, puis sa révocation. La vérification du véritable certificat web encore valide prévue par P1-S1-05 reste à effectuer après son émission.
+- ISO de configuration de test créée localement, sans secrets, exclue de Git. Génération, signature et révocation du certificat de test encore à effectuer dans l'émettrice hors ligne. Actualiser sa sauvegarde après ces modifications de base CA.
+
+### 2026-12-20 — empreintes des sauvegardes retenues
+
+- Capture SHA-256 de `rca-backup-20261220-v2.tar.gz.enc` enregistrée et indexée, associée au test de déchiffrement réussi déjà fourni.
+- Manifeste public `pki/backup-checksums.sha256` créé avec les empreintes finales racine v2 et émettrice, relevées dans les sorties et captures fournies. Le fichier racine sans suffixe v2, dont le test a échoué, n'y figure pas.
+- Aucun fichier de sauvegarde ni secret ajouté au dépôt. Arrêt de la racine, démontage et retrait physique du support demandés, confirmation de fin encore à recevoir.
+- Éléments de clôture restants, captures d'arborescence P1-S1-04, relevé CPU/RAM/snapshots, relecture Louki et témoin de la cérémonie racine. Suite technique AN-02, certificats serveurs, confiance et révocation testée.
+
+### 2026-12-20 — backup racine actualisé v2 lisible — Anouar
+
+- Nouvelle sauvegarde créée sous `/mnt/usb/rca-backup-20261220-v2.tar.gz.enc`, avec un nouveau mot de passe conservé par Anouar. Aucun ancien fichier remplacé.
+- Sortie fournie par Anouar enregistrée sous forme de preuve texte. Déchiffrement et lecture d'archive réussis, code de sortie 0.
+- Fichiers actuels présents dans la liste, certificat et CSR émettrice, index, serial et `newcerts/1000.pem`, ainsi que clé privée racine chiffrée et CRL.
+- Validation limitée à la lecture d'archive. Le fichier sans suffixe v2 a échoué au test et reste non validé. Empreinte SHA-256 v2 et fermeture propre du support à effectuer.
+
+### 2026-12-20 — échec de lecture du backup racine actualisé
+
+- Deux tentatives de déchiffrement de `rca-backup-20261220.tar.gz.enc` fournies par Anouar échouent avec `bad decrypt`, puis erreurs gzip et tar.
+- Ce fichier reste non validé malgré la réussite de la création et le checksum affiché. Cause non établie, mot de passe différent, paramètres ou contenu altéré restent à distinguer sans présumer la cause.
+- Reprise prévue depuis les fichiers CA présents dans la VM, vers un nouveau fichier de sauvegarde avec un nouveau mot de passe enregistré. Conserver les sauvegardes précédentes et celle de l'émettrice.
+
+### 2026-12-20 — création du backup racine actualisé — Anouar
+
+- Démontage puis détachement USB de l'émettrice confirmés avec succès. Support ensuite attaché à la racine.
+- Sorties et capture racine confirmant le label ZALS-BACKUP, UUID 7838-73F7 et interface lo seule.
+- Capture enregistrée et indexée. Sauvegarde chiffrée `/mnt/usb/rca-backup-20261220.tar.gz.enc` créée, code de sortie 0 et SHA-256 affichés.
+- Cette capture montre le code de sortie après création, sans déchiffrement ni liste d'archive. Validation de lecture du backup actualisé encore à effectuer. Conserver le backup du 16 décembre.
+
+### 2026-12-20 — sauvegarde chiffrée de l'émettrice lisible — Anouar
+
+- Clé USB ZALS-BACKUP, UUID 7838-73F7, identifiée sur Fedora, démontée et attachée temporairement par USB à l'émettrice. Attachement actif uniquement, sans configuration persistante.
+- Capture de test enregistrée et indexée. Déchiffrement de `/mnt/usb/ica-backup-20261220.tar.gz.enc` suivi de lecture de l'archive réussi, code de sortie 0 et empreinte SHA-256 affichés.
+- Liste comprenant la clé privée chiffrée de l'émettrice, sa CSR, configuration, fichiers de base CA, certificats et deux CRL. Aucun contenu de clé privée ni mot de passe exposé dans la capture.
+- Contrôle limité à la lecture de l'archive déchiffrée. Restauration complète et lecture après reconnexion physique non effectuées à ce stade.
+- Prochaine étape, synchroniser, démonter et détacher la clé de l'émettrice avant de l'attacher à la racine pour sauvegarder sa base après émission.
+
+### 2026-12-20 — export public PKI vérifié et versionné — Anouar
+
+- Synchronisation, démontage puis détachement du disque de transfert de l'émettrice confirmés par Anouar. Image rendue lisible sur Fedora, contenant uniquement les huit fichiers publics attendus.
+- Extraction par liste explicite de six fichiers dans pki, sans copie des configurations déjà versionnées. Aucun marqueur de clé privée trouvé dans les fichiers extraits.
+- Vérifications OpenSSL réussies sur les fichiers exportés, auto-signature racine, signature CSR, chaîne racine vers émettrice, révocation de l'émettrice contrôlée avec la CRL racine et signatures des deux CRL.
+- Clé publique de la CSR identique à celle du certificat émettrice. Fichier de chaîne comparé aux deux certificats dans l'ordre émettrice puis racine.
+- Rapport texte des contrôles ajouté à evidence/P1 et indexé. Sauvegarde de l'émettrice et nouvelle sauvegarde de la base racine après émission encore à effectuer. La validation de restauration complète reste distincte du test de lecture d'archive.
+
+### 2026-12-20 — émettrice opérationnelle, vérifications initiales — Anouar
+
+- Certificats racine et émettrice ainsi que CRL racine copiés sur le disque de transfert depuis la racine, synchronisation et démontage confirmés dans les sorties terminal. Racine arrêtée après ces copies.
+- Cible libvirt de l'image de transfert sur la racine confirmée vdb par domblklist. Anouar a ensuite attaché le disque à l'émettrice, avec succès confirmé par virsh.
+- Trois captures enregistrées et indexées. Chaîne importée vérifiée avec résultat OK. Signature de la CRL émettrice vérifiée avec résultat verify OK.
+- CRL émettrice valide du 20 décembre 2026 à 17:59:19 GMT au 19 janvier 2027 à 17:59:19 GMT, soit 30 jours. Prévoir son renouvellement avant cette échéance.
+- Création de la chaîne et import de la CRL racine demandés dans la procédure précédente, contenu des fichiers à contrôler lors de l'export public.
+- Étapes restantes avant clôture technique, exporter les fichiers publics dans le dépôt et sauvegarder l'émettrice sous forme chiffrée. La sauvegarde racine du 16 décembre précède l'émission de l'émettrice, donc une nouvelle sauvegarde de la base racine actualisée reste à effectuer. Relecture Louki et témoin de cérémonie à compléter.
+
+### 2026-12-20 — chaîne racine vers émettrice vérifiée — Anouar
+
+- Capture P1-S1-02 enregistrée et indexée, liée à la capture complémentaire des détails du certificat.
+- Sur la racine, `openssl verify -CAfile certs/root.cert.pem certs/issuing.cert.pem` retourne `certs/issuing.cert.pem: OK`.
+- Vérification de la chaîne confirmée par l'assistant. Relecture Louki et nom du témoin de la cérémonie racine restent à compléter.
+- Prochaine étape, copier les certificats racine et émettrice et la CRL racine sur le disque de transfert, puis les importer dans l'émettrice. La clé privée racine reste dans sa VM.
+
+### 2026-12-20 — certificat de l'émettrice créé sur la racine — Anouar
+
+- CSR copiée sur le disque de transfert et vérification de sa signature confirmée par les sorties fournies. Anouar confirme le détachement de l'émettrice avant attachement à la racine.
+- Sorties racine fournies, interface lo seule. Disque de transfert FAT16 UUID 3AA5-8DBD présenté comme vda dans cet invité, disque système présenté comme vdb. Utiliser l'UUID pour monter le support. Le nom cible libvirt et le nom de disque dans l'invité peuvent différer.
+- Capture des détails du certificat émettrice enregistrée et indexée. Sujet AtlasLog Issuing CA GRP04, émetteur AtlasLog Root CA GRP04, contraintes critiques CA:TRUE pathlen:0 et usages critiques Certificate Sign, CRL Sign.
+- Validité affichée du 20 décembre 2026 à 17:50:03 GMT au 19 décembre 2031 à 17:50:03 GMT, soit 1825 jours.
+- La sortie de vérification de chaîne n'est pas visible dans cette capture. P1-S1-02 reste à compléter avant de déclarer la chaîne vérifiée. Retour des certificats vers l'émettrice encore à effectuer.
+
+### 2026-12-20 — CSR de l'émettrice et support de transfert — Anouar
+
+- Anouar confirme par sorties terminal que seule l'interface lo reste et que les dossiers CA sont initialisés sous `/root/pki/issuing` avec serial et crlnumber à 2000.
+- Capture de la vérification de CSR enregistrée et indexée. `Certificate request self-signature verify OK`, sujet AtlasLog Issuing CA GRP04, O Université Mundiapolis et OU 3ALI-SEC-2627.
+- Préparation d'une image brute FAT16 de 64 Mio, label ZALS-PKI, pour les échanges publics prévus dans la décision du 16 décembre. Image exclue de Git. Contient initialement les deux configurations publiques uniquement. Liste des fichiers et système de fichiers contrôlés avec mtools et fsck.fat en lecture seule.
+- Montage prévu directement sur le disque invité vdb, sans partition. Transfert effectif de la CSR et signature par la racine encore à effectuer. La sauvegarde chiffrée demeure sur sa clé USB dédiée.
+
+### 2026-12-20 — émettrice sans réseau — Anouar
+
+- Transfert de la configuration dans `/root/pki/issuing/openssl-issuing.cnf` et lecture du CN GRP04 confirmés par Anouar.
+- Accès par console série activé, connexion et login confirmés par Anouar avant suppression du réseau.
+- Retrait temporaire d'OpenSSH demandé via la console, puis arrêt. La capture de matériel ne prouve pas à elle seule la désinstallation du paquet.
+- Capture P0-07-01 enregistrée et indexée. `atl-ica-GRP04` arrêtée, UUID 94292950-80ad-4d5d-9142-3da44621ec03, sans carte réseau dans la liste complète du matériel.
+- Prochaine étape, démarrer via console série, contrôler les interfaces et initialiser les dossiers de l'émettrice avant génération de la clé.
+
+### 2026-12-20 — reprise et préparation de l'émettrice — Anouar
+
+- Après récupération des nouvelles références par Anouar, intégration locale en avance rapide de main jusqu'à ebb9b05. Les anciennes branches PKI et audit client sont intégrées dans main. Suite du travail sur `feat/anouar/p1-s1-ica`.
+- L'installation précédente de l'émettrice a été interrompue par l'arrêt du PC. Anouar a supprimé puis recréé la VM via virt-manager.
+- Connexion SSH de préparation confirmée sur 192.168.122.5, MAC 52:54:00:ba:66:46. Disque 8 Go avec LVM confirmé par les sorties fournies. CPU et RAM actuels à relever.
+- Capture de préparation enregistrée et indexée. Hostname `atl-ica-GRP04`, Ubuntu affiché 24.04.5 LTS après les mises à jour, noyau 6.8.0-155-generic, OpenSSL 3.0.13 et 3,2 Go libres sur /. Changement du Boot ID confirmé après redémarrage.
+- OpenSSH utilisé temporairement à la demande d'Anouar. Retrait du service et de la carte réseau prévu avant génération de la clé de l'émettrice.
+- Configuration `pki/openssl/openssl-issuing.cnf` extraite du modèle P1 §6.3 pour GRP04. Transfert dans la VM et mise hors réseau à effectuer. Aucune clé d'émettrice générée à ce stade.
+
 ### 2026-12-16 — test de lecture de la sauvegarde réussi — Anouar
 
 - Capture enregistrée et indexée. Le déchiffrement de `rca-backup-20261216.tar.gz.enc` suivi de `tar tzf -` affiche les fichiers attendus, dont `root/private/root.key.pem`, le certificat, la CRL, la configuration et les fichiers de base de la CA.

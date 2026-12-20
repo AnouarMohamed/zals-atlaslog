@@ -1,0 +1,64 @@
+Public PKI export verification on 2026-12-20
+
+$ openssl verify -check_ss_sig -CAfile pki/public/root.cert.pem pki/public/root.cert.pem
+pki/public/root.cert.pem: OK
+Exit code 0
+
+$ openssl req -in pki/csr/issuing.csr.pem -noout -verify -subject
+Certificate request self-signature verify OK
+subject=O=Université Mundiapolis, OU=3ALI-SEC-2627, CN=AtlasLog Issuing CA GRP04
+Exit code 0
+
+$ openssl verify -CAfile pki/public/root.cert.pem pki/issued/issuing.cert.pem
+pki/issued/issuing.cert.pem: OK
+Exit code 0
+
+$ openssl verify -CAfile pki/public/root.cert.pem -crl_check -CRLfile pki/crl/root.crl.pem pki/issued/issuing.cert.pem
+pki/issued/issuing.cert.pem: OK
+Exit code 0
+
+$ openssl crl -in pki/crl/root.crl.pem -noout -verify -CAfile pki/public/root.cert.pem
+verify OK
+Exit code 0
+
+$ openssl crl -in pki/crl/issuing.crl.pem -noout -verify -CAfile pki/issued/issuing.cert.pem
+verify OK
+Exit code 0
+
+$ openssl x509 -in pki/public/root.cert.pem -noout -subject -issuer -dates -ext basicConstraints,keyUsage
+subject=O=Université Mundiapolis, OU=3ALI-SEC-2627, CN=AtlasLog Root CA GRP04
+issuer=O=Université Mundiapolis, OU=3ALI-SEC-2627, CN=AtlasLog Root CA GRP04
+notBefore=Dec 16 20:30:29 2026 GMT
+notAfter=Dec 13 20:30:29 2036 GMT
+X509v3 Basic Constraints: critical
+    CA:TRUE
+X509v3 Key Usage: critical
+    Certificate Sign, CRL Sign
+Exit code 0
+
+$ openssl x509 -in pki/issued/issuing.cert.pem -noout -subject -issuer -dates -ext basicConstraints,keyUsage
+subject=O=Université Mundiapolis, OU=3ALI-SEC-2627, CN=AtlasLog Issuing CA GRP04
+issuer=O=Université Mundiapolis, OU=3ALI-SEC-2627, CN=AtlasLog Root CA GRP04
+notBefore=Dec 20 17:50:03 2026 GMT
+notAfter=Dec 19 17:50:03 2031 GMT
+X509v3 Basic Constraints: critical
+    CA:TRUE, pathlen:0
+X509v3 Key Usage: critical
+    Certificate Sign, CRL Sign
+Exit code 0
+
+$ openssl crl -in pki/crl/root.crl.pem -noout -issuer -lastupdate -nextupdate
+issuer=O=Université Mundiapolis, OU=3ALI-SEC-2627, CN=AtlasLog Root CA GRP04
+lastUpdate=Dec 16 20:32:29 2026 GMT
+nextUpdate=Jun 14 20:32:29 2027 GMT
+Exit code 0
+
+$ openssl crl -in pki/crl/issuing.crl.pem -noout -issuer -lastupdate -nextupdate
+issuer=O=Université Mundiapolis, OU=3ALI-SEC-2627, CN=AtlasLog Issuing CA GRP04
+lastUpdate=Dec 20 17:59:19 2026 GMT
+nextUpdate=Jan 19 17:59:19 2027 GMT
+Exit code 0
+
+CSR and issuing certificate public keys match.
+
+Chain contents match issuing certificate followed by root certificate.

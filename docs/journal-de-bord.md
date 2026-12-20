@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-20 — création du backup racine actualisé — Anouar
+
+- Démontage puis détachement USB de l'émettrice confirmés avec succès. Support ensuite attaché à la racine.
+- Sorties et capture racine confirmant le label ZALS-BACKUP, UUID 7838-73F7 et interface lo seule.
+- Capture enregistrée et indexée. Sauvegarde chiffrée `/mnt/usb/rca-backup-20261220.tar.gz.enc` créée, code de sortie 0 et SHA-256 affichés.
+- Cette capture montre le code de sortie après création, sans déchiffrement ni liste d'archive. Validation de lecture du backup actualisé encore à effectuer. Conserver le backup du 16 décembre.
+
 ### 2026-12-20 — sauvegarde chiffrée de l'émettrice lisible — Anouar
 
 - Clé USB ZALS-BACKUP, UUID 7838-73F7, identifiée sur Fedora, démontée et attachée temporairement par USB à l'émettrice. Attachement actif uniquement, sans configuration persistante.

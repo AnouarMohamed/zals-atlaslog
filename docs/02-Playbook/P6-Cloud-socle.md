@@ -26,7 +26,7 @@ tags: [zals, playbook, p6, socle, aws]
 Variables utilisées dans CloudShell (à définir au début de chaque session) :
 
 ```bash
-export G={{grpnn}}                         # ex. grp03
+export G=grp04                         # ex. grp03
 export R=eu-west-3
 export ACC=$(aws sts get-caller-identity --query Account --output text)
 ```
@@ -37,11 +37,11 @@ export ACC=$(aws sts get-caller-identity --query Account --output text)
 
 | # | Action | Où |
 |---|---|---|
-| 1 | Créer le compte avec une adresse e-mail du groupe (`zals.{{grpnn}}@…`), plan **Free** | aws.amazon.com |
+| 1 | Créer le compte avec une adresse e-mail du groupe (`zals.grp04@…`), plan **Free** | aws.amazon.com |
 | 2 | **MFA sur le compte root** (application TOTP) ; codes → `<VAULT:aws/root-mfa>` | `Compte → Informations d'identification de sécurité` |
 | 3 | Vérifier qu'il n'existe **aucune clé d'accès root** | idem |
-| 4 | Créer un groupe IAM `grp-admins-{{grpnn}}` avec la politique `AdministratorAccess` **et** une condition MFA (politique ci-dessous) | IAM |
-| 5 | Créer l'utilisateur IAM `anouar.{{nom}}` (console uniquement, pas de clé d'accès), MFA obligatoire, membre de `grp-admins-{{grpnn}}` | IAM |
+| 4 | Créer un groupe IAM `grp-admins-grp04` avec la politique `AdministratorAccess` **et** une condition MFA (politique ci-dessous) | IAM |
+| 5 | Créer l'utilisateur IAM `anouar.{{nom}}` (console uniquement, pas de clé d'accès), MFA obligatoire, membre de `grp-admins-grp04` | IAM |
 | 6 | Se déconnecter du root ; **ne plus l'utiliser** | — |
 | 7 | Créer une alerte budgétaire à 1 USD (aussi comptée en bonus P6-B1) | Billing → Budgets |
 
@@ -130,8 +130,8 @@ aws s3api put-bucket-policy --bucket $B --policy '{"Version":"2012-10-17","State
 ```
 
 ```bash
-# [atl-cli-{{GRPnn}}] — même test depuis « Internet » sans aucun identifiant
-curl -s https://atlaslog-docs-{{grpnn}}.s3.eu-west-3.amazonaws.com/archives/doc-test.txt
+# [atl-cli-GRP04] — même test depuis « Internet » sans aucun identifiant
+curl -s https://atlaslog-docs-grp04.s3.eu-west-3.amazonaws.com/archives/doc-test.txt
 #   attendu : <Code>AccessDenied</Code>
 ```
 

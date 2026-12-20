@@ -55,7 +55,7 @@ Côté OPNsense : `Firewall → Log Files → Live View`, filtre source `10.100.
 
 > [!example] 📸 CAPTURE `P4-S1-01` — Isolation (preuve exigée : ping refusé)
 > **Quoi :** les tests ci-dessus et la ligne de blocage OPNsense correspondante (même horodatage).
-> **Fichier :** `evidence/P4/P4-S1-01_atl-dc-{{GRPnn}}_AAAAMMJJ_soufiane.png` + `…_atl-vpn-…_louki.png`
+> **Fichier :** `evidence/P4/P4-S1-01_atl-dc-GRP04_AAAAMMJJ_soufiane.png` + `…_atl-vpn-…_louki.png`
 > **Rapport :** chapitre Virtualisation, P4-S1.
 
 > [!example] 📸 CAPTURE `P4-S1-02` — Schéma des réseaux virtuels

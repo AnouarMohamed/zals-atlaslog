@@ -1,11 +1,11 @@
 ---
 titre: Rapport d'audit avec remédiations et preuves — modèle
 livrable: 2 / 3 (CdC §10)
-groupe: ZALS ({{GRPnn}})
+groupe: ZALS (GRP04)
 tags: [zals, rapport, audit, modele]
 ---
 
-# Rapport d'audit avec remédiations et preuves — AtlasLog ({{GRPnn}})
+# Rapport d'audit avec remédiations et preuves — AtlasLog (GRP04)
 
 > [!info] Mode d'emploi
 > - Chaque section « Partie » suit la même structure : **état initial → tests → écarts → mesures → état final → preuves**.

@@ -11,7 +11,7 @@ tags: [zals, playbook, p3, socle]
 > Les données de PostgreSQL sont sur un volume LUKS2 illisible VM éteinte, avec une clé de secours hors VM ; les mots de passe applicatifs sont hachés en bcrypt coût 12 ; une sauvegarde 3-2-1 automatique existe et une restauration complète a réussi.
 
 > [!danger] ⛔ NE PAS COMMENCER AVANT
-> P2 validé. Pour P3-S3 : le bucket `atlaslog-backup-{{grpnn}}` et l'utilisateur IAM `svc-backup` créés par Anouar ([P6-Cloud-socle — §P6-S1b — Bucket de sauvegarde et identité svc-backup](P6-Cloud-socle.md)).
+> P2 validé. Pour P3-S3 : le bucket `atlaslog-backup-grp04` et l'utilisateur IAM `svc-backup` créés par Anouar ([P6-Cloud-socle — §P6-S1b — Bucket de sauvegarde et identité svc-backup](P6-Cloud-socle.md)).
 
 | Étape | Responsable | Relecteur |
 |---|---|---|
@@ -32,7 +32,7 @@ tags: [zals, playbook, p3, socle]
 ### 1. Créer le volume
 
 ```bash
-# [atl-db-{{GRPnn}}] root
+# [atl-db-GRP04] root
 apt install -y cryptsetup
 lsblk                                         # repérer le disque vide de 10 Go : /dev/sdb ⚠ vérifier !
 cryptsetup luksFormat --type luks2 --cipher aes-xts-plain64 --key-size 512 \
@@ -99,15 +99,15 @@ cryptsetup open /dev/sdb pgdata && mount /var/lib/postgresql && systemctl start 
 
 > [!example] 📸 CAPTURE `P3-S1-01` — lsblk et luksDump (preuve exigée)
 > **Quoi :** `lsblk -f` (pile `sdb → crypto_LUKS → pgdata → /var/lib/postgresql`) et `cryptsetup luksDump /dev/sdb` (LUKS2, aes-xts, argon2id, 2 keyslots).
-> **Fichier :** `evidence/P3/P3-S1-01_atl-db-{{GRPnn}}_AAAAMMJJ_zakaria.png`
+> **Fichier :** `evidence/P3/P3-S1-01_atl-db-GRP04_AAAAMMJJ_zakaria.png`
 
 > [!example] 📸 CAPTURE `P3-S1-02` — Volume illisible fermé
 > **Quoi :** l'échec du `mount`, le `hexdump` et l'absence de résultat `strings`.
-> **Fichier :** `evidence/P3/P3-S1-02_atl-db-{{GRPnn}}_AAAAMMJJ_zakaria.png`
+> **Fichier :** `evidence/P3/P3-S1-02_atl-db-GRP04_AAAAMMJJ_zakaria.png`
 
 > [!example] 📸 CAPTURE `P3-S1-03` — Invite de déchiffrement au démarrage
 > **Quoi :** console VMware de atl-db au démarrage, invite de phrase de passe pour `pgdata`.
-> **Fichier :** `evidence/P3/P3-S1-03_atl-db-{{GRPnn}}_AAAAMMJJ_zakaria.png`
+> **Fichier :** `evidence/P3/P3-S1-03_atl-db-GRP04_AAAAMMJJ_zakaria.png`
 
 > [!success] 💾 COMMIT
 > **Branche :** `feat/zakaria/p3-s1-luks` · **Fichiers :** `data/luks/procedure-demarrage.md`, `data/luks/crypttab.example`, `data/luks/README.md` (paramètres expliqués), preuves · **Message :** `feat(p3-s1): volume LUKS2 pour PostgreSQL et procedure de deverrouillage`
@@ -128,7 +128,7 @@ printf '[Unit]\nRequiresMountsFor=/var/lib/postgresql\n' > /etc/systemd/system/p
 systemctl daemon-reload
 ```
 
-Certificat serveur `atl-db-{{GRPnn}}.{{grpnn}}.atlaslog.local` : même procédure que [P1-Reseau-socle — §6.4 Émettre les certificats serveur](P1-Reseau-socle.md) (CSR générée sur atl-db, signée sur atl-ica avec un fichier `ext/atl-db.ext` dont le SAN est `DNS:atl-db-{{GRPnn}}.{{grpnn}}.atlaslog.local, IP:10.100.0.67`).
+Certificat serveur `atl-db-GRP04.grp04.atlaslog.local` : même procédure que [P1-Reseau-socle — §6.4 Émettre les certificats serveur](P1-Reseau-socle.md) (CSR générée sur atl-db, signée sur atl-ica avec un fichier `ext/atl-db.ext` dont le SAN est `DNS:atl-db-GRP04.grp04.atlaslog.local, IP:10.100.0.67`).
 
 ```bash
 install -o postgres -g postgres -m 600 atl-db.key.pem  /etc/postgresql/16/main/server.key
@@ -231,7 +231,7 @@ chmod 640 /etc/atlasapp/env ; chown root:atlasapp /etc/atlasapp/env
 ```
 
 > [!warning] `verify-full`
-> Le client vérifie que le certificat de la base est signé par notre PKI **et** que le nom correspond. `DB_HOST` doit donc être le nom DNS (`atl-db-{{GRPnn}}.{{grpnn}}.atlaslog.local`) ou l'IP présente dans le SAN (10.100.0.67, prévue dans `atl-db.ext`).
+> Le client vérifie que le certificat de la base est signé par notre PKI **et** que le nom correspond. `DB_HOST` doit donc être le nom DNS (`atl-db-GRP04.grp04.atlaslog.local`) ou l'IP présente dans le SAN (10.100.0.67, prévue dans `atl-db.ext`).
 
 Ajouter dans `/etc/systemd/system/atlasapp.service`, section `[Service]` : `EnvironmentFile=/etc/atlasapp/env`.
 
@@ -245,7 +245,7 @@ Ajouter dans `/etc/systemd/system/atlasapp.service`, section `[Service]` : `Envi
 `/opt/atlasapp/app.py` (version dépôt : `web/app/app.py`) :
 
 ```python
-"""AtlasLog — application métier de démonstration (groupe {{GRPnn}})."""
+"""AtlasLog — application métier de démonstration (groupe GRP04)."""
 import os
 import bcrypt
 import psycopg
@@ -280,7 +280,7 @@ def mask(value: str, visible: int = 4) -> str:
     return "•" * max(len(value) - visible, 0) + value[-visible:]
 
 
-LOGIN = """<h1>AtlasLog ({{GRPnn}})</h1><form method=post>
+LOGIN = """<h1>AtlasLog (GRP04)</h1><form method=post>
 <input name=username placeholder=Identifiant> <input name=password type=password placeholder="Mot de passe">
 <button>Connexion</button></form><p>{{ msg }}</p>"""
 
@@ -371,15 +371,15 @@ sudo -u postgres psql atlasapp -c "INSERT INTO app_user(username,password_hash) 
 #   attendu : violation de la contrainte CHECK (un mot de passe en clair est impossible)
 ```
 
-Depuis atl-cli : se connecter sur `https://www.{{grpnn}}.atlaslog.local` avec `agent.zals` → la liste des clients s'affiche. C'est le **flux métier complet** cli → OPNsense → web → OPNsense → db (P1-S3).
+Depuis atl-cli : se connecter sur `https://www.grp04.atlaslog.local` avec `agent.zals` → la liste des clients s'affiche. C'est le **flux métier complet** cli → OPNsense → web → OPNsense → db (P1-S3).
 
 > [!example] 📸 CAPTURE `P3-S2-01` — Extrait anonymisé de la table (preuve exigée)
 > **Quoi :** les trois requêtes ci-dessus (préfixes `$2b$12$`, 0 non conforme, refus du clair). Ne jamais montrer un hachage complet.
-> **Fichier :** `evidence/P3/P3-S2-01_atl-db-{{GRPnn}}_AAAAMMJJ_zakaria.png`
+> **Fichier :** `evidence/P3/P3-S2-01_atl-db-GRP04_AAAAMMJJ_zakaria.png`
 
 > [!example] 📸 CAPTURE `P3-S2-02` — Script de hachage
 > **Quoi :** fonctions `hash_password` / `check_password` et `BCRYPT_COST = 12` dans l'éditeur, plus l'écran de l'application connectée.
-> **Fichier :** `evidence/P3/P3-S2-02_atl-web-{{GRPnn}}_AAAAMMJJ_zakaria.png`
+> **Fichier :** `evidence/P3/P3-S2-02_atl-web-GRP04_AAAAMMJJ_zakaria.png`
 
 > [!success] 💾 COMMIT
 > **Branche :** `feat/zakaria/p3-s2-app-bcrypt` · **Fichiers :** `web/app/app.py`, `web/app/seed.py`, `web/app/requirements.txt`, `web/systemd/atlasapp.service`, `web/app/env.example` (valeurs `<VAULT:...>`), `db/postgresql/99-zals.conf`, `db/postgresql/pg_hba.conf`, `db/postgresql/schema.sql`, preuves · **Message :** `feat(p3-s2): application Flask, PostgreSQL TLS et bcrypt cout 12`
@@ -394,7 +394,7 @@ Depuis atl-cli : se connecter sur `https://www.{{grpnn}}.atlaslog.local` avec `a
 |---|---|---|---|
 | 1 (production) | disque LUKS de atl-db | `/var/lib/postgresql` | LUKS |
 | 2 (locale, autre support) | **3e disque virtuel stocké sur un disque/clé USB externe du PC de Zakaria** | `/srv/backup` sur atl-db | restic (AES-256) |
-| 3 (hors site) | AWS S3 | `atlaslog-backup-{{grpnn}}/restic` | restic + SSE-S3 |
+| 3 (hors site) | AWS S3 | `atlaslog-backup-grp04/restic` | restic + SSE-S3 |
 
 « 2 supports » = SSD interne du PC (copie 1) et disque externe (copie 2) ; « 1 hors site » = S3.
 
@@ -424,7 +424,7 @@ AWS_ACCESS_KEY_ID=<VAULT:aws/svc-backup-key-id>
 AWS_SECRET_ACCESS_KEY=<VAULT:aws/svc-backup-secret>
 AWS_DEFAULT_REGION=eu-west-3
 REPO_LOCAL=/srv/backup/restic
-REPO_S3=s3:https://s3.eu-west-3.amazonaws.com/atlaslog-backup-{{grpnn}}/restic
+REPO_S3=s3:https://s3.eu-west-3.amazonaws.com/atlaslog-backup-grp04/restic
 EOF
 chmod 600 /etc/restic/env
 set -a ; . /etc/restic/env ; set +a
@@ -454,7 +454,7 @@ sha256sum "$DUMP_DIR/atlasapp-$STAMP.dump" > "$DUMP_DIR/atlasapp-$STAMP.sha256"
 
 # 2. Copie 2 (support local distinct) puis copie 3 (hors site)
 for REPO in "$REPO_LOCAL" "$REPO_S3"; do
-  restic -r "$REPO" backup "$DUMP_DIR" --tag atlasapp --host atl-db-{{GRPnn}}
+  restic -r "$REPO" backup "$DUMP_DIR" --tag atlasapp --host atl-db-GRP04
   restic -r "$REPO" forget --tag atlasapp --keep-daily 7 --keep-weekly 4 --prune
   restic -r "$REPO" check
 done
@@ -518,15 +518,15 @@ Pour une restauration **de bout en bout**, faire pointer temporairement l'applic
 
 > [!example] 📸 CAPTURE `P3-S3-01` — Script et planification
 > **Quoi :** `systemctl list-timers zals-backup.timer` et le journal d'une exécution réussie (local + S3 + check).
-> **Fichier :** `evidence/P3/P3-S3-01_atl-db-{{GRPnn}}_AAAAMMJJ_zakaria.png`
+> **Fichier :** `evidence/P3/P3-S3-01_atl-db-GRP04_AAAAMMJJ_zakaria.png`
 
 > [!example] 📸 CAPTURE `P3-S3-02` — Trois copies, deux supports, un hors site
-> **Quoi :** `restic snapshots` sur les deux dépôts ; `lsblk` montrant `/srv/backup` ; console S3 du bucket `atlaslog-backup-{{grpnn}}` avec le dossier `restic/`.
-> **Fichier :** `evidence/P3/P3-S3-02_atl-db-{{GRPnn}}_AAAAMMJJ_zakaria.png` + capture console AWS (Anouar)
+> **Quoi :** `restic snapshots` sur les deux dépôts ; `lsblk` montrant `/srv/backup` ; console S3 du bucket `atlaslog-backup-grp04` avec le dossier `restic/`.
+> **Fichier :** `evidence/P3/P3-S3-02_atl-db-GRP04_AAAAMMJJ_zakaria.png` + capture console AWS (Anouar)
 
 > [!example] 📸 CAPTURE `P3-S3-03` — Base restaurée (preuve exigée)
 > **Quoi :** sortie de la comparaison (mêmes comptes, même md5) **et** l'application affichant les clients depuis `atlasapp_restore`.
-> **Fichier :** `evidence/P3/P3-S3-03_atl-db-{{GRPnn}}_AAAAMMJJ_zakaria.png`
+> **Fichier :** `evidence/P3/P3-S3-03_atl-db-GRP04_AAAAMMJJ_zakaria.png`
 
 > [!success] 💾 COMMIT
 > **Branche :** `feat/zakaria/p3-s3-backup` · **Fichiers :** `data/backup/zals-backup.sh`, `data/backup/zals-backup.service`, `data/backup/zals-backup.timer`, `data/backup/restic.env.example`, `data/backup/procedure-restauration.md`, preuves · **Message :** `feat(p3-s3): sauvegarde 3-2-1 restic (local + S3) et restauration testee`

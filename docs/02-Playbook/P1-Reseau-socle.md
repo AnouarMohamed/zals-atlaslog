@@ -28,7 +28,7 @@ tags: [zals, playbook, p1, socle]
 
 ---
 
-## §1 — Installer OPNsense (`atl-vpn-{{GRPnn}}`)
+## §1 — Installer OPNsense (`atl-vpn-GRP04`)
 
 | | |
 |---|---|
@@ -63,14 +63,14 @@ Dans le menu console :
 ### 1.4 Premier accès à la GUI depuis atl-admin
 
 1. Allumer `atl-admin` (adresse 10.100.0.4, P0-07b), ouvrir Firefox : `https://10.100.0.2`.
-2. Assistant : hostname `atl-vpn-{{GRPnn}}`, domaine `{{grpnn}}.atlaslog.local`, fuseau `Africa/Casablanca`, DNS : laisser vide (Unbound), **décocher** « Block RFC1918 Private Networks » sur le WAN, laisser « Block bogon networks » coché.
+2. Assistant : hostname `atl-vpn-GRP04`, domaine `grp04.atlaslog.local`, fuseau `Africa/Casablanca`, DNS : laisser vide (Unbound), **décocher** « Block RFC1918 Private Networks » sur le WAN, laisser « Block bogon networks » coché.
 3. `System → Firmware → Status → Check for updates` : appliquer toutes les mises à jour, redémarrer.
 4. `System → Access → Users` : créer `louki.{{nom}}` (groupe admins) → `<VAULT:opnsense/louki>` ; activer TOTP plus tard (bonus).
 5. `System → Settings → Administration` : protocole HTTPS ; « Listen interfaces » = **LAN** uniquement ; désactiver l'accès SSH.
 
 > [!example] 📸 CAPTURE `P1-01-01` — Tableau de bord OPNsense
-> **Quoi :** page « Dashboard » (version, hostname `atl-vpn-{{GRPnn}}`, interfaces WAN et LAN). L'URL `https://10.100.0.2` visible.
-> **Fichier :** `evidence/P1/P1-01-01_atl-vpn-{{GRPnn}}_AAAAMMJJ_louki.png`
+> **Quoi :** page « Dashboard » (version, hostname `atl-vpn-GRP04`, interfaces WAN et LAN). L'URL `https://10.100.0.2` visible.
+> **Fichier :** `evidence/P1/P1-01-01_atl-vpn-GRP04_AAAAMMJJ_louki.png`
 > **Rapport :** P1, architecture du périmètre.
 
 **Retour arrière** : snapshot `AAAAMMJJ-J1-opnsense-installe` (OPNsense n'est pas un DC : la restauration est autorisée).
@@ -108,7 +108,7 @@ Dans le menu console :
 
 > [!example] 📸 CAPTURE `P1-02-01` — Règle WAN
 > **Quoi :** liste des règles WAN avec F18.
-> **Fichier :** `evidence/P1/P1-02-01_atl-vpn-{{GRPnn}}_AAAAMMJJ_louki.png`
+> **Fichier :** `evidence/P1/P1-02-01_atl-vpn-GRP04_AAAAMMJJ_louki.png`
 
 ---
 
@@ -178,7 +178,7 @@ Tant que la matrice complète (§10) n'est pas appliquée, une interface WireGua
 | atl-cli | 10.100.0.162/27 | wg-ext / 51823 | 10.100.0.161 |
 
 ```bash
-# [atl-web-{{GRPnn}}] en tant que zakaria.{{nom}}
+# [atl-web-GRP04] en tant que zakaria.{{nom}}
 sudo apt install -y wireguard
 sudo -i
 umask 077
@@ -190,7 +190,7 @@ Louki crée le peer dans OPNsense : `VPN → WireGuard → Peers → +`
 
 | Champ | Valeur (atl-web) |
 |---|---|
-| Name | `atl-web-{{GRPnn}}` |
+| Name | `atl-web-GRP04` |
 | Public key | clé publique transmise |
 | Allowed IPs | `10.100.0.66/32` |
 | Endpoint address / port | vides (c'est la VM qui se connecte) |
@@ -202,7 +202,7 @@ Puis `Apply`.
 Sur la VM, créer `/etc/wireguard/wg0.conf` :
 
 ```ini
-# /etc/wireguard/wg0.conf — [atl-web-{{GRPnn}}]   (droits 600, propriétaire root)
+# /etc/wireguard/wg0.conf — [atl-web-GRP04]   (droits 600, propriétaire root)
 [Interface]
 Address    = 10.100.0.66/27
 PrivateKey = <contenu de /etc/wireguard/private.key>
@@ -219,7 +219,7 @@ PersistentKeepalive = 25
 ```
 
 ```bash
-# [atl-web-{{GRPnn}}] root
+# [atl-web-GRP04] root
 chmod 600 /etc/wireguard/wg0.conf
 systemctl enable --now wg-quick@wg0
 wg show
@@ -246,7 +246,7 @@ curl -s https://ifconfig.me ; echo   # doit afficher l'IP publique de la box de 
 
 > [!example] 📸 CAPTURE `P1-S3-01` — Tunnel actif sur la VM
 > **Quoi :** `wg show` + `curl ifconfig.me` (IP de la box de Louki, 2 derniers octets masqués dans le rapport).
-> **Fichier :** `evidence/P1/P1-S3-01_atl-web-{{GRPnn}}_AAAAMMJJ_zakaria.png` (une par VM : web, db, cli, dc)
+> **Fichier :** `evidence/P1/P1-S3-01_atl-web-GRP04_AAAAMMJJ_zakaria.png` (une par VM : web, db, cli, dc)
 > **Rapport :** P1-S3, preuve que chaque poste est relié et sort par OPNsense.
 
 **Dépannage**
@@ -267,7 +267,7 @@ curl -s https://ifconfig.me ; echo   # doit afficher l'IP publique de la box de 
 # [atl-dc] — télécharger l'installeur depuis https://www.wireguard.com/install/ et l'installer
 ```
 
-1. Ouvrir WireGuard → `Add Tunnel → Add empty tunnel…` : nom `wg-prod`. Une clé privée est générée ; **copier la clé publique** et la transmettre à Louki (peer `atl-dc-{{GRPnn}}`, Allowed IPs `10.100.0.34/32`, instance `wg-prod`).
+1. Ouvrir WireGuard → `Add Tunnel → Add empty tunnel…` : nom `wg-prod`. Une clé privée est générée ; **copier la clé publique** et la transmettre à Louki (peer `atl-dc-GRP04`, Allowed IPs `10.100.0.34/32`, instance `wg-prod`).
 2. Compléter la configuration :
 
 ```ini
@@ -296,14 +296,14 @@ ping 10.100.0.33
 > - La carte NAT est en DHCP : la promotion AD affichera un avertissement, c'est normal.
 > - Après la promotion (§5), empêcher le DC d'enregistrer l'adresse de sa carte NAT dans le DNS : propriétés de la carte NAT → IPv4 → Avancé → DNS → **décocher « Enregistrer les adresses de cette connexion dans le DNS »**.
 > - Console DNS → propriétés du serveur → onglet Interfaces → **écouter uniquement sur 10.100.0.34**.
-> - Vérifier : `nslookup atl-dc-{{GRPnn}}.{{grpnn}}.atlaslog.local` ne renvoie **que** 10.100.0.34.
+> - Vérifier : `nslookup atl-dc-GRP04.grp04.atlaslog.local` ne renvoie **que** 10.100.0.34.
 
 ### 4.3 Test inter-postes (preuve P1-S3)
 
 Le CdC exige « ping et flux métier entre VM hébergées sur des postes différents ».
 
 ```bash
-# [atl-admin-{{GRPnn}}] (PC Louki) → DC (PC Soufiane) et web (PC Zakaria)
+# [atl-admin-GRP04] (PC Louki) → DC (PC Soufiane) et web (PC Zakaria)
 ping -c4 10.100.0.34
 ping -c4 10.100.0.66
 ```
@@ -318,7 +318,7 @@ Le **flux métier** sera démontré en §8 : `atl-cli` (PC Anouar) → OPNsense 
 
 > [!example] 📸 CAPTURE `P1-S3-02` — Ping entre postes
 > **Quoi :** les deux `ping` réussis depuis `atl-admin`.
-> **Fichier :** `evidence/P1/P1-S3-02_atl-admin-{{GRPnn}}_AAAAMMJJ_louki.png`
+> **Fichier :** `evidence/P1/P1-S3-02_atl-admin-GRP04_AAAAMMJJ_louki.png`
 
 > [!example] 📸 CAPTURE `P1-S3-03` — Trafic chiffré
 > **Quoi :** Wireshark sur la carte physique du PC de Soufiane : protocole WireGuard, contenu chiffré, aucun ICMP visible.
@@ -327,7 +327,7 @@ Le **flux métier** sera démontré en §8 : `atl-cli` (PC Anouar) → OPNsense 
 
 > [!example] 📸 CAPTURE `P1-S3-04` — Vue OPNsense
 > **Quoi :** `VPN → WireGuard → Status` : les 4 peers avec un handshake récent.
-> **Fichier :** `evidence/P1/P1-S3-04_atl-vpn-{{GRPnn}}_AAAAMMJJ_louki.png`
+> **Fichier :** `evidence/P1/P1-S3-04_atl-vpn-GRP04_AAAAMMJJ_louki.png`
 
 > [!success] 💾 COMMIT
 > **Branche :** `feat/louki/p1-s3-wireguard`
@@ -360,8 +360,8 @@ sudo systemctl restart chrony && chronyc sources -v
 ```powershell
 # [atl-dc] PowerShell administrateur
 Install-ADDSForest `
-  -DomainName "{{grpnn}}.atlaslog.local" `
-  -DomainNetbiosName "{{GRPnn}}" `
+  -DomainName "grp04.atlaslog.local" `
+  -DomainNetbiosName "GRP04" `
   -InstallDns `
   -SafeModeAdministratorPassword (Read-Host -AsSecureString "Mot de passe DSRM")   # → <VAULT:ad/dsrm>
 # redémarrage automatique
@@ -380,9 +380,9 @@ Puis appliquer l'encadré « Points délicats » du §4.2 (enregistrement DNS de
 Créer les enregistrements DNS des VM :
 
 ```powershell
-$z = "{{grpnn}}.atlaslog.local"
-@{ "atl-vpn-{{GRPnn}}"="10.100.0.2"; "atl-siem-{{GRPnn}}"="10.100.0.3"; "atl-admin-{{GRPnn}}"="10.100.0.4";
-   "atl-web-{{GRPnn}}"="10.100.0.66"; "atl-db-{{GRPnn}}"="10.100.0.67" }.GetEnumerator() |
+$z = "grp04.atlaslog.local"
+@{ "atl-vpn-GRP04"="10.100.0.2"; "atl-siem-GRP04"="10.100.0.3"; "atl-admin-GRP04"="10.100.0.4";
+   "atl-web-GRP04"="10.100.0.66"; "atl-db-GRP04"="10.100.0.67" }.GetEnumerator() |
   ForEach-Object { Add-DnsServerResourceRecordA -ZoneName $z -Name $_.Key -IPv4Address $_.Value -CreatePtr }
 Add-DnsServerPrimaryZone -NetworkId "10.100.0.0/24" -ReplicationScope Domain   # zone inverse, avant -CreatePtr si erreur
 Get-DnsServerResourceRecord -ZoneName $z -RRType A
@@ -391,7 +391,7 @@ Get-DnsServerResourceRecord -ZoneName $z -RRType A
 ### 5.3 Unbound : relayer la zone AD (Louki)
 
 1. `Services → Unbound DNS → General` : Enable ; interfaces d'écoute LAN, WG_PROD, WG_DMZ ; « DNSSEC » coché.
-2. `Services → Unbound DNS → Query Forwarding` ⚠ (ou « Domain Overrides » selon la version) : domaine `{{grpnn}}.atlaslog.local` → serveur `10.100.0.34`.
+2. `Services → Unbound DNS → Query Forwarding` ⚠ (ou « Domain Overrides » selon la version) : domaine `grp04.atlaslog.local` → serveur `10.100.0.34`.
 3. Domaine inverse `0.100.10.in-addr.arpa` → `10.100.0.34`.
 4. ⚠ Si la résolution échoue avec DNSSEC : ajouter le domaine dans les « domaines non sécurisés » (`domain-insecure`) — la zone `.local` interne n'est pas signée.
 5. `Services → Unbound DNS → Access Lists` : autoriser 10.100.0.0/24.
@@ -399,18 +399,18 @@ Get-DnsServerResourceRecord -ZoneName $z -RRType A
 **Vérification**
 
 ```bash
-# [atl-web-{{GRPnn}}]
-resolvectl query atl-dc-{{GRPnn}}.{{grpnn}}.atlaslog.local     # → 10.100.0.34
+# [atl-web-GRP04]
+resolvectl query atl-dc-GRP04.grp04.atlaslog.local     # → 10.100.0.34
 resolvectl query archive.ubuntu.com                              # → adresse publique
 chronyc sources                                                  # ^* 10.100.0.65
 ```
 
 > [!example] 📸 CAPTURE `P1-05-01` — Résolution interne et NTP
 > **Quoi :** les trois commandes ci-dessus sur atl-web ; `w32tm /query /status` sur le DC.
-> **Fichier :** `evidence/P1/P1-05-01_atl-web-{{GRPnn}}_AAAAMMJJ_zakaria.png` et `…_atl-dc-…_soufiane.png`
+> **Fichier :** `evidence/P1/P1-05-01_atl-web-GRP04_AAAAMMJJ_zakaria.png` et `…_atl-dc-…_soufiane.png`
 
 > [!success] 💾 COMMIT
-> **Branche :** `feat/soufiane/p1-ad-dns` · **Fichiers :** `identity/ad/01-promotion.ps1`, `identity/ad/02-dns-records.ps1`, captures · **Message :** `feat(p1): promotion AD et zone DNS {{grpnn}}.atlaslog.local`
+> **Branche :** `feat/soufiane/p1-ad-dns` · **Fichiers :** `identity/ad/01-promotion.ps1`, `identity/ad/02-dns-records.ps1`, captures · **Message :** `feat(p1): promotion AD et zone DNS grp04.atlaslog.local`
 
 ---
 
@@ -439,7 +439,7 @@ sudo umount /mnt/usb                     # puis VM → Removable Devices → Dis
 ### 6.2 Cérémonie racine (`atl-rca`)
 
 ```bash
-# [atl-rca-{{GRPnn}}] — VM sans carte réseau
+# [atl-rca-GRP04] — VM sans carte réseau
 sudo -i
 mkdir -p /root/pki/root/{certs,crl,newcerts,private,csr}
 cd /root/pki/root
@@ -489,7 +489,7 @@ x509_extensions     = v3_root
 [ req_dn ]
 O  = Université Mundiapolis
 OU = 3ALI-SEC-2627
-CN = AtlasLog Root CA {{GRPnn}}
+CN = AtlasLog Root CA GRP04
 
 [ v3_root ]
 subjectKeyIdentifier   = hash
@@ -530,12 +530,12 @@ Copier `certs/root.cert.pem` et `crl/root.crl.pem` sur la clé de **transfert**.
 
 > [!example] 📸 CAPTURE `P1-S1-01` — Certificat racine
 > **Quoi :** `openssl x509 -noout -subject -issuer -dates -ext basicConstraints,keyUsage -in certs/root.cert.pem` (sujet = émetteur, `CA:TRUE`, identifiant du groupe dans le CN).
-> **Fichier :** `evidence/P1/P1-S1-01_atl-rca-{{GRPnn}}_AAAAMMJJ_anouar.png`
+> **Fichier :** `evidence/P1/P1-S1-01_atl-rca-GRP04_AAAAMMJJ_anouar.png`
 
 ### 6.3 AC émettrice (`atl-ica`)
 
 ```bash
-# [atl-ica-{{GRPnn}}] root
+# [atl-ica-GRP04] root
 mkdir -p /root/pki/issuing/{certs,crl,newcerts,private,csr}
 cd /root/pki/issuing ; chmod 700 private
 touch index.txt ; echo 2000 > serial ; echo 2000 > crlnumber
@@ -582,7 +582,7 @@ default_md          = sha256
 [ req_dn ]
 O  = Université Mundiapolis
 OU = 3ALI-SEC-2627
-CN = AtlasLog Issuing CA {{GRPnn}}
+CN = AtlasLog Issuing CA GRP04
 
 [ crl_ext ]
 authorityKeyIdentifier = keyid:always
@@ -619,24 +619,24 @@ openssl ca -config openssl-issuing.cnf -gencrl -out crl/issuing.crl.pem
 
 > [!example] 📸 CAPTURE `P1-S1-02` — Chaîne racine → émettrice
 > **Quoi :** `openssl verify -CAfile certs/root.cert.pem certs/issuing.cert.pem` → `OK` sur atl-rca ; sujet et émetteur de l'AC émettrice.
-> **Fichier :** `evidence/P1/P1-S1-02_atl-rca-{{GRPnn}}_AAAAMMJJ_anouar.png`
+> **Fichier :** `evidence/P1/P1-S1-02_atl-rca-GRP04_AAAAMMJJ_anouar.png`
 
 ### 6.4 Émettre les certificats serveur
 
 **Étape A — CSR générée sur le serveur** (exemple : atl-web)
 
 ```bash
-# [atl-web-{{GRPnn}}] root
+# [atl-web-GRP04] root
 mkdir -p /etc/nginx/tls && chmod 700 /etc/nginx/tls
 openssl req -new -newkey rsa:2048 -nodes -utf8 \
   -keyout /etc/nginx/tls/atl-web.key.pem \
-  -subj "/O=Université Mundiapolis/OU=3ALI-SEC-2627/CN=atl-web-{{GRPnn}}.{{grpnn}}.atlaslog.local" \
+  -subj "/O=Université Mundiapolis/OU=3ALI-SEC-2627/CN=atl-web-GRP04.grp04.atlaslog.local" \
   -out /root/atl-web.csr.pem
 chmod 600 /etc/nginx/tls/atl-web.key.pem
 cat /root/atl-web.csr.pem      # la CSR est publique : la copier dans le dépôt pki/csr/
 ```
 
-Pour le certificat « VPN » (GUI OPNsense) : `System → Trust → Certificates → +` → méthode « Create a Certificate Signing Request » ⚠, type RSA 2048, CN `atl-vpn-{{GRPnn}}.{{grpnn}}.atlaslog.local`, O, OU comme ci-dessus, SAN IP `10.100.0.2`. Exporter la CSR.
+Pour le certificat « VPN » (GUI OPNsense) : `System → Trust → Certificates → +` → méthode « Create a Certificate Signing Request » ⚠, type RSA 2048, CN `atl-vpn-GRP04.grp04.atlaslog.local`, O, OU comme ci-dessus, SAN IP `10.100.0.2`. Exporter la CSR.
 
 **Étape B — Signature sur `atl-ica`** (CSR apportée par clé USB depuis le dépôt)
 
@@ -649,7 +649,7 @@ keyUsage               = critical, digitalSignature, keyEncipherment
 extendedKeyUsage       = serverAuth
 subjectKeyIdentifier   = hash
 authorityKeyIdentifier = keyid,issuer
-subjectAltName         = DNS:atl-web-{{GRPnn}}.{{grpnn}}.atlaslog.local, DNS:www.{{grpnn}}.atlaslog.local
+subjectAltName         = DNS:atl-web-GRP04.grp04.atlaslog.local, DNS:www.grp04.atlaslog.local
 ```
 
 ```ini
@@ -659,7 +659,7 @@ keyUsage               = critical, digitalSignature, keyEncipherment
 extendedKeyUsage       = serverAuth
 subjectKeyIdentifier   = hash
 authorityKeyIdentifier = keyid,issuer
-subjectAltName         = DNS:atl-vpn-{{GRPnn}}.{{grpnn}}.atlaslog.local, IP:10.100.0.2
+subjectAltName         = DNS:atl-vpn-GRP04.grp04.atlaslog.local, IP:10.100.0.2
 ```
 
 ```bash
@@ -680,19 +680,19 @@ cp certs/atl-web.cert.pem certs/atl-vpn.cert.pem certs/ca-chain.cert.pem /mnt/us
 
 > [!example] 📸 CAPTURE `P1-S1-03` — `openssl verify` (preuve exigée par le CdC)
 > **Quoi :** les deux `openssl verify` → `OK`.
-> **Fichier :** `evidence/P1/P1-S1-03_atl-ica-{{GRPnn}}_AAAAMMJJ_anouar.png`
+> **Fichier :** `evidence/P1/P1-S1-03_atl-ica-GRP04_AAAAMMJJ_anouar.png`
 > **Rapport :** P1-S1, preuve principale.
 
 > [!example] 📸 CAPTURE `P1-S1-04` — Arborescence de la PKI
 > **Quoi :** `tree /root/pki` (ou `find /root/pki -maxdepth 2`) sur atl-ica **et** atl-rca ; la liste montre `private/` sans afficher le contenu des clés.
-> **Fichier :** `evidence/P1/P1-S1-04_atl-ica-{{GRPnn}}_AAAAMMJJ_anouar.png`
+> **Fichier :** `evidence/P1/P1-S1-04_atl-ica-GRP04_AAAAMMJJ_anouar.png`
 > **Rapport :** P1-S1 (« arborescence de la PKI dans le dossier »).
 
 ### 6.5 Distribuer la confiance
 
 ```bash
 # [toutes les VM Linux] root — root.cert.pem copié depuis le dépôt (pki/public/)
-cp root.cert.pem /usr/local/share/ca-certificates/atlaslog-root-{{GRPnn}}.crt
+cp root.cert.pem /usr/local/share/ca-certificates/atlaslog-root-GRP04.crt
 update-ca-certificates
 ```
 
@@ -710,7 +710,7 @@ OPNsense : `System → Trust → Authorities → +` → « Import an existing Ce
 ```bash
 # [atl-ica] — émettre un certificat de test puis le révoquer
 openssl req -new -newkey rsa:2048 -nodes -utf8 -keyout /tmp/test.key \
-  -subj "/O=Université Mundiapolis/OU=3ALI-SEC-2627/CN=test-revoke.{{grpnn}}.atlaslog.local" -out csr/test.csr.pem
+  -subj "/O=Université Mundiapolis/OU=3ALI-SEC-2627/CN=test-revoke.grp04.atlaslog.local" -out csr/test.csr.pem
 openssl ca -config openssl-issuing.cnf -extfile ext/atl-web.ext -days 30 -notext -in csr/test.csr.pem -out certs/test.cert.pem
 openssl ca -config openssl-issuing.cnf -revoke certs/test.cert.pem -crl_reason superseded
 openssl ca -config openssl-issuing.cnf -gencrl -out crl/issuing.crl.pem
@@ -722,7 +722,7 @@ openssl verify -crl_check -CAfile /tmp/chain-crl.pem certs/atl-web.cert.pem   # 
 
 > [!example] 📸 CAPTURE `P1-S1-05` — Révocation
 > **Quoi :** `certificate revoked` pour le test, `OK` pour atl-web.
-> **Fichier :** `evidence/P1/P1-S1-05_atl-ica-{{GRPnn}}_AAAAMMJJ_anouar.png`
+> **Fichier :** `evidence/P1/P1-S1-05_atl-ica-GRP04_AAAAMMJJ_anouar.png`
 
 > [!success] 💾 COMMIT
 > **Branche :** `feat/anouar/p1-s1-pki`
@@ -743,7 +743,7 @@ openssl verify -crl_check -CAfile /tmp/chain-crl.pem certs/atl-web.cert.pem   # 
 ### 7.1 Application minimale (l'application complète arrive en P3)
 
 ```bash
-# [atl-web-{{GRPnn}}] root
+# [atl-web-GRP04] root
 apt install -y nginx python3-venv
 useradd --system --home /opt/atlasapp --shell /usr/sbin/nologin atlasapp
 mkdir -p /opt/atlasapp && cd /opt/atlasapp
@@ -753,7 +753,7 @@ from flask import Flask
 app = Flask(__name__)
 @app.get("/")
 def index():
-    return "AtlasLog - {{GRPnn}} - service web\n"
+    return "AtlasLog - GRP04 - service web\n"
 EOF
 chown -R atlasapp:atlasapp /opt/atlasapp
 
@@ -797,14 +797,14 @@ rm -f /etc/nginx/sites-enabled/default
 # Port 8080 : uniquement la redirection vers HTTPS (publié en 80 par OPNsense)
 server {
     listen 8080;
-    server_name www.{{grpnn}}.atlaslog.local atl-web-{{GRPnn}}.{{grpnn}}.atlaslog.local;
+    server_name www.grp04.atlaslog.local atl-web-GRP04.grp04.atlaslog.local;
     return 301 https://$host$request_uri;
 }
 
 # Port 8443 : HTTPS (publié en 443 par OPNsense)
 server {
     listen 8443 ssl http2;
-    server_name www.{{grpnn}}.atlaslog.local atl-web-{{GRPnn}}.{{grpnn}}.atlaslog.local;
+    server_name www.grp04.atlaslog.local atl-web-GRP04.grp04.atlaslog.local;
 
     ssl_certificate     /etc/nginx/tls/atl-web.fullchain.pem;
     ssl_certificate_key /etc/nginx/tls/atl-web.key.pem;
@@ -876,16 +876,16 @@ Les tests et captures P1-S2 se font **depuis atl-cli** en §8.4, à travers la p
 
 > [!example] 📸 CAPTURE `P1-08-01` — Règles NAT
 > **Quoi :** liste `Firewall → NAT → Port Forward` avec les deux règles.
-> **Fichier :** `evidence/P1/P1-08-01_atl-vpn-{{GRPnn}}_AAAAMMJJ_louki.png`
+> **Fichier :** `evidence/P1/P1-08-01_atl-vpn-GRP04_AAAAMMJJ_louki.png`
 
 ### 8.2 atl-cli (Anouar)
 
 Peer `wg-ext` comme au §4.1 (adresse 10.100.0.162/27, port 51823), **sans** les lignes `PostUp`/`PostDown` : la zone EXT n'a pas accès au DNS interne, `atl-cli` résout le nom du site par `/etc/hosts` (il joue un internaute dont le « DNS public » renvoie l'adresse publiée).
 
 ```bash
-# [atl-cli-{{GRPnn}}] root — « DNS public » simulé
-echo "10.100.0.161 www.{{grpnn}}.atlaslog.local" >> /etc/hosts
-cp root.cert.pem /usr/local/share/ca-certificates/atlaslog-root-{{GRPnn}}.crt && update-ca-certificates
+# [atl-cli-GRP04] root — « DNS public » simulé
+echo "10.100.0.161 www.grp04.atlaslog.local" >> /etc/hosts
+cp root.cert.pem /usr/local/share/ca-certificates/atlaslog-root-GRP04.crt && update-ca-certificates
 ```
 
 > [!note] atl-cli et Internet
@@ -898,23 +898,23 @@ Avant l'application complète (P3), le « flux métier » est : `atl-cli` (PC An
 ### 8.4 Tests P1-S2 depuis atl-cli
 
 ```bash
-# [atl-cli-{{GRPnn}}]
+# [atl-cli-GRP04]
 # 1. HTTP redirigé vers HTTPS
-curl -sv http://www.{{grpnn}}.atlaslog.local/ 2>&1 | egrep "HTTP/|Location"
-#    attendu : HTTP/1.1 301 Moved Permanently ; Location: https://www.{{grpnn}}.atlaslog.local/
+curl -sv http://www.grp04.atlaslog.local/ 2>&1 | egrep "HTTP/|Location"
+#    attendu : HTTP/1.1 301 Moved Permanently ; Location: https://www.grp04.atlaslog.local/
 
 # 2. HTTPS valide, chaîne de confiance vérifiée
-curl -sv https://www.{{grpnn}}.atlaslog.local/ 2>&1 | egrep "SSL connection|subject:|issuer:|SSL certificate verify|HTTP/"
-#    attendu : TLSv1.3 ; subject CN=atl-web-{{GRPnn}}… ; issuer AtlasLog Issuing CA {{GRPnn}} ; verify ok ; HTTP/2 200
+curl -sv https://www.grp04.atlaslog.local/ 2>&1 | egrep "SSL connection|subject:|issuer:|SSL certificate verify|HTTP/"
+#    attendu : TLSv1.3 ; subject CN=atl-web-GRP04… ; issuer AtlasLog Issuing CA GRP04 ; verify ok ; HTTP/2 200
 
 # 3. TLS 1.0 / 1.1 refusés PAR LE SERVEUR
 #    (l'openssl d'Ubuntu refuse lui-même TLS 1.1 : on abaisse son niveau de sécurité pour que le refus vienne bien du serveur)
-openssl s_client -connect www.{{grpnn}}.atlaslog.local:443 -tls1_1 -cipher 'DEFAULT@SECLEVEL=0' </dev/null 2>&1 | head -5
-openssl s_client -connect www.{{grpnn}}.atlaslog.local:443 -tls1   -cipher 'DEFAULT@SECLEVEL=0' </dev/null 2>&1 | head -5
+openssl s_client -connect www.grp04.atlaslog.local:443 -tls1_1 -cipher 'DEFAULT@SECLEVEL=0' </dev/null 2>&1 | head -5
+openssl s_client -connect www.grp04.atlaslog.local:443 -tls1   -cipher 'DEFAULT@SECLEVEL=0' </dev/null 2>&1 | head -5
 #    attendu : "no protocols available" ou "alert protocol version" → échec de la négociation
 
 # 4. Audit complet
-~/testssl.sh/testssl.sh --protocols --server-defaults https://www.{{grpnn}}.atlaslog.local/ \
+~/testssl.sh/testssl.sh --protocols --server-defaults https://www.grp04.atlaslog.local/ \
   | tee ~/P1-S2-03_testssl.txt
 #    attendu : SSLv2/SSLv3/TLS1/TLS1.1 "not offered", TLS1.2 et TLS1.3 "offered"
 
@@ -923,24 +923,24 @@ nmap -Pn -p 22,5000,8080,8443 10.100.0.66
 #    attendu : tous "filtered" (bloqués par OPNsense)
 ```
 
-Puis dans Firefox (atl-cli ou atl-admin avec `/etc/hosts` identique) : ouvrir `http://www.{{grpnn}}.atlaslog.local` → redirection automatique vers `https://`, cadenas sans avertissement, cliquer sur le cadenas → certificat → chaîne `AtlasLog Root CA {{GRPnn}}` → `AtlasLog Issuing CA {{GRPnn}}` → `atl-web-{{GRPnn}}…`.
+Puis dans Firefox (atl-cli ou atl-admin avec `/etc/hosts` identique) : ouvrir `http://www.grp04.atlaslog.local` → redirection automatique vers `https://`, cadenas sans avertissement, cliquer sur le cadenas → certificat → chaîne `AtlasLog Root CA GRP04` → `AtlasLog Issuing CA GRP04` → `atl-web-GRP04…`.
 
 > [!example] 📸 CAPTURE `P1-S2-01` — Navigateur
 > **Quoi :** barre d'adresse en https, cadenas, fenêtre du certificat avec la chaîne et le DN (O, OU, CN).
-> **Fichier :** `evidence/P1/P1-S2-01_atl-cli-{{GRPnn}}_AAAAMMJJ_anouar.png`
+> **Fichier :** `evidence/P1/P1-S2-01_atl-cli-GRP04_AAAAMMJJ_anouar.png`
 > **Rapport :** P1-S2 (« capture navigateur : cadenas + certificat »).
 
 > [!example] 📸 CAPTURE `P1-S2-02` — curl et refus TLS 1.0/1.1
 > **Quoi :** sorties des tests 1, 2 et 3.
-> **Fichier :** `evidence/P1/P1-S2-02_atl-cli-{{GRPnn}}_AAAAMMJJ_anouar.png` + `.txt`
+> **Fichier :** `evidence/P1/P1-S2-02_atl-cli-GRP04_AAAAMMJJ_anouar.png` + `.txt`
 
 > [!example] 📸 CAPTURE `P1-S2-03` — testssl
 > **Quoi :** section « Testing protocols » de testssl.
-> **Fichier :** `evidence/P1/P1-S2-03_atl-cli-{{GRPnn}}_AAAAMMJJ_anouar.png` + `.txt`
+> **Fichier :** `evidence/P1/P1-S2-03_atl-cli-GRP04_AAAAMMJJ_anouar.png` + `.txt`
 
 > [!example] 📸 CAPTURE `P1-S2-04` — Ports réels non exposés
 > **Quoi :** sortie nmap (filtered).
-> **Fichier :** `evidence/P1/P1-S2-04_atl-cli-{{GRPnn}}_AAAAMMJJ_anouar.png`
+> **Fichier :** `evidence/P1/P1-S2-04_atl-cli-GRP04_AAAAMMJJ_anouar.png`
 
 > [!success] 💾 COMMIT
 > **Branche :** `test/anouar/p1-s2-https` · **Fichiers :** `tests/p1/https.sh` (les 5 tests), sorties `.txt`, captures, export des règles NAT (`network/opnsense/nat-port-forward.md`) · **Message :** `test(p1-s2): HTTPS seul, redirection et refus TLS 1.0/1.1 depuis EXT`
@@ -978,7 +978,7 @@ Puis dans Firefox (atl-cli ou atl-admin avec `/etc/hosts` identique) : ouvrir `h
 Fichier `network/suricata/zals.rules` (dans le dépôt, commenté) :
 
 ```text
-# ZALS — règles Suricata personnalisées — groupe {{GRPnn}}
+# ZALS — règles Suricata personnalisées — groupe GRP04
 # Plage de SID réservée : 9100001-9100099
 
 # R1 — Scan de ports SYN (type nmap -sS) : 20 SYN en 10 s depuis la même source
@@ -1042,8 +1042,8 @@ EOF
 | R2 | atl-cli | `printf 'a\nb\nc\nd\ne\nf\ng\nh\n' > /tmp/p.txt ; hydra -l test -P /tmp/p.txt -t 4 ssh://10.100.0.66` (les SYN répétés vers le port 22 suffisent à déclencher R2, même bloqués par le pare-feu) |
 | R3 | atl-cli puis atl-web | voir ci-dessous |
 | R4 | atl-cli | `ping -c3 10.100.0.3 ; nmap -Pn -p 22,443 10.100.0.2` |
-| R5 | atl-cli | `curl --path-as-is -s "http://www.{{grpnn}}.atlaslog.local/../../etc/passwd"` |
-| R6 | atl-cli | `curl -s -A "sqlmap/1.8#stable" http://www.{{grpnn}}.atlaslog.local/` |
+| R5 | atl-cli | `curl --path-as-is -s "http://www.grp04.atlaslog.local/../../etc/passwd"` |
+| R6 | atl-cli | `curl -s -A "sqlmap/1.8#stable" http://www.grp04.atlaslog.local/` |
 
 **Test R3 (exfiltration)** — la DMZ n'a pas le droit de joindre EXT. On ouvre une **fenêtre de test** documentée :
 
@@ -1052,7 +1052,7 @@ EOF
 3. Zakaria :
 
 ```bash
-# [atl-web-{{GRPnn}}]
+# [atl-web-GRP04]
 head -c 2000000 /dev/urandom > /tmp/exfil.bin
 curl -s -X POST --data-binary @/tmp/exfil.bin http://10.100.0.162:8000/upload -o /dev/null -w "%{http_code}\n"
 ```
@@ -1063,12 +1063,12 @@ curl -s -X POST --data-binary @/tmp/exfil.bin http://10.100.0.162:8000/upload -o
 
 > [!example] 📸 CAPTURE `P1-S4-01` à `P1-S4-06` — Une alerte par règle
 > **Quoi :** pour chaque règle : la commande de test dans le terminal de atl-cli (ou atl-web) **et** l'alerte correspondante dans OPNsense (horodatage, SID, source, destination).
-> **Fichiers :** `evidence/P1/P1-S4-0<n>_atl-vpn-{{GRPnn}}_AAAAMMJJ_louki.png` + `_atl-cli-…_anouar.png`
+> **Fichiers :** `evidence/P1/P1-S4-0<n>_atl-vpn-GRP04_AAAAMMJJ_louki.png` + `_atl-cli-…_anouar.png`
 > **Rapport :** P1-S4, un tableau « règle → test → alerte ».
 
 > [!example] 📸 CAPTURE `P1-S4-07` — Extrait eve.json
 > **Quoi :** 6 lignes `eve.json` (une par SID) ou export CSV des alertes.
-> **Fichier :** `evidence/P1/P1-S4-07_atl-vpn-{{GRPnn}}_AAAAMMJJ_louki.txt`
+> **Fichier :** `evidence/P1/P1-S4-07_atl-vpn-GRP04_AAAAMMJJ_louki.txt`
 
 > [!success] 💾 COMMIT
 > **Branche :** `feat/louki/p1-s4-suricata` · **Fichiers :** `network/suricata/zals.rules`, `network/suricata/zals.xml`, `network/suricata/README.md` (paramètres + tableau des tests), `tests/p1/suricata.sh`, preuves · **Message :** `feat(p1-s4): Suricata IDS sur WG_EXT/WG_DMZ et 6 regles testees`
@@ -1097,7 +1097,7 @@ curl -s -X POST --data-binary @/tmp/exfil.bin http://10.100.0.162:8000/upload -o
 
 ```nft
 #!/usr/sbin/nft -f
-# [atl-web-{{GRPnn}}] — matrice ZALS, deuxième couche (P1-S5)
+# [atl-web-GRP04] — matrice ZALS, deuxième couche (P1-S5)
 flush ruleset
 
 define ADMIN     = 10.100.0.4
@@ -1137,7 +1137,7 @@ table inet filter {
 ```
 
 ```bash
-# [atl-web-{{GRPnn}}] root — appliquer SANS se couper (console VMware ouverte)
+# [atl-web-GRP04] root — appliquer SANS se couper (console VMware ouverte)
 nft -c -f /etc/nftables.conf          # vérification de syntaxe
 systemctl enable --now nftables
 nft -f /etc/nftables.conf
@@ -1198,8 +1198,8 @@ case "$1" in
     t F24  REFUS nc -zw3 10.100.0.67 22
     t LOCK REFUS curl -s --interface ens33 https://example.org ;;   # carte NAT verrouillée
   atl-cli)
-    t F12 OK    curl -s https://www.{{grpnn}}.atlaslog.local/
-    t F13 OK    curl -s -o /dev/null http://www.{{grpnn}}.atlaslog.local/
+    t F12 OK    curl -s https://www.grp04.atlaslog.local/
+    t F13 OK    curl -s -o /dev/null http://www.grp04.atlaslog.local/
     t F22a REFUS nc -zw3 10.100.0.66 8443
     t F22b REFUS nc -zw3 10.100.0.67 5432
     t F22c REFUS ping -c1 -W2 10.100.0.34
@@ -1224,7 +1224,7 @@ Remplir `tests/p1/resultats-AAAAMMJJ.md` avec toutes les lignes `[Fxx] … => PA
 
 > [!example] 📸 CAPTURE `P1-S5-01` — Règles OPNsense
 > **Quoi :** une capture par interface (LAN, WG_PROD, WG_DMZ, WG_EXT, WAN) montrant les règles et leurs descriptions `Fxx`.
-> **Fichier :** `evidence/P1/P1-S5-01-<interface>_atl-vpn-{{GRPnn}}_AAAAMMJJ_louki.png`
+> **Fichier :** `evidence/P1/P1-S5-01-<interface>_atl-vpn-GRP04_AAAAMMJJ_louki.png`
 
 > [!example] 📸 CAPTURE `P1-S5-02` — Pare-feu locaux
 > **Quoi :** `nft list ruleset` sur web, db, siem, cli ; règles du pare-feu Windows (DC).
@@ -1236,7 +1236,7 @@ Remplir `tests/p1/resultats-AAAAMMJJ.md` avec toutes les lignes `[Fxx] … => PA
 
 > [!example] 📸 CAPTURE `P1-S5-04` / `P4-S1-01` — Isolation PROD → MGMT
 > **Quoi :** ping refusé depuis le DC **et** la ligne de blocage correspondante dans le journal OPNsense (même horodatage).
-> **Fichier :** `evidence/P4/P4-S1-01_atl-dc-{{GRPnn}}_AAAAMMJJ_soufiane.png` et `…_atl-vpn-…_louki.png`
+> **Fichier :** `evidence/P4/P4-S1-01_atl-dc-GRP04_AAAAMMJJ_soufiane.png` et `…_atl-vpn-…_louki.png`
 > **Rapport :** P1-S5 et P4-S1.
 
 > [!success] 💾 COMMIT

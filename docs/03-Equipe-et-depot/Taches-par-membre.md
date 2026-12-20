@@ -130,7 +130,7 @@ flowchart LR
 | AN-19 | Bonus : chiffrement des VM sensibles + type 1/2 | P4-B1 | B | B6 | AN-16 | VM chiffrées | P4-B1-01 | Louki | 2 |
 | AN-20 | Bonus A : K3s durci | Bonus A | B | B7 | idem | app publiée, NetworkPolicy prouvée | BA-* | Louki | 12 |
 | AN-21 | **Bonus B : réponse à incident (en dernier)** | Bonus B | B | B8 | AN-16 | rapport complet | BB-* | Zakaria | 8 |
-| AN-22 | Consolidation du rapport d'audit, checklist de nommage, archive | CdC §10 | S | J7 | tous | archive `atlas-groupe-{{nn}}` déposée | — | tous | 8 |
+| AN-22 | Consolidation du rapport d'audit, checklist de nommage, archive | CdC §10 | S | J7 | tous | archive `atlas-groupe-04` déposée | — | tous | 8 |
 
 ## Tâches communes à tous
 

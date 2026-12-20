@@ -171,7 +171,7 @@ Suivre intégralement [Depot-GitHub](../03-Equipe-et-depot/Depot-GitHub.md) §1 
 ## P0-07 — Créer les VM
 
 > [!important] Règles communes à toutes les VM
-> - Nom de la VM dans VMware **=** hostname **=** `atl-<role>-{{GRPnn}}`.
+> - Nom de la VM dans VMware **=** hostname **=** `atl-<role>-GRP04`.
 > - Taille, RAM, CPU : exactement [Valeurs-de-reference — §3. Inventaire des VM](../01-Architecture/Valeurs-de-reference.md).
 > - `VM → Settings → Options → Shared Folders` : **Disabled**. `Guest Isolation` : décocher glisser-déposer et copier-coller (sauf atl-admin).
 > - ISO : **Ubuntu Server 24.04 LTS** (ubuntu.com, vérifier la somme SHA256) ; **Windows Server 2022 Evaluation** (Microsoft Evaluation Center) ; **OPNsense** (opnsense.org, image `dvd`, amd64).
@@ -187,16 +187,16 @@ Pendant l'installateur :
 | Type d'installation | Ubuntu Server (**pas** « minimized », sauf `atl-rca` et `atl-ica`) |
 | Réseau | DHCP sur la carte NAT (sauf siem/admin : voir P0-07b) |
 | Stockage | disque entier, LVM, **sans** chiffrement (LUKS est fait à part sur db en P3) |
-| Profil | nom : `<prenom> <nom>` ; serveur : `atl-<role>-{{GRPnn}}` ; utilisateur : `<prenom>.{{nom}}` ; mot de passe → `<VAULT:linux/<vm>/<prenom>>` |
+| Profil | nom : `<prenom> <nom>` ; serveur : `atl-<role>-GRP04` ; utilisateur : `<prenom>.{{nom}}` ; mot de passe → `<VAULT:linux/<vm>/<prenom>>` |
 | SSH | **Installer OpenSSH server** (sauf `atl-rca` et `atl-ica`) ; ne pas importer de clé |
 | Snaps proposés | **aucun** |
 
 Après le premier démarrage, sur **chaque** VM Linux :
 
 ```bash
-# [atl-<role>-{{GRPnn}}] en tant que <prenom>.{{nom}}
+# [atl-<role>-GRP04] en tant que <prenom>.{{nom}}
 sudo timedatectl set-timezone Africa/Casablanca
-sudo hostnamectl set-hostname atl-<role>-{{GRPnn}}     # contrôle : doit déjà être correct
+sudo hostnamectl set-hostname atl-<role>-GRP04     # contrôle : doit déjà être correct
 sudo apt update && sudo apt full-upgrade -y
 sudo apt install -y open-vm-tools vim curl nftables chrony
 # Invite de commande lisible : hostname en clair dans toutes les captures
@@ -215,7 +215,7 @@ hostnamectl ; ip -br a
 Les deux VM ont **une seule carte réseau, sur VMnet2**.
 
 ```bash
-# [atl-siem-{{GRPnn}}] — adapter 10.100.0.3 → 10.100.0.4 pour atl-admin
+# [atl-siem-GRP04] — adapter 10.100.0.3 → 10.100.0.4 pour atl-admin
 ip -br link                   # repérer le nom de la carte (souvent ens33) ⚠
 sudo tee /etc/netplan/01-zals.yaml >/dev/null <<'EOF'
 network:
@@ -229,7 +229,7 @@ network:
           via: 10.100.0.2
       nameservers:
         addresses: [10.100.0.2]
-        search: [{{grpnn}}.atlaslog.local]
+        search: [grp04.atlaslog.local]
 EOF
 sudo chmod 600 /etc/netplan/01-zals.yaml
 sudo rm -f /etc/netplan/50-cloud-init.yaml
@@ -242,7 +242,7 @@ ip -br a ; ip route
 `atl-admin` : installer ensuite un bureau léger et les outils :
 
 ```bash
-# [atl-admin-{{GRPnn}}]
+# [atl-admin-GRP04]
 sudo apt install -y xfce4 xfce4-terminal lightdm
 sudo snap install firefox      # sur Ubuntu 24.04, Firefox est distribué en snap
 sudo apt install -y openssh-client nmap git python3-pip ldap-utils smbclient
@@ -255,7 +255,7 @@ sudo reboot
 - Installer **avec** une carte réseau NAT (pour les mises à jour et `openssl`), puis :
 
 ```bash
-# [atl-rca-{{GRPnn}}] puis [atl-ica-{{GRPnn}}]
+# [atl-rca-GRP04] puis [atl-ica-GRP04]
 sudo apt update && sudo apt full-upgrade -y && sudo apt install -y openssl vim
 sudo poweroff
 ```
@@ -265,7 +265,7 @@ sudo poweroff
 
 > [!example] 📸 CAPTURE `P0-07-01` — VM PKI sans carte réseau
 > **Quoi :** fenêtre « Virtual Machine Settings » de `atl-rca` et `atl-ica`, sans « Network Adapter ».
-> **Fichier :** `evidence/P1/P0-07-01_atl-rca-{{GRPnn}}_AAAAMMJJ_anouar.png`
+> **Fichier :** `evidence/P1/P0-07-01_atl-rca-GRP04_AAAAMMJJ_anouar.png`
 > **Rapport :** P1-S1 (« racine hors ligne »).
 
 ### P0-07d — atl-dc (Windows Server 2022)
@@ -278,7 +278,7 @@ sudo poweroff
 
 ```powershell
 # [atl-dc] PowerShell administrateur
-Rename-Computer -NewName "atl-dc-{{GRPnn}}" -Restart
+Rename-Computer -NewName "atl-dc-GRP04" -Restart
 # après redémarrage
 Set-TimeZone -Id "Morocco Standard Time"
 Install-WindowsFeature -Name AD-Domain-Services, DNS -IncludeManagementTools
@@ -337,12 +337,12 @@ Créer `inventory/vms.md` (un responsable par VM met sa ligne à jour) :
 | **Responsable** | Louki · **Relecteur** : tout le groupe |
 
 1. Exporter [Registre-ecarts](../99-Annexes/Registre-ecarts.md) en PDF.
-2. L'envoyer avec le schéma de [Dossier-architecture — §6. Architecture physique](../01-Architecture/Dossier-architecture.md) et demander l'identifiant `GRPnn` (maquette réseau exigée au J0, CdC §11).
+2. L'envoyer avec le schéma de [Dossier-architecture — §6. Architecture physique](../01-Architecture/Dossier-architecture.md) et demander l'identifiant `GRP04` (maquette réseau exigée au J0, CdC §11).
 3. Consigner la réponse dans le registre (statut + date) et dans `docs/journal-de-bord.md`.
-4. Dès réception de `GRPnn` : remplacer `{{GRPnn}}`, `{{nn}}`, `{{grpnn}}` dans tout le coffre (recherche/remplacement Obsidian ou `sed`), et **renommer les VM et hostnames déjà créés** si nécessaire.
+4. Dès réception de `GRP04` : remplacer `GRP04`, `04`, `grp04` dans tout le coffre (recherche/remplacement Obsidian ou `sed`), et **renommer les VM et hostnames déjà créés** si nécessaire.
 
 > [!success] 💾 COMMIT
-> **Message :** `docs(p0): registre des ecarts valide le AAAA-MM-JJ, identifiant GRPnn`
+> **Message :** `docs(p0): registre des ecarts valide le AAAA-MM-JJ, identifiant GRP04`
 
 ---
 
@@ -356,6 +356,6 @@ Créer `inventory/vms.md` (un responsable par VM met sa ligne à jour) :
 - [ ] Toutes les VM du socle créées, hostnames conformes (`P0-07-02`)
 - [ ] `atl-rca` et `atl-ica` sans carte réseau (`P0-07-01`)
 - [ ] `inventory/vms.md` à jour
-- [ ] Registre des écarts envoyé ; `GRPnn` reçu
+- [ ] Registre des écarts envoyé ; `GRP04` reçu
 
 Signature du relecteur : ______________ Date : ______

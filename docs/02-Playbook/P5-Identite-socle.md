@@ -17,7 +17,7 @@ tags: [zals, playbook, p5, socle]
 |---|---|---|
 | Toutes | Soufiane | Anouar |
 
-Toutes les commandes s'exécutent sur `atl-dc-{{GRPnn}}` (RDP depuis `atl-admin`, flux F03), PowerShell **administrateur**, sauf mention contraire.
+Toutes les commandes s'exécutent sur `atl-dc-GRP04` (RDP depuis `atl-admin`, flux F03), PowerShell **administrateur**, sauf mention contraire.
 
 ---
 
@@ -30,14 +30,14 @@ Toutes les commandes s'exécutent sur `atl-dc-{{GRPnn}}` (RDP depuis `atl-admin`
 New-Item -ItemType Directory C:\Audit\PingCastle -Force | Out-Null
 # décompresser l'archive dans C:\Audit\PingCastle, puis :
 cd C:\Audit\PingCastle
-.\PingCastle.exe --healthcheck --server {{grpnn}}.atlaslog.local --level Full
-# génère ad_hc_{{grpnn}}.atlaslog.local.html et .xml
-Rename-Item .\ad_hc_{{grpnn}}.atlaslog.local.html "PingCastle-avant-$(Get-Date -f yyyyMMdd).html"
+.\PingCastle.exe --healthcheck --server grp04.atlaslog.local --level Full
+# génère ad_hc_grp04.atlaslog.local.html et .xml
+Rename-Item .\ad_hc_grp04.atlaslog.local.html "PingCastle-avant-$(Get-Date -f yyyyMMdd).html"
 ```
 
 > [!example] 📸 CAPTURE `P5-S4-01` — Score initial
 > **Quoi :** en-tête du rapport HTML (score global et les 4 sous-scores) + liste des règles critiques.
-> **Fichier :** `evidence/P5/P5-S4-01_atl-dc-{{GRPnn}}_AAAAMMJJ_soufiane.png` + rapport HTML
+> **Fichier :** `evidence/P5/P5-S4-01_atl-dc-GRP04_AAAAMMJJ_soufiane.png` + rapport HTML
 > **Rapport :** P5-S4, tableau avant / après.
 
 ---
@@ -48,7 +48,7 @@ Rename-Item .\ad_hc_{{grpnn}}.atlaslog.local.html "PingCastle-avant-$(Get-Date -
 
 ```powershell
 # [atl-dc]
-$base = "DC={{grpnn}},DC=atlaslog,DC=local"
+$base = "DC=grp04,DC=atlaslog,DC=local"
 New-ADOrganizationalUnit -Name "ZALS" -Path $base -ProtectedFromAccidentalDeletion $true
 $ou = "OU=ZALS,$base"
 "Tier0-Admins","Tier1-Admins","Utilisateurs","Comptes-Service","Groupes" | ForEach-Object {
@@ -66,7 +66,7 @@ New-ADGroup -Name "GG-Utilisateurs-ZALS" -GroupScope Global -Path "OU=Groupes,$o
 $membres = @("soufiane","louki","zakaria","anouar")      # + noms de famille réels
 foreach ($p in $membres) {
   $sam = "$p.{{nom}}"
-  New-ADUser -Name $sam -SamAccountName $sam -UserPrincipalName "$sam@{{grpnn}}.atlaslog.local" `
+  New-ADUser -Name $sam -SamAccountName $sam -UserPrincipalName "$sam@grp04.atlaslog.local" `
     -Path "OU=Utilisateurs,$ou" -AccountPassword (Read-Host -AsSecureString "Mot de passe $sam") `
     -Enabled $true -ChangePasswordAtLogon $true
   Add-ADGroupMember "GG-Utilisateurs-ZALS" -Members $sam
@@ -109,7 +109,7 @@ foreach ($p in "soufiane","louki","zakaria","anouar") {
 
 > [!example] 📸 CAPTURE `P5-S2-01` — Tiering (preuve exigée)
 > **Quoi :** la sortie de la vérification + la console « Utilisateurs et ordinateurs AD » montrant les OU `Tier0-Admins`, `Tier1-Admins`, `Utilisateurs`.
-> **Fichier :** `evidence/P5/P5-S2-01_atl-dc-{{GRPnn}}_AAAAMMJJ_soufiane.png`
+> **Fichier :** `evidence/P5/P5-S2-01_atl-dc-GRP04_AAAAMMJJ_soufiane.png`
 
 ---
 
@@ -120,7 +120,7 @@ foreach ($p in "soufiane","louki","zakaria","anouar") {
 
 **Étapes (console « Gestion de stratégie de groupe », `gpmc.msc`)**
 
-1. `Forêt → Domaines → {{grpnn}}.atlaslog.local → Default Domain Policy → Modifier`.
+1. `Forêt → Domaines → grp04.atlaslog.local → Default Domain Policy → Modifier`.
 2. `Configuration ordinateur → Stratégies → Paramètres Windows → Paramètres de sécurité → Stratégies de comptes` :
 
 | Stratégie | Valeur | Exigence |
@@ -155,7 +155,7 @@ Set-ADAccountPassword "test.gpo" -Reset -NewPassword (ConvertTo-SecureString "Co
 
 ```bash
 # [atl-admin] — 5 échecs d'authentification LDAP pour test.gpo
-for i in 1 2 3 4 5; do ldapwhoami -x -H ldap://10.100.0.34 -D "test.gpo@{{grpnn}}.atlaslog.local" -w "Faux$i" ; done
+for i in 1 2 3 4 5; do ldapwhoami -x -H ldap://10.100.0.34 -D "test.gpo@grp04.atlaslog.local" -w "Faux$i" ; done
 ```
 
 ```powershell
@@ -170,11 +170,11 @@ Unlock-ADAccount test.gpo
 
 > [!example] 📸 CAPTURE `P5-S1-01` — GPO (preuve exigée)
 > **Quoi :** l'éditeur de la Default Domain Policy (les 6 valeurs) + `Get-ADDefaultDomainPasswordPolicy` + extrait du `gpresult`.
-> **Fichier :** `evidence/P5/P5-S1-01_atl-dc-{{GRPnn}}_AAAAMMJJ_soufiane.png` + `gpresult-P5-S1.html`
+> **Fichier :** `evidence/P5/P5-S1-01_atl-dc-GRP04_AAAAMMJJ_soufiane.png` + `gpresult-P5-S1.html`
 
 > [!example] 📸 CAPTURE `P5-S1-02` — Test sur compte (preuve exigée)
 > **Quoi :** refus du mot de passe court, compte verrouillé après 5 échecs, date d'expiration à +90 jours.
-> **Fichier :** `evidence/P5/P5-S1-02_atl-dc-{{GRPnn}}_AAAAMMJJ_soufiane.png`
+> **Fichier :** `evidence/P5/P5-S1-02_atl-dc-GRP04_AAAAMMJJ_soufiane.png`
 
 ---
 
@@ -207,7 +207,7 @@ gpresult /scope computer /v | Select-String -Context 0,2 "LmCompatibilityLevel",
 
 > [!example] 📸 CAPTURE `P5-S3-01` — Paramètre GPO (preuve exigée)
 > **Quoi :** l'option dans l'éditeur de GPO + `reg query` = `0x5`.
-> **Fichier :** `evidence/P5/P5-S3-01_atl-dc-{{GRPnn}}_AAAAMMJJ_soufiane.png`
+> **Fichier :** `evidence/P5/P5-S3-01_atl-dc-GRP04_AAAAMMJJ_soufiane.png`
 
 > [!success] 💾 COMMIT
 > **Branche :** `feat/soufiane/p5-gpo-tiering` · **Fichiers :** `identity/ad/03-ou-groupes.ps1`, `identity/ad/04-comptes.ps1` (sans mot de passe), `identity/ad/gpo/` (exports `Backup-GPO -All -Path …`), `identity/ad/README.md` · **Message :** `feat(p5-s1,p5-s2,p5-s3): GPO mots de passe, tiering et NTLMv2 uniquement`
@@ -221,7 +221,7 @@ gpresult /scope computer /v | Select-String -Context 0,2 "LmCompatibilityLevel",
 
 | Règle PingCastle (exemple) | Remédiation | Commande |
 |---|---|---|
-| Corbeille AD désactivée | activer la corbeille | `Enable-ADOptionalFeature 'Recycle Bin Feature' -Scope ForestOrConfigurationSet -Target {{grpnn}}.atlaslog.local` |
+| Corbeille AD désactivée | activer la corbeille | `Enable-ADOptionalFeature 'Recycle Bin Feature' -Scope ForestOrConfigurationSet -Target grp04.atlaslog.local` |
 | Spooler actif sur le DC | désactiver le service d'impression | `Stop-Service Spooler; Set-Service Spooler -StartupType Disabled` |
 | NTLMv1 / LM autorisés | GPO P5-S3 | — |
 | Signature LDAP/SMB non exigée | GPO P5-S3 | — |
@@ -236,15 +236,15 @@ gpresult /scope computer /v | Select-String -Context 0,2 "LmCompatibilityLevel",
 
 ```powershell
 cd C:\Audit\PingCastle
-.\PingCastle.exe --healthcheck --server {{grpnn}}.atlaslog.local --level Full
-Rename-Item .\ad_hc_{{grpnn}}.atlaslog.local.html "PingCastle-apres-$(Get-Date -f yyyyMMdd).html"
+.\PingCastle.exe --healthcheck --server grp04.atlaslog.local --level Full
+Rename-Item .\ad_hc_grp04.atlaslog.local.html "PingCastle-apres-$(Get-Date -f yyyyMMdd).html"
 ```
 
 **Critère** : score global **inférieur** (meilleur) à l'initial ; plus aucune règle critique non justifiée.
 
 > [!example] 📸 CAPTURE `P5-S4-02` — Score final
 > **Quoi :** en-tête du rapport final à côté du rapport initial.
-> **Fichier :** `evidence/P5/P5-S4-02_atl-dc-{{GRPnn}}_AAAAMMJJ_soufiane.png` + rapport HTML
+> **Fichier :** `evidence/P5/P5-S4-02_atl-dc-GRP04_AAAAMMJJ_soufiane.png` + rapport HTML
 
 > [!success] 💾 COMMIT
 > **Branche :** `test/soufiane/p5-s4-pingcastle` · **Fichiers :** `identity/pingcastle/PingCastle-avant-*.html`, `…-apres-*.html`, `identity/pingcastle/remediations.md` · **Message :** `test(p5-s4): PingCastle avant XX / apres YY et remediations`

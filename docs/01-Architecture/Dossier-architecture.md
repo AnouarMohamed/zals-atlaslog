@@ -1,6 +1,6 @@
 ---
 titre: Dossier d'architecture sécurisée — AtlasLog
-groupe: ZALS ({{GRPnn}})
+groupe: ZALS (GRP04)
 version: v1.0
 date: 2026-12-04
 auteurs: Soufiane {{nom}}, Louki {{nom}}, Zakaria {{nom}}, Anouar {{nom}}
@@ -21,7 +21,7 @@ tags: [zals, architecture, livrable]
 |---|---|
 | Projet | Sécurisation de bout en bout d'une infrastructure hybride de PME |
 | Organisation fictive | AtlasLog, PME de logistique (~60 collaborateurs) |
-| Groupe | ZALS — identifiant officiel `{{GRPnn}}` |
+| Groupe | ZALS — identifiant officiel `GRP04` |
 | Membres | Soufiane {{nom}}, Louki {{nom}}, Zakaria {{nom}}, Anouar {{nom}} |
 | Module | Sécurité des infrastructures et Cloud — Université Mundiapolis, 2026-2027 |
 | Référence | Cahier des charges v1.2 |
@@ -62,7 +62,7 @@ L'infrastructure est **entièrement virtualisée sur les quatre ordinateurs pers
 | Plan d'adressage 10.100.0.0/24 imposé, adresses .2, .3, .34, .66, .67 | CdC §9.3 | Conservées à l'identique (§10) |
 | VM jamais centralisées sur un seul PC | CdC §3.3 | Répartition sur 4 PC (§9) |
 | Somme des VM d'un PC < moitié de sa RAM | CdC §7.1 | Respectée sauf PC de Louki : écart E-03 |
-| Nommage avec `{{GRPnn}}` | CdC §6.1 | Partout (VM, AD, certificats, cloud) |
+| Nommage avec `GRP04` | CdC §6.1 | Partout (VM, AD, certificats, cloud) |
 | Solutions libres ou gratuites | CdC §2 | OPNsense, WireGuard, Wazuh, Ubuntu, Windows Server Éval., AWS Free Plan |
 | Membres à des adresses différentes | Organisation du groupe | Mode à distance (CdC §9.2) : overlay WireGuard |
 | Pas de secret dans Git | CdC §9.3 | Coffre KeePassXC, `.gitignore`, gitleaks |
@@ -76,24 +76,24 @@ flowchart TB
     INET(("Internet"))
     subgraph PCL["PC Louki — 16 Go (hub)"]
         direction TB
-        OPN["atl-vpn-GRPnn<br/>OPNsense<br/>WAN Bridged + VMnet2"]
+        OPN["atl-vpn-GRP04<br/>OPNsense<br/>WAN Bridged + VMnet2"]
         subgraph V2["VMnet2 Host-only = LAN MGMT 10.100.0.0/27"]
-            SIEM["atl-siem-GRPnn<br/>10.100.0.3"]
-            ADM["atl-admin-GRPnn<br/>10.100.0.4"]
+            SIEM["atl-siem-GRP04<br/>10.100.0.3"]
+            ADM["atl-admin-GRP04<br/>10.100.0.4"]
         end
         OPN --- V2
     end
     subgraph PCS["PC Soufiane — 32 Go"]
-        DC["atl-dc-GRPnn<br/>wg 10.100.0.34<br/>NIC NAT = transport"]
+        DC["atl-dc-GRP04<br/>wg 10.100.0.34<br/>NIC NAT = transport"]
     end
     subgraph PCZ["PC Zakaria — 8 Go"]
-        WEB["atl-web-GRPnn<br/>wg 10.100.0.66"]
-        DB["atl-db-GRPnn<br/>wg 10.100.0.67"]
+        WEB["atl-web-GRP04<br/>wg 10.100.0.66"]
+        DB["atl-db-GRP04<br/>wg 10.100.0.67"]
     end
     subgraph PCA["PC Anouar — 32 Go"]
-        CLI["atl-cli-GRPnn<br/>wg 10.100.0.162"]
+        CLI["atl-cli-GRP04<br/>wg 10.100.0.162"]
         RCA["atl-rca / atl-ica<br/>PKI hors ligne, 0 NIC"]
-        K3S["atl-k3s-GRPnn (bonus)<br/>wg 10.100.0.130"]
+        K3S["atl-k3s-GRP04 (bonus)<br/>wg 10.100.0.130"]
     end
     INET <-->|"box : UDP 51821-51824"| OPN
     DC -. "wg-prod :51821" .-> INET
@@ -175,16 +175,16 @@ Voir [Valeurs-de-reference — §3. Inventaire des VM](Valeurs-de-reference.md) 
 
 | VM | Rôle | PC | Zone | Adresse |
 |---|---|---|---|---|
-| `atl-vpn-{{GRPnn}}` | Pare-feu, WireGuard, NAT, Suricata, DNS/NTP | Louki | toutes | .2 / .33 / .65 / .161 |
-| `atl-siem-{{GRPnn}}` | Wazuh (manager, indexeur, dashboard) | Louki | MGMT | .3 |
-| `atl-admin-{{GRPnn}}` | Poste d'administration (SSH, navigateur, outils d'audit) | Louki | MGMT | .4 |
-| `atl-dc-{{GRPnn}}` | AD DS, DNS, Kerberos | Soufiane | PROD | .34 |
-| `atl-web-{{GRPnn}}` | nginx + application Flask | Zakaria | DMZ | .66 |
-| `atl-db-{{GRPnn}}` | PostgreSQL 16 sur volume LUKS | Zakaria | DMZ | .67 |
-| `atl-cli-{{GRPnn}}` | Client externe : tests web, attaques, audit externe | Anouar | EXT | .162 |
-| `atl-rca-{{GRPnn}}` | AC racine hors ligne | Anouar | — | aucune |
-| `atl-ica-{{GRPnn}}` | AC émettrice hors ligne | Anouar | — | aucune |
-| `atl-k3s-{{GRPnn}}` | Bonus A : cluster K3s | Anouar | APP | .130 |
+| `atl-vpn-GRP04` | Pare-feu, WireGuard, NAT, Suricata, DNS/NTP | Louki | toutes | .2 / .33 / .65 / .161 |
+| `atl-siem-GRP04` | Wazuh (manager, indexeur, dashboard) | Louki | MGMT | .3 |
+| `atl-admin-GRP04` | Poste d'administration (SSH, navigateur, outils d'audit) | Louki | MGMT | .4 |
+| `atl-dc-GRP04` | AD DS, DNS, Kerberos | Soufiane | PROD | .34 |
+| `atl-web-GRP04` | nginx + application Flask | Zakaria | DMZ | .66 |
+| `atl-db-GRP04` | PostgreSQL 16 sur volume LUKS | Zakaria | DMZ | .67 |
+| `atl-cli-GRP04` | Client externe : tests web, attaques, audit externe | Anouar | EXT | .162 |
+| `atl-rca-GRP04` | AC racine hors ligne | Anouar | — | aucune |
+| `atl-ica-GRP04` | AC émettrice hors ligne | Anouar | — | aucune |
+| `atl-k3s-GRP04` | Bonus A : cluster K3s | Anouar | APP | .130 |
 
 ## 10. Plan d'adressage
 
@@ -258,7 +258,7 @@ Voir [Valeurs-de-reference — §3. Inventaire des VM](Valeurs-de-reference.md) 
 | Filtrage | deny-by-default sur chaque interface, journalisation des refus (§14) |
 | NAT sortant | automatique sur WAN pour 10.100.0.0/24 |
 | NAT entrant | §15 |
-| DNS | Unbound sur toutes les interfaces internes ; redirection de domaine `{{grpnn}}.atlaslog.local` → 10.100.0.34 |
+| DNS | Unbound sur toutes les interfaces internes ; redirection de domaine `grp04.atlaslog.local` → 10.100.0.34 |
 | NTP | serveur NTP actif sur toutes les interfaces internes |
 | IDS | Suricata en mode IDS (pas IPS) sur `WG_EXT` et `WG_DMZ` (segment exposé) |
 | Journaux | syslog distant TCP vers 10.100.0.3:514 (pare-feu + Suricata) |
@@ -322,7 +322,7 @@ Politique **deny-by-default**. Chaque ligne est testée en acceptation et chaque
 | `H_DB` | hôte | 10.100.0.67 |
 | `P_AD` | ports | 53, 88, 389, 636, 445 |
 | `FQDN_UPDATES` | hôtes (FQDN) | `archive.ubuntu.com`, `security.ubuntu.com`, `packages.wazuh.com` |
-| `FQDN_S3` | hôtes (FQDN) | `s3.eu-west-3.amazonaws.com`, `atlaslog-backup-{{grpnn}}.s3.eu-west-3.amazonaws.com` |
+| `FQDN_S3` | hôtes (FQDN) | `s3.eu-west-3.amazonaws.com`, `atlaslog-backup-grp04.s3.eu-west-3.amazonaws.com` |
 
 ### 14.2 Règles par interface (évaluées de haut en bas, première correspondance)
 
@@ -390,8 +390,8 @@ Politique **deny-by-default**. Chaque ligne est testée en acceptation et chaque
 | Application | Gunicorn sur `127.0.0.1:5000` | Injoignable depuis le réseau |
 | nginx | `listen 8443 ssl` (TLS 1.2 et 1.3) ; `listen 8080` → `return 301 https://$host$request_uri` | HTTPS seul ; ports réels non standard |
 | OPNsense | Port forward sur `WG_EXT` : `10.100.0.161:443 → 10.100.0.66:8443` et `10.100.0.161:80 → 10.100.0.66:8080` | L'extérieur voit 443/80, jamais 8443/8080 |
-| DNS « public » simulé | `/etc/hosts` de `atl-cli` : `10.100.0.161 www.{{grpnn}}.atlaslog.local` | Le nom correspond au SAN du certificat |
-| Certificat | SAN : `atl-web-{{GRPnn}}.{{grpnn}}.atlaslog.local`, `www.{{grpnn}}.atlaslog.local` | Cadenas sans avertissement |
+| DNS « public » simulé | `/etc/hosts` de `atl-cli` : `10.100.0.161 www.grp04.atlaslog.local` | Le nom correspond au SAN du certificat |
+| Certificat | SAN : `atl-web-GRP04.grp04.atlaslog.local`, `www.grp04.atlaslog.local` | Cadenas sans avertissement |
 
 > [!warning] Port forwarding ≠ WireGuard
 > WireGuard **transporte** les paquets de `atl-cli` jusqu'à OPNsense (couche transport chiffrée). Le port forwarding **traduit** ensuite l'adresse et le port de destination (10.100.0.161:443 → 10.100.0.66:8443). Ce sont deux mécanismes indépendants.
@@ -419,11 +419,11 @@ Politique **deny-by-default**. Chaque ligne est testée en acceptation et chaque
 
 | Élément | CN | Clé | Durée | Extensions clés |
 |---|---|---|---|---|
-| AC racine | `AtlasLog Root CA {{GRPnn}}` | RSA 4096, chiffrée AES-256 | 10 ans | `CA:TRUE`, `keyCertSign, cRLSign` |
-| AC émettrice | `AtlasLog Issuing CA {{GRPnn}}` | RSA 4096, chiffrée | 5 ans | `CA:TRUE, pathlen:0` |
-| Serveur web | `atl-web-{{GRPnn}}.{{grpnn}}.atlaslog.local` | RSA 2048 | 397 jours | `serverAuth`, SAN DNS + `www` |
-| GUI OPNsense (« VPN ») | `atl-vpn-{{GRPnn}}.{{grpnn}}.atlaslog.local` | RSA 2048 | 397 jours | `serverAuth`, SAN DNS + IP 10.100.0.2 |
-| Dashboard Wazuh (challenge) | `atl-siem-{{GRPnn}}.{{grpnn}}.atlaslog.local` | RSA 2048 | 397 jours | `serverAuth` |
+| AC racine | `AtlasLog Root CA GRP04` | RSA 4096, chiffrée AES-256 | 10 ans | `CA:TRUE`, `keyCertSign, cRLSign` |
+| AC émettrice | `AtlasLog Issuing CA GRP04` | RSA 4096, chiffrée | 5 ans | `CA:TRUE, pathlen:0` |
+| Serveur web | `atl-web-GRP04.grp04.atlaslog.local` | RSA 2048 | 397 jours | `serverAuth`, SAN DNS + `www` |
+| GUI OPNsense (« VPN ») | `atl-vpn-GRP04.grp04.atlaslog.local` | RSA 2048 | 397 jours | `serverAuth`, SAN DNS + IP 10.100.0.2 |
+| Dashboard Wazuh (challenge) | `atl-siem-GRP04.grp04.atlaslog.local` | RSA 2048 | 397 jours | `serverAuth` |
 
 Tous les DN : `O=Université Mundiapolis, OU=3ALI-SEC-2627`.
 
@@ -448,7 +448,7 @@ Tous les DN : `O=Université Mundiapolis, OU=3ALI-SEC-2627`.
 
 | Élément | Valeur |
 |---|---|
-| Domaine | `{{grpnn}}.atlaslog.local`, NetBIOS `{{GRPnn}}` |
+| Domaine | `grp04.atlaslog.local`, NetBIOS `GRP04` |
 | Niveau fonctionnel | Windows Server 2016 (maximum disponible sur 2022) |
 | DNS | intégré à AD ; redirecteur → 10.100.0.33 (OPNsense) |
 | NTP | DC synchronisé sur 10.100.0.33 (dérive < 5 min pour Kerberos) |
@@ -491,7 +491,7 @@ La centralisation et la corrélation sont un **challenge** (P1-C1). Le SIEM est 
 | AppArmor | profil en mode enforce pour nginx et Gunicorn (challenge P2-C1) |
 | PostgreSQL 16 | `listen_addresses = '10.100.0.67'`, `scram-sha-256`, `pg_hba` limité à 10.100.0.66/32, TLS côté serveur |
 | Données | volume LUKS2 de 10 Go monté sur `/var/lib/postgresql` |
-| Sauvegardes | `pg_dump` chiffré par restic : copie 1 = base, copie 2 = disque VMDK sur un support physique distinct (clé/disque USB de Zakaria), copie 3 = S3 `atlaslog-backup-{{grpnn}}` |
+| Sauvegardes | `pg_dump` chiffré par restic : copie 1 = base, copie 2 = disque VMDK sur un support physique distinct (clé/disque USB de Zakaria), copie 3 = S3 `atlaslog-backup-grp04` |
 
 **Risque accepté** : web et db sont dans la même zone. Une compromission du web donne accès réseau à la base sur le port 5432. Mesures : `pg_hba` et nftables limités au web, compte `svc-web` sans privilège DDL, LUKS, journaux PostgreSQL envoyés au SIEM, flux visible par Suricata sur `WG_DMZ`.
 
@@ -510,7 +510,7 @@ La centralisation et la corrélation sont un **challenge** (P1-C1). Le SIEM est 
 
 ## 21. K3s (bonus A)
 
-Le CdC accepte une « distribution légère locale ». `atl-k3s-{{GRPnn}}` (nœud unique) exécute l'application dans un conteneur, publiée via `WG_EXT:8444`. Mesures : NetworkPolicies deny-by-default, ServiceAccount sans droits, Pod Security Admission `restricted`, secrets Kubernetes chiffrés au repos, image non-root. **Démarré seulement après validation de tous les socles et challenges.**
+Le CdC accepte une « distribution légère locale ». `atl-k3s-GRP04` (nœud unique) exécute l'application dans un conteneur, publiée via `WG_EXT:8444`. Mesures : NetworkPolicies deny-by-default, ServiceAccount sans droits, Pod Security Admission `restricted`, secrets Kubernetes chiffrés au repos, image non-root. **Démarré seulement après validation de tous les socles et challenges.**
 
 ## 22. Dimensionnement
 
@@ -592,7 +592,7 @@ R = réalise, C = consulté, I = informé. Chaque livrable est relu par un autre
 |---|---|---|---|---|---|
 | ZT-1 Administration des serveurs | Membre du groupe `zals-admins`, compte nominatif | SSH sur les VM Linux | `atl-admin` (10.100.0.4) uniquement | `atl-admin`, agent Wazuh actif, mises à jour < 7 jours | Clé SSH + TOTP (bonus) ; session journalisée ; refus sinon |
 | ZT-2 Application vers base | Compte `svc-web` | Lecture/écriture des tables métier de `atlasapp`, aucun DDL | 10.100.0.66 via `wg-dmz` (clé WireGuard du web) | `atl-web`, AppArmor en enforce | TLS PostgreSQL + `scram-sha-256` ; connexions journalisées |
-| ZT-3 Accès aux archives cloud | Rôle `role-backup` (restic) ; humains via `role-admin` | `s3:PutObject`, `s3:GetObject` sur `atlaslog-backup-{{grpnn}}` | Internet, via TLS uniquement (`aws:SecureTransport`) | db pour `svc-backup` ; poste avec MFA pour les humains | MFA obligatoire pour les humains ; tout accès tracé par CloudTrail |
+| ZT-3 Accès aux archives cloud | Rôle `role-backup` (restic) ; humains via `role-admin` | `s3:PutObject`, `s3:GetObject` sur `atlaslog-backup-grp04` | Internet, via TLS uniquement (`aws:SecureTransport`) | db pour `svc-backup` ; poste avec MFA pour les humains | MFA obligatoire pour les humains ; tout accès tracé par CloudTrail |
 
 ## Annexes
 

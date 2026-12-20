@@ -33,7 +33,7 @@ tags: [zals, playbook, p2, socle]
 | **Où** | chaque VM Linux, juste après son installation (P0-07f) |
 
 ```bash
-# [atl-<role>-{{GRPnn}}] en tant que <prenom>.{{nom}}
+# [atl-<role>-GRP04] en tant que <prenom>.{{nom}}
 sudo apt install -y git
 sudo git clone https://github.com/CISOfy/lynis /opt/lynis      # version la plus récente (celle d'Ubuntu est ancienne)
 cd /opt/lynis && sudo git log -1 --format=%cd                   # noter la date de la version
@@ -119,8 +119,8 @@ deluser --remove-home test.nonadmin
 Chaque membre, **dans sa propre session** sur `atl-admin` :
 
 ```bash
-# [atl-admin-{{GRPnn}}] en tant que <prenom>.{{nom}}
-ssh-keygen -t ed25519 -a 100 -C "<prenom>.{{nom}}@atl-admin-{{GRPnn}}"    # phrase de passe → <VAULT:ssh/<prenom>>
+# [atl-admin-GRP04] en tant que <prenom>.{{nom}}
+ssh-keygen -t ed25519 -a 100 -C "<prenom>.{{nom}}@atl-admin-GRP04"    # phrase de passe → <VAULT:ssh/<prenom>>
 cat ~/.ssh/id_ed25519.pub          # clé PUBLIQUE à déposer sur les VM
 ```
 
@@ -140,7 +140,7 @@ done
 
 ```text
 **********************************************************************
-*  Systeme AtlasLog ({{GRPnn}}) - acces reserve aux administrateurs   *
+*  Systeme AtlasLog (GRP04) - acces reserve aux administrateurs   *
 *  autorises. Toute connexion est journalisee et analysee.           *
 *  Tout acces non autorise est interdit et sera poursuivi.           *
 **********************************************************************
@@ -191,8 +191,8 @@ sshd -T | egrep -i "permitrootlogin|passwordauthentication|allowgroups|authentic
 ### Tests (depuis atl-admin)
 
 ```bash
-# [atl-admin-{{GRPnn}}] en tant que zakaria.{{nom}}
-ssh zakaria.{{nom}}@10.100.0.66 hostname                                   # attendu : bannière puis atl-web-{{GRPnn}}
+# [atl-admin-GRP04] en tant que zakaria.{{nom}}
+ssh zakaria.{{nom}}@10.100.0.66 hostname                                   # attendu : bannière puis atl-web-GRP04
 ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password zakaria.{{nom}}@10.100.0.66
 #   attendu : "Permission denied (publickey)."
 ssh root@10.100.0.66                                                       # attendu : refus
@@ -209,7 +209,7 @@ sudo journalctl -u ssh --since "5 min ago" | egrep "Accepted|Failed|Invalid|Conn
 
 > [!example] 📸 CAPTURE `P2-S2-02` — Échec par mot de passe (preuve exigée)
 > **Quoi :** la tentative par mot de passe refusée (« Permission denied (publickey) ») et la connexion par clé réussie, avec la bannière.
-> **Fichier :** `evidence/P2/P2-S2-02_atl-admin-{{GRPnn}}_AAAAMMJJ_<prenom>.png`
+> **Fichier :** `evidence/P2/P2-S2-02_atl-admin-GRP04_AAAAMMJJ_<prenom>.png`
 
 > [!success] 💾 COMMIT
 > **Branche :** `feat/<prenom>/p2-s2-ssh` · **Fichiers :** `systems/ssh/99-zals.conf`, `systems/ssh/issue.net`, `systems/ssh/authorized_keys/*.pub`, `systems/ssh/README.md`, `systems/sudo/10-zals` · **Message :** `feat(p2-s2,p2-s4): SSH par cle depuis atl-admin et sudo par groupe`

@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-20 — destinataire budgétaire actif et préparation S3
+
+- Le relevé réel de 20:40 UTC confirme le contact email active après vérification du destinataire. Rapport ajouté et indexé. Réception d'une alerte de dépassement encore à confirmer.
+- Préparation des deux buckets documents et backup à Paris, chiffrement SSE-S3, versioning, blocage public, propriété imposée au bucket et refus du HTTP et des autres comptes. Vérification par relecture et quatre essais d'accès public prévus.
+- Permissions prévues pour svc-backup-grp04, liste et localisation du bucket backup, lecture, écriture et suppression des objets sous restic/*. Aucune clé d'accès créée, remise au coffre et essai Restic encore à effectuer.
+- Relevé Brave étendu aux propriétés et permissions S3. Aucun bucket ni capture S3 n'est déclaré réalisé avant exécution et revue des résultats réels.
+
 ### 2026-12-20 — captures IAM et budget contrôlées
 
 - Nouveau lot de trois captures de la console consulté. Identifiants de compte et adresses email masqués, valeurs de MFA, de clés et de budget conservées. Fichiers classés dans evidence/P6 et indexés.

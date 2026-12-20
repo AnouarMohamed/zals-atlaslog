@@ -58,7 +58,7 @@ La présence de MFA root est visible dans le tableau de bord. Le nombre nul de c
 
 Les nouveaux destinataires de budgets doivent vérifier leur adresse pour recevoir les alertes. Le manifeste relève l'état du contact lorsqu'il est accessible, sans assimiler l'existence d'un abonnement à la réception d'un email. Voir les [étapes de vérification des destinataires](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-email-recipients.html).
 
-Les trois vues IAM et budget du 20 décembre ont été contrôlées et classées sous evidence/P6. Le budget est sain et son seuil de 1 USD est dépassé. Le contact email est encore inactive au relevé, la notification n'est donc pas déclarée opérationnelle.
+Les trois vues IAM et budget du 20 décembre ont été contrôlées et classées sous evidence/P6. Le budget est sain et son seuil de 1 USD est dépassé. Le contact email était inactive au premier relevé. Le contrôle du 20 décembre à 20:40 UTC confirme maintenant active. La réception d'une alerte de dépassement reste à confirmer séparément.
 
 Pour demander l'email de vérification du destinataire déjà configuré, exécuter la commande suivante.
 
@@ -71,3 +71,27 @@ Le destinataire doit ouvrir le message AWS, suivre son lien et se connecter au m
 ```bash
 python3 cloud/verify_budget_email.py --profile atlaslog --check
 ```
+
+## Buckets documents et sauvegardes
+
+Depuis la racine du dépôt sur Fedora, avec le profil atlaslog connecté comme anouar.mohamed, exécuter la commande suivante.
+
+```bash
+python3 cloud/setup_buckets.py --profile atlaslog --capture
+```
+
+Deux buckets sont préparés à Paris, atlaslog-docs-grp04 et atlaslog-backup-grp04. Un suffixe aléatoire est retenu si le nom global appartient déjà à un autre compte. Les noms effectivement retenus sont conservés dans cloud/resources.json pour les reprises. Un bucket d'une autre région ou identifié par des tags d'un autre projet n'est pas reconfiguré.
+
+Chaque bucket reçoit le chiffrement SSE-S3 AES256, le versioning, les quatre protections contre l'accès public, BucketOwnerEnforced et une politique refusant les requêtes sans TLS ou provenant d'un autre compte. Les paramètres sont ensuite relus. Ces buckets sont distincts du futur bucket CloudTrail, qui nécessitera sa propre politique de service.
+
+L'utilisateur svc-backup-grp04 reçoit une politique de lecture de la localisation et de liste du bucket backup, puis GetObject, PutObject et DeleteObject sur le seul préfixe restic/*. Aucune clé d'accès n'est créée à cette étape. La remise d'identifiants au coffre et le test réel Restic restent à réaliser.
+
+Un document fictif archives/doc-test.txt est déposé dans le bucket documents. Quatre essais doivent être refusés, lecture et liste anonymes, ACL publique et politique publique. La politique privée est réappliquée après l'essai de politique. Le rapport réel est enregistré dans evidence/P6, avec un nom distinct en cas d'échec. Une réexécution reprend les mêmes buckets et redépose le document de test, créant une nouvelle version. Le stockage et les requêtes S3 restent soumis à la tarification du compte.
+
+Après validation, Brave ouvre les propriétés et permissions des deux buckets pour relever huit vues réelles, versioning, chiffrement, blocage public et politique. Une connexion et la MFA peuvent être demandées si la session a expiré. Les images restent dans screenshots/aws jusqu'à leur contrôle et leur classement. Pour reprendre uniquement les captures après une configuration réussie, utiliser la commande suivante.
+
+```bash
+python3 cloud/capture_console.py --profile atlaslog --section s3
+```
+
+À ce stade de préparation, les buckets ne sont pas déclarés créés. Seul un rapport réel vérifié et la revue des images permettront de compléter les preuves.

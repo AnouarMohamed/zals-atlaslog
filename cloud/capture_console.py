@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture the real IAM and budget pages in a separate local Brave window."""
+"""Capture the real IAM, budget or S3 pages in a separate local Brave window."""
 import argparse
 from datetime import datetime, timezone
 import json
@@ -90,6 +90,7 @@ def recipient_status(profile, account):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", required=True)
+    parser.add_argument("--section", choices=["account", "s3"], default="account")
     args = parser.parse_args()
     os.umask(0o077)
     brave = shutil.which("brave-browser") or shutil.which("brave-browser-stable")
@@ -112,10 +113,26 @@ def main():
 
     from playwright.sync_api import sync_playwright
     root = Path(__file__).resolve().parents[1]
+    targets = [(name, url, expected, None) for name, url, expected in PAGES]
+    if args.section == "s3":
+        resources = json.loads((root/"cloud/resources.json").read_text())
+        targets = []
+        for role in ["documents", "backup"]:
+            bucket = resources["buckets"][role]
+            if bucket.get("status") != "verified":
+                raise SystemExit(f"Bucket settings for {role} have not been verified.")
+            for suffix, tab, heading in [
+                ("versioning", "properties", "Bucket Versioning"),
+                ("encryption", "properties", "Default encryption"),
+                ("access", "permissions", "Block public access"),
+                ("policy", "permissions", "Bucket policy"),
+            ]:
+                url = f"https://s3.console.aws.amazon.com/s3/buckets/{bucket['name']}?region=eu-west-3&tab={tab}"
+                targets.append((f"{role}-{suffix}", url, heading, heading))
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     destination = root / "screenshots" / "aws" / stamp
     destination.mkdir(parents=True, mode=0o700)
-    manifest = {"captured_at_utc": stamp, "status": "pending", "pages": [],
+    manifest = {"captured_at_utc": stamp, "section": args.section, "status": "pending", "pages": [],
                 "source": "AWS Console displayed in local Brave",
                 "review": "Review the actual images before adding them to evidence."}
     failure = None
@@ -132,12 +149,25 @@ def main():
                 page.goto(PAGES[0][1], wait_until="domcontentloaded", timeout=60000)
             except Exception:
                 print("Finish opening AWS in the Brave window.")
-            print("A separate Brave window is open. Your normal browser session is unchanged.")
-            print(f"Sign into account ending {identity['Account'][-4:]} as anouar.mohamed.")
-            print("Complete sign-in and MFA in Brave. Keep passwords and codes in the browser.")
-            input("When you are signed in and the console is loaded, press Enter here. ")
-            for name, url, expected in PAGES:
+            signed_in = False
+            try:
+                page.wait_for_function(
+                    "value => document.body.innerText.includes(value.account) && document.body.innerText.includes('anouar.mohamed')",
+                    arg={"account": identity["Account"]}, timeout=10000)
+                signed_in = is_console(page.url)
+            except Exception:
+                pass
+            if not signed_in:
+                print(f"Sign into account ending {identity['Account'][-4:]} as anouar.mohamed.")
+                print("Complete sign-in and MFA in the separate Brave window.")
+                input("When the console is loaded, press Enter here. ")
+                page.goto(PAGES[0][1], wait_until="domcontentloaded", timeout=60000)
+                page.wait_for_function(
+                    "value => document.body.innerText.includes(value.account) && document.body.innerText.includes('anouar.mohamed')",
+                    arg={"account": identity["Account"]}, timeout=45000)
+            for name, url, expected, focus in targets:
                 print(f"Opening {name}", flush=True)
+                manifest["current_page"] = name
                 page.goto(url, wait_until="domcontentloaded", timeout=60000)
                 if not is_console(page.url):
                     raise RuntimeError(f"{name} returned to a sign-in page. Capture stopped.")
@@ -146,6 +176,10 @@ def main():
                     arg=expected, timeout=45000)
                 if page.locator('input[type="password"]:visible').count():
                     raise RuntimeError("A password form is visible. Capture stopped.")
+                if focus:
+                    heading = page.get_by_role("heading", name=re.compile(re.escape(focus), re.I)).first
+                    heading.wait_for(state="visible", timeout=30000)
+                    heading.evaluate("element => element.scrollIntoView({block: 'center'})")
                 page.wait_for_timeout(1800)
                 output = destination / f"{name}.png"
                 page.evaluate("() => document.fonts.ready.then(() => true)")
@@ -168,12 +202,13 @@ def main():
         failure = type(exc).__name__
         manifest["status"] = "incomplete"
         manifest["error_type"] = failure
-    manifest["budget_email_verification"] = recipient_status(args.profile, identity["Account"])
+    if args.section == "account":
+        manifest["budget_email_verification"] = recipient_status(args.profile, identity["Account"])
     (destination / "manifest.json").write_text(json.dumps(redact(manifest), indent=2) + "\n")
     print(f"Captures and manifest saved under {destination}")
     if failure:
         raise SystemExit(f"Capture stopped with {failure}. Existing images need review; completion is not confirmed.")
-    print("Three page captures saved for review. No AWS configuration was changed by this command.")
+    print(f"{len(manifest['pages'])} page captures saved for review. No AWS configuration was changed by this command.")
 
 
 if __name__ == "__main__":

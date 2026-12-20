@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-20 — certificat de test effectivement rejeté après révocation
+
+- Deux captures après révocation enregistrées et indexées. CRL émettrice, signature verify OK. Certificat test-revoke.grp04.atlaslog.local, rejet attendu error 23 at 0 depth lookup, certificate revoked.
+- Résultat avant OK et résultat après rejet démontrés. La partie test révoqué est réalisée. Le contrôle positif du vrai certificat web reste requis par le playbook.
+- Export dans le dépôt du certificat de test, de sa CSR et de la nouvelle CRL encore à effectuer. La CRL actuellement versionnée précède cette révocation et ne doit pas être présentée comme la dernière version.
+- La sauvegarde émettrice du début de séance précède la signature et la révocation du test. Prévoir une nouvelle sauvegarde après les émissions et tests restants.
+- Aucune CSR serveur web, VPN ou base de données n'est présente dans le dépôt à cet instant. Les obtenir depuis les serveurs de Zakaria et Louki pour poursuivre AN-02, avec génération des clés privées sur leurs serveurs respectifs.
+
 ### 2026-12-20 — certificat de test valide avant révocation
 
 - Montage du CD de configuration de test confirmé par Anouar.

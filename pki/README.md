@@ -27,6 +27,8 @@ Renouveler les CRL avant leurs échéances. La distribution de confiance et les 
 
 ## Sauvegardes initiales
 
+La révocation du certificat de test a été démontrée dans la VM après l'export public initial. La CRL émettrice actuellement versionnée précède cette révocation, son remplacement par la version actualisée reste à effectuer. La sauvegarde émettrice initiale précède également ce test et devra être actualisée après les opérations restantes.
+
 Les sauvegardes chiffrées de l'émettrice et de la racine actualisée ont passé le test de déchiffrement et de lecture de l'archive. Ceci ne constitue pas une restauration complète. Le [manifeste SHA-256](backup-checksums.sha256) contient leurs empreintes relevées dans les résultats fournis par Anouar.
 
 Retenir `rca-backup-20261220-v2.tar.gz.enc` pour la racine. Le fichier du même jour sans suffixe v2 a échoué à la lecture et reste non validé. Les archives demeurent sur ZALS-BACKUP, hors Git. Mettre les sauvegardes à jour après les opérations modifiant la base CA. Les captures d'arborescence et la relecture de Louki restent à compléter pour la clôture.

@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-20 — émettrice sans réseau — Anouar
+
+- Transfert de la configuration dans `/root/pki/issuing/openssl-issuing.cnf` et lecture du CN GRP04 confirmés par Anouar.
+- Accès par console série activé, connexion et login confirmés par Anouar avant suppression du réseau.
+- Retrait temporaire d'OpenSSH demandé via la console, puis arrêt. La capture de matériel ne prouve pas à elle seule la désinstallation du paquet.
+- Capture P0-07-01 enregistrée et indexée. `atl-ica-GRP04` arrêtée, UUID 94292950-80ad-4d5d-9142-3da44621ec03, sans carte réseau dans la liste complète du matériel.
+- Prochaine étape, démarrer via console série, contrôler les interfaces et initialiser les dossiers de l'émettrice avant génération de la clé.
+
 ### 2026-12-20 — reprise et préparation de l'émettrice — Anouar
 
 - Après récupération des nouvelles références par Anouar, intégration locale en avance rapide de main jusqu'à ebb9b05. Les anciennes branches PKI et audit client sont intégrées dans main. Suite du travail sur `feat/anouar/p1-s1-ica`.

@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — abonnement email SNS confirmé
+
+- Topic alertes-securite-grp04 créé via CloudShell selon la sortie transmise. Tentative d'abonnement CLI arrêtée sur une adresse invalide, puis abonnement créé et confirmé via console et email.
+- Capture du détail reçue, protocole EMAIL et statut Confirmed vérifiés. Email et identifiants de compte masqués avant ajout aux preuves. Aucun email de test de sécurité encore démontré.
+- Motif de règle EventBridge conforme aux cinq opérations du playbook préparé dans cloud/cloudtrail/alerte-eventbridge.json. Règle, cible SNS, permissions de publication et test restent à configurer et vérifier.
+
 ### 2026-12-20 — trail CloudTrail préexistant identifié
 
 - Relevé CloudShell transmis, un trail cloud-trail-grp01, Paris, multi-régions. Statut IsLogging true avec livraison récente, validation des fichiers true et sélecteurs All avec événements de gestion inclus.

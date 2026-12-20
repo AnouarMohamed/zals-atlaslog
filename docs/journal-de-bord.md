@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-20 — contrôle du classement des preuves
+
+- Vérification de l'historique local evidence, aucune suppression de capture PNG relevée. Trois TXT de vérification PKI ajoutés comme journaux distincts, six JSON de relevés AWS conservés comme compléments, sans les assimiler à des captures.
+- Trois vues de console des groupes web, données et défaut archivées après masquage des comptes et recadrage des marges inférieures. Règles et contexte console contrôlés visuellement.
+- Index clarifié, notes périmées sur les captures S3 corrigées et lacunes réelles listées explicitement. Les rapports ne remplacent pas les images exigées. Résumé CLI des groupes et preuves des sous-réseaux et routes toujours attendus.
+
 ### 2026-12-20 — réseau AWS créé et premières preuves des groupes
 
 - Sorties CloudShell transmises par Anouar, VPC vpc-03d80fbb4e8fb75d0, public subnet-0fb543c719d8763b5 et privé subnet-070bf1a3de61e0437. Passerelle igw-0dff78f1630f18e65, table publique rtb-08b575048dff55958 associée au public, table principale privée rtb-0e40aa94433cf83e6 et endpoint S3 vpce-0ed0bf2a99b177f4a. Vérifications finales des routes encore à capturer.

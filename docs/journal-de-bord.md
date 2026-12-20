@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-20 — cible SNS de la règle déployée vérifiée
+
+- Capture Targets de alerte-sg-bucket-grp04 reçue, topic alertes-securite-grp04, Matched event et rôle Amazon_EventBridge_Invoke_Sns_790120380 confirmés sur la règle créée.
+- Comptes masqués avant classement. Vérification des droits du rôle et test réel avec email reçu encore en attente.
+
 ### 2026-12-20 — règle EventBridge créée
 
 - Revue avant création contrôlée, alerte-sg-bucket-grp04, bus default, cinq événements conformes au playbook, cible SNS alertes-securite-grp04 avec matched event et rôle par défaut proposé.

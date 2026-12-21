@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-21 — preuve de chiffrement des logs complétée
+
+- Nouvelle capture fournie avec cloud-trail-logs-grp01 visible dans la navigation et chiffrement SSE-S3 lisible. Acceptée et indexée sans modification, la vue trop recadrée précédente reste hors des preuves publiées.
+- Avec la capture de versioning Enabled, les retours CLI sur les protections publiques et la politique, et la confirmation d'ownership par Anouar, contrôle du bucket documenté selon ces sources. Preuves du trail et de l'alerte testée réunies, relecture Louki et écart de nommage du trail encore à valider.
+
 ### 2026-12-21 — versioning du bucket de logs illustré
 
 - Vue Properties de cloud-trail-logs-grp01 reçue et indexée, nom, région Paris et Bucket Versioning Enabled lisibles. Image conservée sans modification.

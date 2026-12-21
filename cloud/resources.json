@@ -59,9 +59,14 @@
     },
     "evidence_source": "User-provided AWS Console, Gmail and CloudShell screenshots",
     "remaining": [
-      "trail bucket controls review",
-      "CloudTrail configuration CLI screenshots",
-      "peer review"
-    ]
+      "peer review and acceptance of existing trail naming"
+    ],
+    "trail_bucket_controls": {
+      "default_encryption": "AES256",
+      "public_access_block": "all four enabled, user-provided CLI output",
+      "versioning": "Enabled, CLI output and console screenshot",
+      "ownership": "BucketOwnerEnforced, user confirmation after requested check",
+      "bucket_policy": "Reviewed from user-provided CLI output; redacted copy in cloud/s3/policy-trail.json"
+    }
   }
 }

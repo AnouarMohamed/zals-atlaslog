@@ -1,0 +1,6 @@
+[Unit]
+Description=ZALS - sauvegarde 3-2-1 atlasapp
+After=network-online.target postgresql.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/zals-backup.sh

@@ -1,0 +1,8 @@
+Installed component-package query on 2026-12-20
+$ rpm -q libvirt-libs libvirt-daemon-driver-qemu qemu-kvm virt-manager
+libvirt-libs-11.6.0-4.fc43.x86_64
+libvirt-daemon-driver-qemu-11.6.0-4.fc43.x86_64
+qemu-kvm-10.1.5-1.fc43.x86_64
+virt-manager-5.1.0-3.fc43.noarch
+
+Exit code 0

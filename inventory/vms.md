@@ -2,11 +2,27 @@
 
 Chaque propriétaire ajoute ses VM et actualise leur état après un changement.
 
-## AC émettrice d'Anouar, relevé du 20 décembre 2026
+## VM d'Anouar, relevé du 20 décembre 2026
 
 | VM | Rôle | Hôte | OS affiché | vCPU | RAM | Disque | Réseau de préparation | État | Snapshot | Date |
 |---|---|---|---|---|---|---|---|---|---|---|
-| atl-ica-GRP04 | AC émettrice | PC-ANOUAR | Ubuntu 24.04.5 LTS, noyau 6.8.0-155-generic | à relever | à relever | 8 Go | aucune carte réseau, ancienne IP de préparation 192.168.122.5 retirée avec la NIC | allumée hors ligne, certificat et CRL initiale vérifiés | à relever | 2026-12-20 |
+| atl-rca-GRP04 | AC racine | PC-ANOUAR | Ubuntu 24.04.3 LTS, dernier relevé invité du 16 décembre | 1 | 2048 Mio | 8 Gio | aucune carte réseau | arrêtée | aucun snapshot libvirt déclaré | 2026-12-20 |
+| atl-ica-GRP04 | AC émettrice | PC-ANOUAR | Ubuntu 24.04.5 LTS, noyau 6.8.0-155-generic | 1 | 2200 Mio | 8 Gio | aucune carte réseau | allumée hors ligne, certificat et révocation de test vérifiés | aucun snapshot libvirt déclaré | 2026-12-20 |
+| ubuntu24.04 (cible atl-cli-GRP04) | client de test | PC-ANOUAR | Ubuntu Server 24.04, version invitée à reconfirmer | 4 | 4096 Mio | 25 Gio | NAT libvirt default, MAC 52:54:00:b2:d3:fa, aucune IP actuelle relevée | arrêtée | 20261209-J0-installation-propre | 2026-12-20 |
+
+Source du relevé, [rapport KVM du 20 décembre](../evidence/P4/P4-S2-01_PC-ANOUAR_20261220_anouar.txt). Les tailles ci-dessus sont les capacités virtuelles, distinctes de l'espace libre dans les invités. Les noms des disques système hérités, dont ubuntu24.04-2.qcow2 pour la racine, sont conservés.
+
+La mémoire des CA dépasse les 512 Mio du tableau cible. Le client utilise 4 vCPU, 4 Gio et 25 Gio, contre 1 vCPU, 2 Go et 20 Go dans le plan initial. Ces valeurs réelles sont documentées, sans redimensionnement automatique. Le hostname invité du client était atl-cli au dernier relevé, à confirmer lors de sa prochaine connexion.
+
+### Autres VM présentes sur PC-ANOUAR
+
+| Nom libvirt | État au relevé | Classement |
+|---|---|---|
+| atl-cloud-GRP01 | arrêtée | rôle et rattachement au projet à confirmer, ancien numéro de groupe dans le nom |
+| kali | arrêtée | laboratoire supplémentaire, rattachement au projet à confirmer |
+| tpt-metasploitable | arrêtée | laboratoire supplémentaire, rattachement au projet à confirmer |
+
+Ces VM sont signalées pour rapprocher l'inventaire de la bibliothèque réelle. Aucune suppression ni modification effectuée.
 
 ## Inventaire partagé
 

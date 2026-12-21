@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-21 — matériel du poste capturé et inventaire antérieur intégré
+
+- Capture matérielle fournie par Anouar, morgoth sous Fedora 43, i7-8650U, huit CPU logiques, VT-x, RAM 31 Gio et 83 Gio libres sur /home. Image conservée sans modification, inventaire hôte actualisé.
+- Original de la capture des versions et VM du 20 décembre récupéré depuis la branche d'inventaire, avec ses deux rapports techniques existants. Aucun remplacement de capture par un rapport et aucune nouvelle collecte simulée. Dates historiques conservées.
+- Section VM d'Anouar enrichie avec les allocations relevées le 20 décembre, trois VM supplémentaires explicitement signalées. Section partagée de Louki conservée, en particulier les observations OPNsense intégrées via PR 7. Prochaine étape, relever l'état actuel des VM avant de reprendre le client.
+
 ### 2026-12-21 — arborescence racine PKI capturée
 
 - Capture fournie depuis root@atl-rca-GRP04, find de /root/pki jusqu'à profondeur 3 limité aux dossiers. root, crl, certs, csr, newcerts et private visibles, aucun contenu de clé exposé.

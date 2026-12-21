@@ -8,14 +8,26 @@ Le playbook demande des captures de console et de commandes, ainsi que des fichi
 
 | Tâche | État vérifiable dans cette branche et points ouverts |
 |---|---|
-| AN-03, compte | MFA root et utilisateur, zéro clé root et utilisateur, budget et contact actif documentés. Groupe grp-admins-grp04 avec deux politiques et membre anouar.mohamed capturés, simulations MFA false explicitDeny et true allowed. Appel IAM réel réussi après ajout. Relecture Soufiane en attente, capture complémentaire du compteur de clés root à collecter. Réception d'alerte budgétaire non démontrée. |
+| AN-03, compte | MFA root et utilisateur, zéro clé root et utilisateur, budget et contact actif documentés. Compteurs root illustrés par get-account-summary, 1 MFA et 0 clé. Groupe grp-admins-grp04, deux politiques et membre capturés, simulations false explicitDeny et true allowed, appel IAM réel réussi après ajout. Relecture Soufiane en attente. Réception d'alerte budgétaire non démontrée. |
 | AN-05, backup | Bucket et permissions du compte technique vérifiés. Anouar confirme avoir créé la clé et l'avoir enregistrée dans KeePassXC aws/svc-backup-grp04 le 21 décembre. Aucun identifiant de clé ni secret dans le dépôt. Accès à l'entrée par Zakaria encore à confirmer pour clôturer la remise. |
-| AN-06, documents | Paramètres, politiques et quatre refus illustrés. Sorties des quatre get exigées au format CloudShell encore à relever si ce format est retenu par le relecteur. |
+| AN-06, documents | Paramètres et politiques en console, quatre refus et quatre get CloudShell illustrés. Politique complète et conditions lisibles, relecture Zakaria en attente. |
 | AN-07, réseau | Groupes illustrés par trois vues de console, résumé CLI et recherche SSH/RDP vide. Deux sous-réseaux et leurs tables capturés, route Internet uniquement dans la table publique, endpoint privé S3 Gateway Available confirmé. Relecture Louki et IP du hub pour SSH restreint encore attendues. Identifiants conservés dans cloud/resources.json. |
 | AN-08, journalisation | Trail actif en console et paramètres CLI capturés. Règle, cible SNS et droits illustrés. Test PutBucketPolicy, email reçu et même EventId retrouvé dans CloudTrail Paris démontrés. Bucket de logs contrôlé selon les sorties et confirmations transmises, chiffrement et versioning capturés. Relecture Louki et validation de la réutilisation du trail GRP01 encore attendues. |
-| Fichiers de configuration P6 | Motif EventBridge et trois politiques S3/IAM présents dans cloud/cloudtrail et cloud/s3. Copies contenant le compte expurgées pour revue. cloud/iam/deny-without-mfa.json préparé selon le playbook, application pas encore confirmée. cloud/vpc/create-vpc.sh reste à produire. |
+| Fichiers de configuration P6 | Six chemins demandés présents, motif EventBridge, trois politiques S3/IAM, refus sans MFA et commandes réseau. Comptes expurgés dans les copies de revue. Groupe MFA appliqué et testé par simulation, réseau réellement créé dans CloudShell. Le fichier réseau de reproduction est testé localement avec réponses simulées, sans exécution de création réelle par ce fichier. |
 
 La présence d'images ne clôt pas seule une tâche. Le critère fonctionnel et la relecture par le membre désigné restent nécessaires. Ce tableau concerne P6, pas la clôture des autres tâches d'Anouar.
+
+## Commandes de reproduction du réseau
+
+[vpc/create-vpc.sh](vpc/create-vpc.sh) reprend le plan construit dans CloudShell. Sans argument, il inspecte seulement le VPC identifié par le Name vpc-atlaslog-grp04, après contrôle du CIDR. Il affiche les sous-réseaux, DNS hostnames, routes, endpoints et règles entrantes/sortantes pour relecture, sans certifier à lui seul la conformité.
+
+```bash
+bash cloud/vpc/create-vpc.sh --inspect
+```
+
+Le mode --create-new est réservé à un environnement où le VPC du projet n'existe pas. Il refuse un nom ou CIDR déjà présents avant toute création, exige l'utilisateur IAM anouar.mohamed et crée le réseau public/privé, une passerelle Internet, un endpoint S3 Gateway et les groupes observés. Administration fermée jusqu'à confirmation de l'IP du hub. Aucun NAT Gateway, instance EC2, IP élastique ou clé KMS n'est créé. Le fichier exige Bash, AWS CLI, jq et une session disposant des permissions nécessaires. Il utilise la session CloudShell ou le profil AWS configuré dans l'environnement, sans enregistrer de credentials.
+
+Le déploiement existant a été construit manuellement dans CloudShell. Ce fichier a passé des contrôles de syntaxe et des scénarios locaux simulés, inspection sans écriture, refus des doublons et mauvais comptes, séparation public/privé, règles attendues et arrêt après échec partiel. Il n'a pas été exécuté en création contre AWS. Les ressources partiellement créées sont conservées en cas d'échec, sans suppression automatique.
 
 Le groupe grp-admins-grp04 associe AdministratorAccess et [deny-without-mfa.json](iam/deny-without-mfa.json), confirmés par sa vue Permissions. La simulation de ec2:DescribeVpcs rend explicitDeny pour MFA false et allowed pour true. Anouar a ensuite ajouté anouar.mohamed et la commande réelle list-groups-for-user a réussi, affichant grp01-admins et grp-admins-grp04. Ce contrôle ne constitue pas un essai de connexion réelle sans MFA. Le document est un refus conditionnel et conserve les exceptions d'enrôlement du playbook. La présence d'un dispositif et l'authentification MFA de la session sont distinctes. Voir l'[exemple officiel IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage.html). Les autres groupes sont conservés et svc-backup reste hors de ce groupe administrateur.
 

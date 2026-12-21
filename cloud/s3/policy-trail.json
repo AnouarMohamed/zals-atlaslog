@@ -1,0 +1,46 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudTrailAclCheck",
+      "Effect": "Allow",
+      "Principal": {"Service": "cloudtrail.amazonaws.com"},
+      "Action": "s3:GetBucketAcl",
+      "Resource": "arn:aws:s3:::cloud-trail-logs-grp01",
+      "Condition": {
+        "StringEquals": {
+          "aws:SourceArn": "arn:aws:cloudtrail:eu-west-3:<ACCOUNT_ID>:trail/cloud-trail-grp01"
+        }
+      }
+    },
+    {
+      "Sid": "CloudTrailWrite",
+      "Effect": "Allow",
+      "Principal": {"Service": "cloudtrail.amazonaws.com"},
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::cloud-trail-logs-grp01/AWSLogs/<ACCOUNT_ID>/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:x-amz-acl": "bucket-owner-full-control",
+          "aws:SourceArn": "arn:aws:cloudtrail:eu-west-3:<ACCOUNT_ID>:trail/cloud-trail-grp01"
+        }
+      }
+    },
+    {
+      "Sid": "DenyInsecureTransport",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::cloud-trail-logs-grp01/*",
+        "arn:aws:s3:::cloud-trail-logs-grp01"
+      ],
+      "Condition": {
+        "Bool": {
+          "aws:PrincipalIsAWSService": "false",
+          "aws:SecureTransport": "false"
+        }
+      }
+    }
+  ]
+}

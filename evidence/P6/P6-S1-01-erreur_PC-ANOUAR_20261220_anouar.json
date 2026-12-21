@@ -1,0 +1,210 @@
+{
+  "captured_at_utc": "2026-12-20T22:07:29.165681+00:00",
+  "profile": "atlaslog",
+  "region": "eu-west-3",
+  "status": "incomplete",
+  "buckets": {
+    "backup": {
+      "name": "atlaslog-backup-grp04",
+      "status": "verified",
+      "public_access_block": {
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        }
+      },
+      "encryption": {
+        "ServerSideEncryptionConfiguration": {
+          "Rules": [
+            {
+              "ApplyServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              },
+              "BucketKeyEnabled": false,
+              "BlockedEncryptionTypes": {
+                "EncryptionType": [
+                  "SSE-C"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "versioning": {
+        "Status": "Enabled"
+      },
+      "ownership": {
+        "OwnershipControls": {
+          "Rules": [
+            {
+              "ObjectOwnership": "BucketOwnerEnforced"
+            }
+          ]
+        }
+      },
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "DenyInsecureTransport",
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": "s3:*",
+            "Resource": [
+              "arn:aws:s3:::atlaslog-backup-grp04",
+              "arn:aws:s3:::atlaslog-backup-grp04/*"
+            ],
+            "Condition": {
+              "Bool": {
+                "aws:SecureTransport": "false"
+              }
+            }
+          },
+          {
+            "Sid": "DenyOutsideAccount",
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": "s3:*",
+            "Resource": [
+              "arn:aws:s3:::atlaslog-backup-grp04",
+              "arn:aws:s3:::atlaslog-backup-grp04/*"
+            ],
+            "Condition": {
+              "StringNotEquals": {
+                "aws:PrincipalAccount": "<ACCOUNT_ID>"
+              }
+            }
+          }
+        ]
+      },
+      "policy_status": {
+        "PolicyStatus": {
+          "IsPublic": false
+        }
+      }
+    },
+    "documents": {
+      "name": "atlaslog-docs-grp04",
+      "status": "verified",
+      "public_access_block": {
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        }
+      },
+      "encryption": {
+        "ServerSideEncryptionConfiguration": {
+          "Rules": [
+            {
+              "ApplyServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              },
+              "BucketKeyEnabled": false,
+              "BlockedEncryptionTypes": {
+                "EncryptionType": [
+                  "SSE-C"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "versioning": {
+        "Status": "Enabled"
+      },
+      "ownership": {
+        "OwnershipControls": {
+          "Rules": [
+            {
+              "ObjectOwnership": "BucketOwnerEnforced"
+            }
+          ]
+        }
+      },
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "DenyInsecureTransport",
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": "s3:*",
+            "Resource": [
+              "arn:aws:s3:::atlaslog-docs-grp04",
+              "arn:aws:s3:::atlaslog-docs-grp04/*"
+            ],
+            "Condition": {
+              "Bool": {
+                "aws:SecureTransport": "false"
+              }
+            }
+          },
+          {
+            "Sid": "DenyOutsideAccount",
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": "s3:*",
+            "Resource": [
+              "arn:aws:s3:::atlaslog-docs-grp04",
+              "arn:aws:s3:::atlaslog-docs-grp04/*"
+            ],
+            "Condition": {
+              "StringNotEquals": {
+                "aws:PrincipalAccount": "<ACCOUNT_ID>"
+              }
+            }
+          }
+        ]
+      },
+      "policy_status": {
+        "PolicyStatus": {
+          "IsPublic": false
+        }
+      }
+    }
+  },
+  "public_access_tests": [],
+  "changes": [
+    "Created atlaslog-backup-grp04",
+    "Created atlaslog-docs-grp04",
+    "Created svc-backup-grp04"
+  ],
+  "identity": {
+    "UserId": "AIDATKB2DS6KAZMA7U3ZN",
+    "Account": "<ACCOUNT_ID>",
+    "Arn": "arn:aws:iam::<ACCOUNT_ID>:user/anouar.mohamed"
+  },
+  "backup_user": {
+    "name": "svc-backup-grp04",
+    "policy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "ListBucket",
+          "Effect": "Allow",
+          "Action": [
+            "s3:ListBucket",
+            "s3:GetBucketLocation"
+          ],
+          "Resource": "arn:aws:s3:::atlaslog-backup-grp04"
+        },
+        {
+          "Sid": "ReadWriteRestic",
+          "Effect": "Allow",
+          "Action": [
+            "s3:GetObject",
+            "s3:PutObject",
+            "s3:DeleteObject"
+          ],
+          "Resource": "arn:aws:s3:::atlaslog-backup-grp04/restic/*"
+        }
+      ]
+    },
+    "credentials": "No access key issued by this operation. Vault handoff remains required."
+  },
+  "error": "s3api get-object\naws: [ERROR]: An error occurred (ParamValidation): the following arguments are required: --bucket, --key\n\nusage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]\nTo see help text, you can run:\n\n  aws help\n  aws <command> help\n  aws <command> <subcommand> help"
+}

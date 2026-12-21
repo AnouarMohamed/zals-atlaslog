@@ -1,0 +1,95 @@
+{
+  "captured_at_utc": "2026-12-20T20:10:31.930078+00:00",
+  "profile": "atlaslog",
+  "budget_name": "atlaslog-budget-grp04",
+  "scope": "whole account, costs before credits and refunds",
+  "status": "verified",
+  "changes": [
+    "Created AtlasLog monthly USD 1 budget with email alert"
+  ],
+  "identity": {
+    "UserId": "AIDATKB2DS6KAZMA7U3ZN",
+    "Account": "<ACCOUNT_ID>",
+    "Arn": "arn:aws:iam::<ACCOUNT_ID>:user/anouar.mohamed"
+  },
+  "root_security": {
+    "AccountMFAEnabled": 1,
+    "AccountAccessKeysPresent": 0
+  },
+  "user_mfa_count": 1,
+  "group_policy_review": {
+    "grp01-admins": {
+      "managed": {
+        "status": "read",
+        "data": {
+          "AttachedPolicies": [
+            {
+              "PolicyName": "AdministratorAccess",
+              "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+            }
+          ]
+        }
+      },
+      "inline": {},
+      "inline_listing": {
+        "status": "read",
+        "data": {
+          "PolicyNames": []
+        }
+      }
+    }
+  },
+  "verified_budget": {
+    "BudgetName": "atlaslog-budget-grp04",
+    "BudgetLimit": {
+      "Amount": "1.0",
+      "Unit": "USD"
+    },
+    "CostTypes": {
+      "IncludeTax": true,
+      "IncludeSubscription": true,
+      "UseBlended": false,
+      "IncludeRefund": false,
+      "IncludeCredit": false,
+      "IncludeUpfront": true,
+      "IncludeRecurring": true,
+      "IncludeOtherSubscription": true,
+      "IncludeSupport": true,
+      "IncludeDiscount": true,
+      "UseAmortized": false
+    },
+    "TimeUnit": "MONTHLY",
+    "TimePeriod": {
+      "Start": "2026-12-01T01:00:00+01:00",
+      "End": "2087-06-15T01:00:00+01:00"
+    },
+    "CalculatedSpend": {
+      "ActualSpend": {
+        "Amount": "1.712",
+        "Unit": "USD"
+      },
+      "ForecastedSpend": {
+        "Amount": "2.876",
+        "Unit": "USD"
+      }
+    },
+    "BudgetType": "COST",
+    "LastUpdatedTime": "2026-12-20T21:11:05.936000+01:00",
+    "HealthStatus": {
+      "Status": "HEALTHY",
+      "LastUpdatedTime": "2026-12-20T21:11:05.315000+01:00"
+    }
+  },
+  "verified_notification": {
+    "NotificationType": "ACTUAL",
+    "ComparisonOperator": "GREATER_THAN",
+    "Threshold": 100,
+    "ThresholdType": "PERCENTAGE"
+  },
+  "verified_subscribers": [
+    {
+      "SubscriptionType": "EMAIL",
+      "Address": "<EMAIL>"
+    }
+  ]
+}

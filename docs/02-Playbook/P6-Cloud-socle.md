@@ -207,15 +207,17 @@ aws ec2 create-vpc-endpoint --vpc-id $VPC --service-name com.amazonaws.$R.s3 --r
 
 **Security Groups**
 
+Les noms de groupes utilisent le préfixe atlaslog, AWS réservant les noms commençant par sg-.
+
 ```bash
 MYIP=<IP publique de la box de Louki>/32            # nslookup {{DDNS_HUB}}
-SGWEB=$(aws ec2 create-security-group --vpc-id $VPC --group-name sg-web-$G \
+SGWEB=$(aws ec2 create-security-group --vpc-id $VPC --group-name atlaslog-web-$G \
   --description "Web AtlasLog - HTTPS uniquement" --query GroupId --output text)
 aws ec2 authorize-security-group-ingress --group-id $SGWEB --protocol tcp --port 443 --cidr 0.0.0.0/0
-SGADM=$(aws ec2 create-security-group --vpc-id $VPC --group-name sg-admin-$G \
+SGADM=$(aws ec2 create-security-group --vpc-id $VPC --group-name atlaslog-admin-$G \
   --description "Administration depuis le hub ZALS uniquement" --query GroupId --output text)
 aws ec2 authorize-security-group-ingress --group-id $SGADM --protocol tcp --port 22 --cidr $MYIP
-SGDB=$(aws ec2 create-security-group --vpc-id $VPC --group-name sg-data-$G \
+SGDB=$(aws ec2 create-security-group --vpc-id $VPC --group-name atlaslog-data-$G \
   --description "Donnees - uniquement depuis sg-web" --query GroupId --output text)
 aws ec2 authorize-security-group-ingress --group-id $SGDB --protocol tcp --port 5432 --source-group $SGWEB
 

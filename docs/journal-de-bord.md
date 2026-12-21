@@ -1,5 +1,36 @@
 # Journal de bord
 
+### 2026-12-21 — membre du groupe administrateurs illustré
+
+- Vue Users de grp-admins-grp04 reçue, un membre anouar.mohamed visible. Comptes masqués dans le bandeau et l'ARN avant indexation.
+- Ensemble de preuves du groupe réuni, politiques, simulations et appartenance. Relecture Soufiane en attente. L'avancement du socle AWS ne vaut pas clôture des tâches client, durcissement, certificats serveurs ou rapport final.
+
+### 2026-12-21 — utilisateur ajouté au groupe GRP04
+
+- Sortie transmise, add-user-to-group terminé sans erreur puis list-groups-for-user réussi avec grp01-admins et grp-admins-grp04 pour anouar.mohamed. Autres groupes conservés.
+- Vue Permissions reçue et indexée après masquage du compte, AdministratorAccess et deny-without-mfa présents, Users affiche un membre. Vue Users nominative encore à collecter. Le test sans MFA reste une simulation, pas une connexion réelle de test.
+
+### 2026-12-21 — politiques du groupe testées avec contexte MFA
+
+- Attachement AdministratorAccess confirmé par Anouar, suivi de put-group-policy deny-without-mfa. Capture de simulation reçue, groupe grp-admins-grp04, action ec2:DescribeVpcs, explicitDeny avec MFA false et allowed avec true.
+- Image classée et indexée sans modification. Ce test vérifie les décisions simulées, pas une session réelle sans MFA. Ajout de l'utilisateur et test de session actuelle encore à effectuer, compte technique backup conservé séparément.
+
+### 2026-12-21 — groupe administrateurs GRP04 créé
+
+- Liste des groupes transmise, Administrators et grp01-admins existaient. Création de grp-admins-grp04 confirmée par la sortie de create-group. Aucune appartenance utilisateur ni politique attachée encore confirmée à ce stade.
+- Politique de refus sans MFA du playbook préparée dans cloud/iam/deny-without-mfa.json. Vérification de la documentation IAM, dispositif MFA enrôlé et contexte MFA de la session sont distincts. Groupe à préparer avant ajout de l'utilisateur, autres groupes et compte technique préservés.
+
+### 2026-12-21 — clé du compte technique enregistrée au coffre
+
+- Anouar confirme avoir créé puis enregistré la clé du compte svc-backup-grp04 dans l'entrée aws/svc-backup-grp04. Aucun identifiant de clé ni secret transmis dans la conversation ou copié au dépôt. Accès à l'entrée par Zakaria encore à confirmer.
+- Deux politiques demandées par le playbook exportées depuis le rapport vérifié, policy-docs.json et policy-backup-user.json. Compte remplacé par <ACCOUNT_ID> dans la copie documentaire lorsque présent.
+- Correction de suivi local, une réexécution de setup_buckets ne remplace plus les informations de coffre et de remise par not_issued. Aucune modification AWS effectuée par cette correction locale.
+
+### 2026-12-21 — structure du coffre KeePassXC capturée
+
+- Capture du coffre ZALS fournie, neuf groupes attendus visibles, aucun secret ni détail d'entrée exposé. Image ajoutée sans modification et indexée P0-04-01.
+- Préparation de l'entrée aws/svc-backup-grp04 avant création de la clé d'accès du compte technique. Aucune clé créée ni transmise à ce stade, remise à Zakaria via coffre toujours à réaliser.
+
 ### 2026-12-20 — revue des preuves OPNsense de la PR 7
 
 - La PR était fusionnable sans conflit Git, mais bloquée par la revue requise. CodeRabbit indiquait succès, sans revue humaine enregistrée dans les métadonnées fournies par Anouar.
@@ -7,6 +38,184 @@
 - Deux captures consultées et conservées sans modification de leur contenu. Fichiers renommés selon la convention et le hostname serveur réellement visible, puis indexés et légendés.
 - Inventaire OPNsense actualisé sur les informations observées, version 26.7.11p3, WAN 10.0.0.23/27 et interfaces WireGuard. em2 et em3 sont non attribuées dans cette capture.
 - LO-01 reste partiel, restriction LAN seule, origine atl-admin, HTTPS et vérification des mises à jour non démontrés. Divergence entre adresses de tunnels de référence et interfaces observées signalée, sans changement arbitraire du plan réseau.
+
+### 2026-12-21 — preuve de chiffrement des logs complétée
+
+- Nouvelle capture fournie avec cloud-trail-logs-grp01 visible dans la navigation et chiffrement SSE-S3 lisible. Acceptée et indexée sans modification, la vue trop recadrée précédente reste hors des preuves publiées.
+- Avec la capture de versioning Enabled, les retours CLI sur les protections publiques et la politique, et la confirmation d'ownership par Anouar, contrôle du bucket documenté selon ces sources. Preuves du trail et de l'alerte testée réunies, relecture Louki et écart de nommage du trail encore à valider.
+
+### 2026-12-21 — versioning du bucket de logs illustré
+
+- Vue Properties de cloud-trail-logs-grp01 reçue et indexée, nom, région Paris et Bucket Versioning Enabled lisibles. Image conservée sans modification.
+- Seconde vue de chiffrement SSE-S3 lisible mais dépourvue de nom de bucket, non classée comme preuve attribuable avant une nouvelle capture avec le fil de navigation. Ownership BucketOwnerEnforced confirmé verbalement par Anouar, sans nouvelle capture de cette valeur à ce stade.
+
+### 2026-12-21 — protections du bucket de logs contrôlées
+
+- Sorties CLI transmises pour cloud-trail-logs-grp01, chiffrement AES256 et quatre protections publiques activées. Versioning initialement absent, activé par Anouar puis relu Enabled.
+- Politique existante relue, service CloudTrail autorisé avec SourceArn précis, écritures sous AWSLogs et condition bucket-owner-full-control. Refus du HTTP pour les principaux hors services AWS. Politique conservée.
+- Copie expurgée de revue ajoutée dans cloud/s3/policy-trail.json, chemin demandé par le playbook, sans compte réel. Ownership et captures finales encore attendus, aucune clôture globale du bucket avant ce contrôle.
+
+### 2026-12-21 — configuration CLI du trail capturée
+
+- Capture CloudShell reçue et classée sans modification, get-trail-status et get-event-selectors exécutés explicitement en eu-west-3. Logging true, dernière livraison à 00:09:35 UTC, événements de gestion All inclus, aucune source exclue et aucun DataResources.
+- Complète la vue console montrant multi-régions et validation des fichiers. Contrôle des protections du bucket cloud-trail-logs-grp01 encore à réaliser, sans modifier les ressources existantes avant ce relevé.
+
+### 2026-12-20 — corrélation de l'alerte avec CloudTrail démontrée
+
+- Capture CloudShell reçue, lookup-events exécuté explicitement en eu-west-3 avec EventId a78ffed3-2e9a-4820-95a3-98fe34b29d16. Résultat PutBucketPolicy, anouar.mohamed et 23:48:05 UTC identiques à l'email.
+- Capture recadrée pour exclure le bandeau contenant le compte, sans modification des commandes ni du résultat. Chaîne action, événement, notification et réception corrélée démontrée. Relecture Louki encore en attente.
+- Identifiants de surveillance consignés dans cloud/resources.json. Captures CLI de configuration du trail et contrôle du bucket de logs encore à effectuer avant clôture documentaire de cette partie.
+
+### 2026-12-20 — alerte de sécurité reçue dans Gmail
+
+- Email AWS Notification Message reçu après l'action de test, capture contrôlée. PutBucketPolicy, bucket atlaslog-docs-grp04, eventTime 23:48:05Z, awsRegion eu-west-3 et httpStatusCode 204 lisibles. Correspond à l'appel montré à 23:48:04 UTC, retour zéro.
+- EventID a78ffed3-2e9a-4820-95a3-98fe34b29d16 relevé pour la recherche CloudTrail. Le payload reçu établit la livraison à la messagerie et la région Paris de l'événement, malgré l'affichage Ohio du terminal de lancement.
+- Capture classée après masquage des comptes, métadonnées d'identité, identifiant de clé temporaire et IP. Pied de mail contenant le lien de désabonnement exclu par recadrage. Recherche CloudTrail corrélée et relecture Louki encore attendues.
+
+### 2026-12-20 — action de test PutBucketPolicy exécutée
+
+- Capture fournie, politique du bucket documents lue dans un fichier local puis réappliquée, horodatage 23:48:04 UTC et retour zéro de l'appel PutBucketPolicy. Compte masqué avant classement.
+- Console et onglet CloudShell affichent us-east-2, aucune conclusion sur la région effective de l'événement S3 avant une recherche CloudTrail explicite en eu-west-3. Email reçu et corrélation de l'événement encore attendus. Test de bout en bout non encore déclaré réussi.
+
+### 2026-12-20 — droits de publication du rôle EventBridge contrôlés
+
+- Politique du rôle Amazon_EventBridge_Invoke_Sns_790120380 reçue en capture, une politique attachée affichée, Allow sns:Publish sur le seul topic alertes-securite-grp04. Compte masqué avant classement.
+- Test prévu, réappliquer à l'identique la politique privée du bucket documents via PutBucketPolicy, opération incluse dans le motif, au lieu d'ouvrir un port temporaire sans connaître l'IP du hub. Aucune exécution ni réception d'email de test encore déclarée.
+
+### 2026-12-20 — cible SNS de la règle déployée vérifiée
+
+- Capture Targets de alerte-sg-bucket-grp04 reçue, topic alertes-securite-grp04, Matched event et rôle Amazon_EventBridge_Invoke_Sns_790120380 confirmés sur la règle créée.
+- Comptes masqués avant classement. Vérification des droits du rôle et test réel avec email reçu encore en attente.
+
+### 2026-12-20 — règle EventBridge créée
+
+- Revue avant création contrôlée, alerte-sg-bucket-grp04, bus default, cinq événements conformes au playbook, cible SNS alertes-securite-grp04 avec matched event et rôle par défaut proposé.
+- Capture de la règle créée reçue, Enabled et motif confirmés. Comptes masqués dans les ARN avant classement et indexation. Le motif versionné correspond au motif affiché.
+- Cible après création, permissions IAM du rôle et email reçu après action de test encore à vérifier. Aucun test d'alerte déclaré réussi à ce stade.
+
+### 2026-12-20 — abonnement email SNS confirmé
+
+- Topic alertes-securite-grp04 créé via CloudShell selon la sortie transmise. Tentative d'abonnement CLI arrêtée sur une adresse invalide, puis abonnement créé et confirmé via console et email.
+- Capture du détail reçue, protocole EMAIL et statut Confirmed vérifiés. Email et identifiants de compte masqués avant ajout aux preuves. Aucun email de test de sécurité encore démontré.
+- Motif de règle EventBridge conforme aux cinq opérations du playbook préparé dans cloud/cloudtrail/alerte-eventbridge.json. Règle, cible SNS, permissions de publication et test restent à configurer et vérifier.
+
+### 2026-12-20 — trail CloudTrail préexistant identifié
+
+- Relevé CloudShell transmis, un trail cloud-trail-grp01, Paris, multi-régions. Statut IsLogging true avec livraison récente, validation des fichiers true et sélecteurs All avec événements de gestion inclus.
+- Vue de console reçue et classée après masquage du compte dans l'ARN et le chemin de stockage. Logging, multi-régions et validation visibles, bucket cloud-trail-logs-grp01 conservé.
+- Réutilisation du trail existant documentée pour éviter une seconde collecte. Écart de nom au playbook à relire par Louki. Contrôle du bucket, captures CLI et alerte EventBridge/SNS testée encore à réaliser. Aucun trail créé ni modifié pendant cette étape.
+
+### 2026-12-20 — endpoint S3 confirmé dans la console
+
+- Capture de vpce-0ed0bf2a99b177f4a reçue et indexée sans modification, type Gateway, état Available, service com.amazonaws.eu-west-3.s3 et VPC GRP04 visibles. La capture précédente de la table privée montre sa route vers cet endpoint.
+- Collection des vues de sous-réseaux, routes et endpoint réalisée. Identifiants réseau regroupés dans cloud/resources.json à partir des captures et sorties transmises. Relecture Louki et IP du hub pour l'administration restreinte encore en attente.
+- Prochaine étape, relever les trails CloudTrail existants avant de préparer la journalisation et l'alerte testée.
+
+### 2026-12-20 — routes du sous-réseau privé vérifiées
+
+- Capture complète de snet-private-grp04 reçue, deux routes dans rt-private-grp04, 10.60.0.0/16 vers local et pl-23ad484a vers vpce-0ed0bf2a99b177f4a. Aucune route par défaut vers Internet visible dans cette liste complète.
+- Image ajoutée et indexée sans modification. Vérification du service S3, du type Gateway et de l'état Available encore à collecter dans les détails de l'endpoint.
+
+### 2026-12-20 — route Internet du sous-réseau public vérifiée
+
+- Capture console du sous-réseau public reçue et indexée sans modification. Table rt-public-grp04 et deux routes cohérentes, réseau local 10.60.0.0/16 et route 0.0.0.0/0 vers igw-0dff78f1630f18e65.
+- Route privée sans passerelle Internet et endpoint S3 encore à vérifier visuellement avant clôture des preuves réseau.
+
+### 2026-12-20 — détails des deux sous-réseaux AWS
+
+- Deux captures de console reçues et contrôlées, snet-public-grp04 et snet-private-grp04. CIDR, état Available, zone eu-west-3a et VPC cohérents avec les sorties de création.
+- Association publique à rtb-08b575048dff55958 et privée à rtb-0e40aa94433cf83e6 visibles dans les détails. Numéros de compte masqués avant classement, aucun réglage modifié.
+- Preuves ajoutées et indexées. Contenu des tables de routage et endpoint S3 encore à vérifier, aucune clôture globale de P6-S2 à ce stade.
+
+### 2026-12-20 — revue de couverture des tâches d'Anouar
+
+- Résumé CLI des quatre groupes reçu en capture, contrôlé et indexé. Réunit avec les vues de console et le filtre SSH/RDP la partie de preuves collectée pour P6-S2-01, sans clôturer l'administration restreinte au hub ni la relecture Louki.
+- Comparaison du backlog AN-00 à AN-22 et des exigences P1/P6 au contenu de cette branche. Pas de clôture globale, certificats serveurs et confiance, préparation du client, durcissement, inventaire consolidé, rapport final et relectures restent à terminer ou à vérifier. Les challenges et bonus demandent leur propre suivi, sans les déduire de l'avancement du socle AWS.
+- Tableau P6 ajouté dans cloud/README.md, avec critères encore ouverts et fichiers de configuration demandés mais absents. Les rapports JSON de diagnostic sont identifiés comme compléments, sans les présenter comme des livrables de capture obligatoires.
+
+### 2026-12-20 — contrôle du classement des preuves
+
+- Vérification de l'historique local evidence, aucune suppression de capture PNG relevée. Trois TXT de vérification PKI ajoutés comme journaux distincts, six JSON de relevés AWS conservés comme compléments, sans les assimiler à des captures.
+- Trois vues de console des groupes web, données et défaut archivées après masquage des comptes et recadrage des marges inférieures. Règles et contexte console contrôlés visuellement.
+- Index clarifié, notes périmées sur les captures S3 corrigées et lacunes réelles listées explicitement. Les rapports ne remplacent pas les images exigées. Résumé CLI des groupes et preuves des sous-réseaux et routes toujours attendus.
+
+### 2026-12-20 — réseau AWS créé et premières preuves des groupes
+
+- Sorties CloudShell transmises par Anouar, VPC vpc-03d80fbb4e8fb75d0, public subnet-0fb543c719d8763b5 et privé subnet-070bf1a3de61e0437. Passerelle igw-0dff78f1630f18e65, table publique rtb-08b575048dff55958 associée au public, table principale privée rtb-0e40aa94433cf83e6 et endpoint S3 vpce-0ed0bf2a99b177f4a. Vérifications finales des routes encore à capturer.
+- Groupe web sg-0af43447bd3961552, TCP 443 public. Groupe données sg-000324ad54ddb9080, TCP 5432 depuis le web. Groupe administration sg-078a38626053998fd sans règle entrante, IP publique du hub Louki encore attendue. Groupe par défaut sg-006ed3ff83a55e2ee, règles entrantes et sortantes retirées avec succès selon les sorties transmises.
+- Résumé des règles fourni dans la conversation et trois vues de console contrôlées, web, données et défaut sans sortie. Capture CloudShell du filtre public 22/3389 retournant [] ajoutée à l'index. Résumé CLI complet et preuves des sous-réseaux et routes encore à collecter.
+
+### 2026-12-20 — quatre refus S3 documentés dans CloudShell
+
+- Deux captures fournies par Anouar et contrôlées. Lectures anonymes GetObject et liste refusées, ACL publique bloquée par BlockPublicAcls, politique publique bloquée par BlockPublicPolicy.
+- Politique initiale enregistrée avant le test. Première commande de remise en place arrêtée sur le chemin local original.jso, puis commande corrigée avec original.json, retour à l'invite sans erreur visible. La tentative de politique publique avait elle-même été refusée.
+- Numéros de compte masqués, autres éléments des captures conservés. Deux preuves P6-S1-02 ajoutées et indexées. Relecture Zakaria en attente, remise des identifiants backup au coffre et essai Restic toujours à réaliser.
+
+### 2026-12-20 — compléments de politiques S3 fournis par Anouar
+
+- Quatre captures de console reçues, partie TLS et partie restriction au compte pour chacun des deux buckets. Conditions et effets Deny lisibles, noms des buckets cohérents avec le rapport vérifié.
+- Recadrage des seules marges haute et basse, navigation S3 et noms des buckets conservés. Numéro de compte masqué dans les deux vues PrincipalAccount. Aucun réglage ni résultat remplacé. Images contrôlées et indexées.
+- La lacune des conditions de politiques est levée. Capture des quatre refus en terminal encore à effectuer pour P6-S1-02.
+
+### 2026-12-20 — relecture des huit captures S3
+
+- Rapport réel de 22:09 UTC vérifié, deux buckets privés avec paramètres attendus et quatre essais d'accès public refusés. Aucun nouvel objet cloud créé pendant cette reprise hors nouvelle version du document fictif.
+- Huit captures consultées individuellement. Six acceptées et indexées, versioning, chiffrement et blocage public pour chacun des deux buckets. Identifiants masqués et valeurs utiles lisibles.
+- Deux captures de politique non classées comme preuves, les conditions sont tronquées. Vues complètes TLS et compte à reprendre. Capture des quatre refus et éventuelles sorties CloudShell exactes demandées par le playbook encore à collecter.
+- Revue détaillée enregistrée, remise de la clé backup au coffre et test Restic toujours en attente.
+
+### 2026-12-20 — buckets créés et reprise des tests publics
+
+- Le relevé réel de 22:07 UTC confirme atlaslog-backup-grp04 et atlaslog-docs-grp04 à Paris, paramètres de sécurité relus et vérifiés pour les deux buckets. Identité svc-backup-grp04 créée avec politique limitée au backup, sans émission de clé.
+- La lecture anonyme a été arrêtée par le parseur CLI, get-object exige les arguments explicites --bucket et --key dans cette version. Aucun test de refus ni capture S3 n'a été validé lors de cette exécution.
+- Appel corrigé et arguments contrôlés avec le CLI installé contre une adresse locale sans service. La reprise conserve les buckets existants. Rapport partiel conservé et indexé, paramètres réels enregistrés dans cloud/resources.json.
+
+### 2026-12-20 — destinataire budgétaire actif et préparation S3
+
+- Le relevé réel de 20:40 UTC confirme le contact email active après vérification du destinataire. Rapport ajouté et indexé. Réception d'une alerte de dépassement encore à confirmer.
+- Préparation des deux buckets documents et backup à Paris, chiffrement SSE-S3, versioning, blocage public, propriété imposée au bucket et refus du HTTP et des autres comptes. Vérification par relecture et quatre essais d'accès public prévus.
+- Permissions prévues pour svc-backup-grp04, liste et localisation du bucket backup, lecture, écriture et suppression des objets sous restic/*. Aucune clé d'accès créée, remise au coffre et essai Restic encore à effectuer.
+- Relevé Brave étendu aux propriétés et permissions S3. Aucun bucket ni capture S3 n'est déclaré réalisé avant exécution et revue des résultats réels.
+
+### 2026-12-20 — captures IAM et budget contrôlées
+
+- Nouveau lot de trois captures de la console consulté. Identifiants de compte et adresses email masqués, valeurs de MFA, de clés et de budget conservées. Fichiers classés dans evidence/P6 et indexés.
+- Tableau de bord, MFA root et utilisateur activées. Page utilisateur, anouar.mohamed, une MFA, accès console avec MFA et zéro clé d'accès utilisateur. Aucune clé root selon le rapport API séparé.
+- Liste des budgets, atlaslog-budget-grp04 à 1 USD, état Healthy et seuil Exceeded, montant du compte 1,71 USD avant crédits. Les budgets préexistants sont présents.
+- État du contact relevé avec AWS User Notifications Contacts, inactive. Ce résultat ne démontre pas la réception d'une alerte. Activation du destinataire à effectuer avant de considérer les notifications opérationnelles.
+- Le budget couvre les coûts du compte entier, dont les autres projets, et ne constitue ni une attribution de crédits ni un arrêt de la consommation au seuil.
+
+### 2026-12-20 — revue des premières vues de console AWS
+
+- Trois vues réelles relevées dans Brave, tableau de bord IAM, informations d'identification de anouar.mohamed et liste des budgets. MFA root et utilisateur visibles, aucune clé pour l'utilisateur et budget AtlasLog à 1 USD dépassé à 1,71 USD.
+- Publication du premier lot différée, le numéro de compte reste partiellement visible sur la page utilisateur malgré les rectangles de masquage. Aucun de ces fichiers bruts n'est ajouté à Git.
+- Masquage corrigé pour dissimuler les identifiants et emails dans la vue de capture, avec contrôle du texte restant. Relevés limités à la fenêtre utile pour conserver une bonne lisibilité. Nouveau relevé requis avant publication.
+- Profil Brave distinct conservé localement pour les prochaines connexions, hors dépôt et réservé au propriétaire. Aucune modification AWS effectuée par le relevé de pages.
+- Bandeau Budgets signalant la vérification des nouvelles adresses. Confirmation par la documentation AWS officielle, seuls les destinataires vérifiés reçoivent les messages. Contrôle en lecture seule de l'état du contact ajouté au relevé, réception d'un message toujours distincte.
+- Le tableau de bord prouve la MFA root, pas à lui seul l'absence de clés root. Cette absence reste justifiée par le rapport API confirmé.
+
+### 2026-12-20 — budget AtlasLog créé et relu
+
+- Résultat réel confirmé, atlaslog-budget-grp04, limite mensuelle 1 USD sur tout le compte, crédits et remboursements exclus. Notification de coût réel supérieure à 100 % et destinataire email vérifiés par relecture API.
+- Budget en état HEALTHY. Montant mensuel observé 1,712 USD et prévision 2,876 USD. Ce périmètre inclut les autres usages du compte et ne permet pas d'isoler les seuls coûts AtlasLog ou le montant net après crédits.
+- MFA root active, aucune clé root et une MFA pour anouar.mohamed confirmées dans ce nouveau relevé. Groupe grp01-admins avec AdministratorAccess, aucune politique inline. Aucun accès IAM modifié pendant cette étape.
+- Rapport masqué enregistré et indexé. Les budgets préexistants de 100 et 20 USD sont conservés. Réception du message budgétaire non encore confirmée.
+- Prochaine étape, relever les écrans réels IAM, utilisateur et budget dans Brave, puis contrôler les images avant classement dans les preuves. Le reste du socle AWS demeure à configurer.
+
+### 2026-12-20 — correction du paramétrage budgétaire et préparation des captures
+
+- La première exécution du paramétrage s'est arrêtée avant toute modification AWS, lors du chargement JSON pour list-mfa-devices.
+- Erreur reproduite avec le parseur de la version installée du CLI, la lecture de file:///dev/stdin échoue. Remplacement par des fichiers de requête temporaires privés, permissions 0600, supprimés après chaque appel.
+- Validation réussie du parseur CLI avec un fichier régulier et sans appel de service. Tests de création, réexécution et refus réalisés avec des réponses simulées, y compris suppression des fichiers temporaires et masquage des données personnelles. Budget réel encore à configurer puis vérifier.
+- Préparation d'un relevé de pages réelles IAM et budget dans Brave, après connexion et MFA du titulaire. Les images candidates restent dans screenshots/aws jusqu'à leur revue, sans les déclarer valides ou les ajouter aux preuves avant inspection. Aucune capture AWS réelle obtenue à ce stade.
+
+### 2026-12-20 — accès IAM et relevé initial AWS
+
+- Ancien profil cloud lié à une session root expirée. Nouveau profil atlaslog connecté par Anouar avec la procédure de connexion à code, sous anouar.mohamed, région eu-west-3.
+- Rapport réel en lecture seule fourni depuis Fedora et indexé. MFA root activée, aucune clé root, une MFA utilisateur, appartenance actuelle à grp01-admins. Autres identités et budgets conservés.
+- Budgets existants cloud-budget-grp01 de 100 USD et gridguard-gross-usage de 20 USD. Absence de ressources AtlasLog ciblées dans le relevé. Le compte est partagé avec d'autres usages, aucune suppression prévue.
+- Préparation du paramétrage d'un budget dédié de 1 USD sur tout le compte, hors crédits et remboursements, avec destinataire saisi localement. Collecte des politiques IAM du groupe incluse avant toute modification ultérieure de ses accès.
+- Tests locaux avec réponses simulées réussis pour création, réexécution, mauvaise identité, refus de création et adresse invalide. Aucun appel de modification AWS réalisé par ces tests. Exécution réelle du paramétrage et captures console encore à effectuer.
 
 ### 2026-12-20 — actualisation après fetch des branches de l'équipe
 

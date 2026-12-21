@@ -448,6 +448,11 @@
 - Désactivation de ModemManager, multipathd.service et multipathd.socket confirmée dans les sorties transmises. Udisks2 actif, Snap et Apport encore activés : décisions restantes à documenter avant clôture P2-S3.
 - Le relevé complet des ports avant désactivation n’a pas été collecté. La liste des services antérieure existe dans les échanges ; aucune preuve avant modification n’est recréée. TXT complet du relevé courant encore à transférer depuis le client. Relecture Louki en attente.
 
+## 2026-12-21 — Anouar — Import du relevé complet des services client
+
+- Relevé TXT du 21 décembre à 13:14:02 UTC importé sans modification dans evidence/P2/P2-S3-02-partiel_atl-cli-GRP04_20261221_anouar.txt. Complète les quatre captures du même relevé, avec les détails des processus lisibles.
+- Tableau des décisions commencé dans systems/services/atl-cli-GRP04.md. P2-S3 reste ouvert pour les services sans justification finale et le manque de relevé complet avant modification.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

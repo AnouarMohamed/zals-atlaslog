@@ -484,6 +484,12 @@
 - Capture originale conservée dans evidence/P2/P2-S4-01_atl-cli-GRP04_20261221_anouar.png. Hostname, politique 10-zals et six paramètres lisibles ; zals-admins contient anouar, groupe sudo vide.
 - sudo -l -U nobody indique que ce compte non privilégié n’est pas autorisé. Journal sudo avec deux commandes, hostname, utilisateur et horodatage visible. Complète les tests précédents de nouvelle session, sudo whoami et compte temporaire supprimé. Relecture Louki encore requise.
 
+## 2026-12-21 — Anouar — Contrôles ciblés après redémarrage client
+
+- Redémarrage du seul client puis reconnexion SSH confirmés par Anouar. Deux captures originales ajoutées et indexées sous P2-S1-02-postboot-*.
+- Résultats visibles : nftables/auditd actifs, sudo whoami=root, ip_forward=0, kptr_restrict=2 ; SSH PasswordAuthentication no, AuthenticationMethods publickey, AllowGroups zals-admins ; règles nftables inchangées et chargées. Pas d’assertion sur des paramètres non montrés.
+- Accès SSH depuis le NAT Fedora et sortie permissive conservés pendant la préparation. Le parcours final depuis atl-admin, les tests métier et la clôture des politiques réseau attendent toujours le VPN.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

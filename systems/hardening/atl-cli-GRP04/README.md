@@ -17,7 +17,7 @@ Les quinze fichiers sous `etc/` sont les copies de la configuration exportée ap
 | [login.defs](etc/login.defs) | /etc/login.defs | UMASK 027, valeurs futures PASS_MAX_DAYS 90, PASS_MIN_DAYS 1 et PASS_WARN_AGE 14. Aucun changement de date d’expiration des comptes existants. Le champ ENCRYPT_METHOD de ce fichier ne remplace pas la configuration effective PAM yescrypt. |
 | [hosts](etc/hosts) | /etc/hosts | FQDN du client sur 127.0.1.1 ; site www.grp04.atlaslog.local vers 10.100.0.161. hostname -f et getent vérifiés dans les échanges. Aucun accès HTTPS encore démontré. |
 | [issue](etc/issue), [issue.net](etc/issue.net) | /etc/issue, /etc/issue.net | Notice d’accès sans version Ubuntu après le complément ; contenu exact vérifié dans l’export. Les premiers fichiers avec version restent dans l’historique Git. |
-| [sysctl](etc/sysctl.d/99-atlaslog-client.conf) | /etc/sysctl.d/99-atlaslog-client.conf | Paramètres appliqués dans la sortie du script ; sous-ensemble effectif vérifié dans settings.txt. IPv6 conservé, reverse-path souple pour le futur VPN. Persistance après redémarrage encore à tester. |
+| [sysctl](etc/sysctl.d/99-atlaslog-client.conf) | /etc/sysctl.d/99-atlaslog-client.conf | Paramètres appliqués dans la sortie du script ; sous-ensemble effectif vérifié dans settings.txt. IPv6 conservé, reverse-path souple pour le futur VPN. Après redémarrage annoncé par Anouar, captures confirmant ip_forward=0 et kptr_restrict=2 ; autres valeurs non toutes revérifiées après boot. |
 | [modules](etc/modprobe.d/99-atlaslog-client.conf) | /etc/modprobe.d/99-atlaslog-client.conf | Restrictions de chargement configurées ; aucun module retiré de force. Aucun blocage USB/UDF appliqué. |
 | [sysstat](etc/default/sysstat) | /etc/default/sysstat | ENABLED=true ; timers collecte et résumé visibles dans services.txt, collecte déjà datée. Paquet acct installé et service activé ; ne pas confondre service oneshot et unité running. |
 
@@ -34,5 +34,9 @@ Les validations ci-dessus proviennent de l’export réel et des sorties transmi
 ## Reprise et précautions
 
 Ne pas copier tout le répertoire etc/ sur une autre machine. Vérifier les chemins, les besoins, les autres règles et la source d’administration avant chaque adaptation. Le fichier nftables contient flush ruleset et une adresse d’administration propre au NAT libvirt d’Anouar. Installer le groupe zals-admins et une clé publique testée avant d’appliquer les restrictions sudo/SSH. Valider avec nft -c -f, sshd -t et visudo -c, garder une console ouverte et tester une nouvelle connexion.
+
+## Contrôle après redémarrage
+
+Anouar confirme le redémarrage puis une reconnexion SSH. Deux captures indexées montrent nftables et auditd actifs, sudo fonctionnel, ip_forward=0, kptr_restrict=2, SSH par publickey limité au groupe zals-admins et règles nftables toujours chargées. Les vérifications portent sur ces paramètres précis ; elles ne remplacent pas un contrôle de tous les services et modules.
 
 Ces copies ne démontrent ni une clôture de P2 ni la validation préalable de P1. VPN, services métier, certificats réels, chemin d’administration final, justificatifs des services restants et relecture sont encore nécessaires.

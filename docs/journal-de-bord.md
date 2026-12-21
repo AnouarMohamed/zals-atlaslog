@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-21 — protections du bucket de logs contrôlées
+
+- Sorties CLI transmises pour cloud-trail-logs-grp01, chiffrement AES256 et quatre protections publiques activées. Versioning initialement absent, activé par Anouar puis relu Enabled.
+- Politique existante relue, service CloudTrail autorisé avec SourceArn précis, écritures sous AWSLogs et condition bucket-owner-full-control. Refus du HTTP pour les principaux hors services AWS. Politique conservée.
+- Copie expurgée de revue ajoutée dans cloud/s3/policy-trail.json, chemin demandé par le playbook, sans compte réel. Ownership et captures finales encore attendus, aucune clôture globale du bucket avant ce contrôle.
+
 ### 2026-12-21 — configuration CLI du trail capturée
 
 - Capture CloudShell reçue et classée sans modification, get-trail-status et get-event-selectors exécutés explicitement en eu-west-3. Logging true, dernière livraison à 00:09:35 UTC, événements de gestion All inclus, aucune source exclue et aucun DataResources.

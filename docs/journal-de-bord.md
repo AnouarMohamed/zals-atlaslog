@@ -441,6 +441,13 @@
 - Certificat public pki/public/root.cert.pem transféré au client, installé sous /usr/local/share/ca-certificates/atlaslog-root-GRP04.crt. update-ca-certificates indique 1 added ; openssl verify -CApath /etc/ssl/certs ~/root.cert.pem retourne OK.
 - Preuve conservée sans modification : [confiance de la racine sur le client](../evidence/P1/AN-08-confiance-ca_atl-cli-GRP04_20261221_anouar.png). La confiance système de la racine est démontrée ; les tests HTTPS du véritable site restent à réaliser après raccordement réseau et émission du certificat serveur.
 
+## 2026-12-21 — Anouar — Relevé intermédiaire des services du client
+
+- Quatre captures du relevé ports TCP/UDP, services actifs et unités activées au démarrage ajoutées sous evidence/P2/P2-S3-02-partiel-*. Images conservées sans modification et indexées comme état intermédiaire.
+- 21 services actifs et 49 unités service activées affichés. SSH écoute sur toutes les adresses ; filtrage nftables temporaire depuis l’hôte Fedora vérifié dans les sorties transmises, restriction finale à atl-admin en attente du VPN. SMTP et DNS écoutent sur loopback.
+- Désactivation de ModemManager, multipathd.service et multipathd.socket confirmée dans les sorties transmises. Udisks2 actif, Snap et Apport encore activés : décisions restantes à documenter avant clôture P2-S3.
+- Le relevé complet des ports avant désactivation n’a pas été collecté. La liste des services antérieure existe dans les échanges ; aucune preuve avant modification n’est recréée. TXT complet du relevé courant encore à transférer depuis le client. Relecture Louki en attente.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

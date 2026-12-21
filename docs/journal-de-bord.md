@@ -459,6 +459,13 @@
 - Documentation des paramètres, tests transmis et limites dans systems/hardening/atl-cli-GRP04/README.md. Dernier score Lynis transmis : 74, seuil de 75 encore non atteint ; aucune clôture de P2.
 - Tableau services actualisé pour les confirmations Snap, Apport et Udisks2 reçues après le relevé intermédiaire. Captures finales et paramètres effectifs à collecter. Bannières exportées contenant encore la version Ubuntu, état conservé explicitement.
 
+## 2026-12-21 — Anouar — Complément de durcissement client préparé
+
+- Comparaison de la configuration exportée avec P2-S1b et P2-S2 ; contrôles restants regroupés dans systems/hardening/finish-client.sh, réservé à Ubuntu 24.04 x86_64 / atl-cli-GRP04. Documentation des mesures et exceptions dans finish-client.md.
+- Script avec inspection par défaut, sauvegardes root-only, garde de machine, validation de la politique SSH et restauration du drop-in en cas d’erreur de validation/reload. Pas de modification de pare-feu, routes, montage disque ou clés privées. Application et audit séparés pour permettre le test d’une nouvelle connexion avant le scan.
+- Bash syntaxe, refus des modes dangereux sur cet hôte et validation de la configuration candidate par le parseur OpenSSH local vérifiés ; contrôle gitleaks sans secret. L’application et le score restent à vérifier sur la VM, aucun déploiement revendiqué.
+- Tableau de remédiations créé dans systems/lynis/remediations-atl-cli-GRP04.md. Dernier score observé transmis toujours 74 ; objectif ≥75 et preuves finales encore ouverts.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

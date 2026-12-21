@@ -466,6 +466,14 @@
 - Bash syntaxe, refus des modes dangereux sur cet hôte et validation de la configuration candidate par le parseur OpenSSH local vérifiés ; contrôle gitleaks sans secret. L’application et le score restent à vérifier sur la VM, aucun déploiement revendiqué.
 - Tableau de remédiations créé dans systems/lynis/remediations-atl-cli-GRP04.md. Dernier score observé transmis toujours 74 ; objectif ≥75 et preuves finales encore ouverts.
 
+## 2026-12-21 — Anouar — Client durci, Lynis 76 et export vérifié
+
+- finish-client.sh --apply exécuté à 13:50:55 UTC sur atl-cli-GRP04, Ubuntu 24.04. Nouvelle connexion par clé avant audit, puis score Lynis réel 76 avec 282 tests. Seuil requis de 75 atteint sur le client ; ne clôture pas les deux CA ni AN-09.
+- Capture originale du hostname et du résultat conservée dans evidence/P2/P2-S1-02_atl-cli-GRP04_20261221_anouar.png. Rapport complet importé dans systems/lynis/apres/atl-cli-GRP04_20261221.txt, codes ANSI de présentation et espaces finaux retirés sans modification des résultats.
+- Export courant assemblé dans evidence/P2/P2-S1-02-verifications_atl-cli-GRP04_20261221_anouar.txt : identité, SSH/sudo, nftables/iptables, audit, paquets, paramètres et services/timers. Quinze fichiers de configuration mis à jour à partir de l’export réel. Archive et rapport DAT brut conservés hors Git, pas de secret trouvé par gitleaks sur l’export.
+- Vérifié : SSH publickey avec AllowGroups zals-admins, groupe sudo vide, sudoers valides, audit actif avec neuf règles et lost=0, paramètres noyau ciblés, sysstat avec timers. Des captures spécifiques P2-S2/P2-S4 et vérifications après redémarrage restent à collecter.
+- Deux warnings maintenus : PKGS-7392 nomme krb5-locales, libgssapi-krb5-2, libk5crypto3, libkrb5-3 et libkrb5support0 ; mises à jour encore à traiter. FIRE-4512 reste documenté avec la vue nftables effective, aucun test désactivé. VPN, services optionnels, validation finale depuis atl-admin et relecture encore ouverts.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

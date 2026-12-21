@@ -1,6 +1,6 @@
 # Remédiations du client atl-cli-GRP04
 
-État au 21 décembre 2026, avant exécution du complément finish-client.sh. Le score initial de 59 est illustré par la capture historique du 9 décembre. Les scores suivants proviennent des sorties transmises par Anouar ; ils ne sont pas des résultats de tests exécutés depuis ce dépôt.
+État au 21 décembre 2026, après exécution du complément finish-client.sh sur la VM. Le score initial de 59 est illustré par la capture historique du 9 décembre. Le score de 76 est illustré par la nouvelle capture et le [rapport complet](apres/atl-cli-GRP04_20261221.txt). Les scores intermédiaires proviennent des sorties transmises par Anouar.
 
 | Contrôle | Mesure et résultat transmis | État / preuve |
 |---|---|---|
@@ -17,9 +17,9 @@
 | MAIL-8818 | Postfix limité à loopback ; bannière sans logiciel ni OS vérifiée par postconf. | Dernier score transmis : 74, warning SMTP absent du résultat suivant. |
 | P2-S3 | ModemManager/multipathd arrêtés et désactivés, puis Snap masqué, Apport/Udisks2 désactivés selon sorties ou confirmations. | Captures et TXT de 13:14 intermédiaires, antérieurs aux trois dernières désactivations. Relevé complet avant modifications manquant. Revue des services restants encore ouverte. |
 
-## Complément préparé, non encore déployé
+## Complément appliqué sur le client
 
-Voir [finish-client.md](../hardening/finish-client.md) et [le script](../hardening/finish-client.sh). Paquets/comptabilité, paramètres noyau, valeurs futures login.defs, minclass, compléments audit, modules inutilisés et directives SSH restantes seront vérifiés par l’export réel après exécution. Aucun score après ces mesures n’est encore connu.
+Voir [finish-client.md](../hardening/finish-client.md) et [le script](../hardening/finish-client.sh). Application du 21 décembre à 13:50:55 UTC, puis nouvelle connexion par clé et audit. Export vérifié : paquets/comptabilité, paramètres noyau, valeurs futures login.defs, minclass, neuf règles audit et directives SSH restantes. Score réel **76**, 282 tests. Les restrictions de modules sont configurées, pas une preuve de leur absence après redémarrage. Le rapport conserve deux warnings : PKGS-7392 (cinq paquets Kerberos) et FIRE-4512 (vue iptables vide, filtrage nftables actif). Le score requis est atteint, la clôture complète reste conditionnelle aux points ci-dessous.
 
 ## Points à ne pas modifier pour obtenir un score artificiel
 

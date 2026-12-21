@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-21 — structure du coffre KeePassXC capturée
+
+- Capture du coffre ZALS fournie, neuf groupes attendus visibles, aucun secret ni détail d'entrée exposé. Image ajoutée sans modification et indexée P0-04-01.
+- Préparation de l'entrée aws/svc-backup-grp04 avant création de la clé d'accès du compte technique. Aucune clé créée ni transmise à ce stade, remise à Zakaria via coffre toujours à réaliser.
+
 ### 2026-12-20 — revue des preuves OPNsense de la PR 7
 
 - La PR était fusionnable sans conflit Git, mais bloquée par la revue requise. CodeRabbit indiquait succès, sans revue humaine enregistrée dans les métadonnées fournies par Anouar.

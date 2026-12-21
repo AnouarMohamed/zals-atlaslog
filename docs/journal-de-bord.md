@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-21 — versioning du bucket de logs illustré
+
+- Vue Properties de cloud-trail-logs-grp01 reçue et indexée, nom, région Paris et Bucket Versioning Enabled lisibles. Image conservée sans modification.
+- Seconde vue de chiffrement SSE-S3 lisible mais dépourvue de nom de bucket, non classée comme preuve attribuable avant une nouvelle capture avec le fil de navigation. Ownership BucketOwnerEnforced confirmé verbalement par Anouar, sans nouvelle capture de cette valeur à ce stade.
+
 ### 2026-12-21 — protections du bucket de logs contrôlées
 
 - Sorties CLI transmises pour cloud-trail-logs-grp01, chiffrement AES256 et quatre protections publiques activées. Versioning initialement absent, activé par Anouar puis relu Enabled.

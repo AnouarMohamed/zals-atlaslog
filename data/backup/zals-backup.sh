@@ -8,6 +8,9 @@ source /etc/restic/env
 set +a
 
 mountpoint -q /srv/backup || { echo "Support local absent" >&2; exit 1; }
+if [[ -n ${REPO_IMMUTABLE:-} ]]; then
+    [[ "$REPO_IMMUTABLE" == s3:* && "$REPO_IMMUTABLE" != "$REPO_S3" && "$REPO_IMMUTABLE" != "$REPO_LOCAL" ]] || exit 1
+fi
 exec 9>/run/zals-backup.lock
 flock -n 9
 dir=/var/lib/postgresql/dumps
@@ -20,6 +23,10 @@ for repo in "$REPO_LOCAL" "$REPO_S3"; do
     restic -r "$repo" backup "$dump" "$dump.sha256" --tag atlasapp --host atl-db-GRP04
     restic -r "$repo" check
 done
+if [[ -n ${REPO_IMMUTABLE:-} ]]; then
+    restic -r "$REPO_IMMUTABLE" backup "$dump" "$dump.sha256" --tag atlasapp --host atl-db-GRP04
+    restic -r "$REPO_IMMUTABLE" check
+fi
 for repo in "$REPO_LOCAL" "$REPO_S3"; do
     restic -r "$repo" forget --host atl-db-GRP04 --tag atlasapp --group-by host,tags --keep-daily 7 --keep-weekly 4 --prune
 done

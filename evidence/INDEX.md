@@ -8,7 +8,7 @@ Captures encore à collecter pour le travail d'Anouar en cours, sans considérer
 
 - P6-S2-01, résumé CLI, vues de console et résultat du filtre SSH/RDP présents. SSH restreint du groupe administration en attente de l'IP publique du hub, sans ouverture en attendant.
 - P6-S2-02, détails des deux sous-réseaux, routes et endpoint S3 Gateway Available capturés. Relecture Louki en attente.
-- P6-S1-01, trois get CloudShell de protections publiques, chiffrement et versioning capturés. Lecture de la politique en capture encore à compléter, vues de console présentes.
+- P6-S1-01, les quatre get CloudShell et les vues de console sont capturés. Relecture Zakaria en attente.
 - P1-S1-03 et complément positif P1-S1-05, véritable certificat web attendu de l'équipe. Le certificat révoqué de test est déjà illustré.
 - P1-S1-04, arborescence racine encore à capturer, émettrice déjà illustrée. La lecture du backup racine v2 existe en TXT avec une capture séparée de son empreinte, pas en capture de déchiffrement v2.
 
@@ -16,6 +16,7 @@ P6-S3, trail en console et commandes de configuration, alerte EventBridge/SNS av
 
 | Exigence | Niveau | Preuve (fichier) | VM ou PC | Auteur | Date | Rapport (section) | Statut |
 |---|---|---|---|---|---|---|---|
+| P6-S1-01 (politique CloudShell) | S | [Politique privée complète via get-bucket-policy](P6/P6-S1-01-politique_cloudshell_20261221_anouar.png) | cloudshell | Anouar | 2026-12-21 | P6-S1 | Commande en eu-west-3 et ressources atlaslog-docs-grp04 visibles. Deux statements Deny complets, SecureTransport false et StringNotEquals PrincipalAccount. Numéro de compte masqué, autres résultats conservés. Complète les trois autres get exigés, relecture Zakaria en attente. |
 | P6-S1-01 (configuration CloudShell) | S | [Protections publiques, chiffrement et versioning](P6/P6-S1-01-configuration_cloudshell_20261221_anouar.png) | cloudshell | Anouar | 2026-12-21 | P6-S1 | atlaslog-docs-grp04 et région eu-west-3 dans les commandes. Quatre protections publiques true, SSEAlgorithm AES256 et versioning Enabled. Vue complète avec titre CloudShell, conservée sans modification. Lecture de politique en capture encore à compléter. |
 | P6-00-01 (MFA et clés root) | S | [Compteurs root via IAM](P6/P6-00-01-root_cloudshell_20261221_anouar.png) | cloudshell | Anouar | 2026-12-21 | P6-00 | get-account-summary, AccountMFAEnabled égal à 1 et AccountAccessKeysPresent égal à 0. Commande, projection des champs et résultat lisibles, aucune clé ni compte exposé. Capture conservée sans modification. Complète les vues IAM, utilisateur et groupe. |
 | P6-00-01 (membre du groupe GRP04) | S | [Utilisateur nominatif dans le groupe](P6/P6-00-01-membre_console-aws_20261221_anouar.png) | console-aws | Anouar | 2026-12-21 | P6-00 | grp-admins-grp04 contient un utilisateur, anouar.mohamed. Groupe, onglet Users et nom du membre lisibles. Comptes masqués dans le bandeau et l'ARN. Complète la vue des deux politiques et les simulations. Relecture Soufiane en attente. |

@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-21 — quatre lectures S3 illustrées et commandes réseau conservées
+
+- Capture complète get-bucket-policy reçue, deux refus et conditions lisibles pour atlaslog-docs-grp04. Compte masqué avant classement. Avec la capture précédente, quatre get exigés par P6-S1-01 désormais présents.
+- Fichier cloud/vpc/create-vpc.sh ajouté pour reproduire le plan construit dans CloudShell. Inspection en lecture seule par défaut, création explicite avec refus des noms ou CIDR déjà présents et de l'identité incorrecte. Aucune exécution réelle de création via ce fichier.
+- Contrôles locaux passés, syntaxe Bash, neuf scénarios simulés couvrant lecture seule, doublons, CIDR ou utilisateur incorrect, absence de VPC, création attendue, arrêt sur échec partiel et option inconnue. Séparation des routes et règles vérifiée dans les appels simulés, requête de projection des groupes validée par le modèle du CLI sans appel réseau. Aucun nouveau rapport de diagnostic ajouté aux preuves.
+
 ### 2026-12-21 — paramètres du bucket documents capturés dans CloudShell
 
 - Deux vues reçues du même relevé, vue complète avec en-tête CloudShell retenue sans modification pour éviter un doublon. atlaslog-docs-grp04, région Paris et trois commandes visibles.

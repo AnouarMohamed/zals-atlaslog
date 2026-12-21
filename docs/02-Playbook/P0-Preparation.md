@@ -174,7 +174,7 @@ Suivre intégralement [Depot-GitHub](../03-Equipe-et-depot/Depot-GitHub.md) §1 
 > - Nom de la VM dans VMware **=** hostname **=** `atl-<role>-GRP04`.
 > - Taille, RAM, CPU : exactement [Valeurs-de-reference — §3. Inventaire des VM](../01-Architecture/Valeurs-de-reference.md).
 > - `VM → Settings → Options → Shared Folders` : **Disabled**. `Guest Isolation` : décocher glisser-déposer et copier-coller (sauf atl-admin).
-> - ISO : **Ubuntu Server 24.04 LTS** (ubuntu.com, vérifier la somme SHA256) ; **Windows Server 2022 Evaluation** (Microsoft Evaluation Center) ; **OPNsense** (opnsense.org, image `dvd`, amd64).
+> - ISO : **Ubuntu Server 24.04 LTS** (ubuntu.com, vérifier la somme SHA256) ; **Windows Server 2025 Evaluation** (Microsoft Evaluation Center) ; **OPNsense** (opnsense.org, image `dvd`, amd64).
 > - Snapshot `AAAAMMJJ-J0-installation-propre` à la fin de l'installation (politique : [Dossier-architecture — §26. Politique de snapshots (P4-S3)](../01-Architecture/Dossier-architecture.md)).
 
 ### P0-07a — Installation Ubuntu Server 24.04 (toutes les VM Linux)
@@ -268,11 +268,11 @@ sudo poweroff
 > **Fichier :** `evidence/P1/P0-07-01_atl-rca-GRP04_AAAAMMJJ_anouar.png`
 > **Rapport :** P1-S1 (« racine hors ligne »).
 
-### P0-07d — atl-dc (Windows Server 2022)
+### P0-07d — atl-dc (Windows Server 2025)
 
 | Paramètre | Valeur |
 |---|---|
-| Édition | Windows Server 2022 Standard Evaluation (**Desktop Experience**) |
+| Édition | Windows Server 2025 Standard Evaluation (**Desktop Experience**) |
 | Carte réseau | NAT |
 | Mot de passe Administrator | `<VAULT:windows/dc/administrator>` (≥ 16 caractères) |
 

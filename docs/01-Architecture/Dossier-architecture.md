@@ -533,7 +533,7 @@ Voir [Valeurs-de-reference — §4. Budget mémoire par PC (CdC §7.1)](Valeurs-
 | IDS | Suricata (plugin OPNsense) | Snort | Exigé par le CdC ; voit tout le trafic inter-zones |
 | SIEM | Wazuh | rsyslog + SEC | Agents Windows et Linux, corrélation, SCA (CIS) |
 | Linux | Ubuntu Server 24.04 LTS | Debian 13 | Benchmarks CIS et SCA Wazuh disponibles, AppArmor actif par défaut |
-| Windows | Windows Server 2022 Éval. | Samba 4 | Le PC de Soufiane (32 Go) l'accueille sans difficulté ; périmètre AD complet |
+| Windows | Windows Server 2025 Éval. | Samba 4 | Le PC de Soufiane (32 Go) l'accueille sans difficulté ; périmètre AD complet |
 | PKI | OpenSSL | Easy-RSA | Contrôle complet du DN imposé et des extensions |
 | Application | Flask + Gunicorn | Node, Java | Légère (1 Go de RAM), bcrypt natif |
 | Base | PostgreSQL 16 | — | Imposée |

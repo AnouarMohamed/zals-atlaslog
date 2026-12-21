@@ -406,7 +406,10 @@
 - Ubuntu 24.04.3 LTS, OpenSSL 3.0.13 et 3,1 Go disponibles sur la partition racine visibles. Les mises à jour et le redémarrage ne sont pas confirmés par cette capture.
 - Préparation réalisée via SSH temporaire à la demande d'Anouar, écart à l'installation sans SSH du playbook. Retirer SSH et l'interface réseau avant la génération des clés de la CA.
 - Prochaine étape, nommer la VM active pour GRP04, terminer la préparation et documenter son isolement réseau.
-
+## 2026-12-21 — Louki (`GRP04`) — Tâche LO-01c (`atl-siem-GRP04` et `atl-admin-GRP04` sur `VMnet2`)
+- Installation et raccordement de `atl-siem-GRP04` (`10.100.0.3/27`) et `atl-admin-GRP04` (`10.100.0.4/27`) sur `VMnet2` (passerelle OPNsense `10.100.0.2`).
+- Validation de la connectivité LAN : `ping -c 4 10.100.0.2` réussi (0 % perte) depuis les deux VM.
+- Preuve ajoutée : `P0-07-02` (`evidence/P0/P0-07-02_atl-siem-admin-GRP04_20261221_louki.png`).
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

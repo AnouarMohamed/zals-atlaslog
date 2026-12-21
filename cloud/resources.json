@@ -87,6 +87,10 @@
       "anouar.mohamed"
     ],
     "live_check": "list-groups-for-user succeeded after addition; prior grp01-admins membership retained",
-    "console_policies_verified": true
+    "console_policies_verified": true,
+    "membership_console_verified": true,
+    "remaining": [
+      "Soufiane peer review"
+    ]
   }
 }

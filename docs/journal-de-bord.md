@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-21 — membre du groupe administrateurs illustré
+
+- Vue Users de grp-admins-grp04 reçue, un membre anouar.mohamed visible. Comptes masqués dans le bandeau et l'ARN avant indexation.
+- Ensemble de preuves du groupe réuni, politiques, simulations et appartenance. Relecture Soufiane en attente. L'avancement du socle AWS ne vaut pas clôture des tâches client, durcissement, certificats serveurs ou rapport final.
+
 ### 2026-12-21 — utilisateur ajouté au groupe GRP04
 
 - Sortie transmise, add-user-to-group terminé sans erreur puis list-groups-for-user réussi avec grp01-admins et grp-admins-grp04 pour anouar.mohamed. Autres groupes conservés.

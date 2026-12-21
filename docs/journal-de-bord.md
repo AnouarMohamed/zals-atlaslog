@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-21 — utilisateur ajouté au groupe GRP04
+
+- Sortie transmise, add-user-to-group terminé sans erreur puis list-groups-for-user réussi avec grp01-admins et grp-admins-grp04 pour anouar.mohamed. Autres groupes conservés.
+- Vue Permissions reçue et indexée après masquage du compte, AdministratorAccess et deny-without-mfa présents, Users affiche un membre. Vue Users nominative encore à collecter. Le test sans MFA reste une simulation, pas une connexion réelle de test.
+
 ### 2026-12-21 — politiques du groupe testées avec contexte MFA
 
 - Attachement AdministratorAccess confirmé par Anouar, suivi de put-group-policy deny-without-mfa. Capture de simulation reçue, groupe grp-admins-grp04, action ec2:DescribeVpcs, explicitDeny avec MFA false et allowed avec true.

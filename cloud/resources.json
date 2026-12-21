@@ -76,12 +76,17 @@
     "name": "grp-admins-grp04",
     "managed_policy": "AdministratorAccess",
     "inline_policy": "deny-without-mfa",
-    "membership_status": "user_addition_pending",
+    "membership_status": "anouar.mohamed_added_user_cli_confirmed",
     "simulation": {
       "action": "ec2:DescribeVpcs",
       "mfa_false": "explicitDeny",
       "mfa_true": "allowed"
     },
-    "source": "User confirmation and CloudShell simulation screenshot, 2026-12-21"
+    "source": "User confirmation and CloudShell simulation screenshot, 2026-12-21",
+    "members": [
+      "anouar.mohamed"
+    ],
+    "live_check": "list-groups-for-user succeeded after addition; prior grp01-admins membership retained",
+    "console_policies_verified": true
   }
 }

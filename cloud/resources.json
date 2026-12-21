@@ -15,7 +15,10 @@
   },
   "backup_user": {
     "name": "svc-backup-grp04",
-    "credential_status": "not_issued"
+    "credential_status": "created_and_stored_in_vault_user_confirmed",
+    "credential_storage": "KeePassXC aws/svc-backup-grp04",
+    "handoff_status": "pending_recipient_confirmation",
+    "credential_record_source": "User confirmation, 2026-12-21; no key material recorded"
   },
   "network": {
     "vpc_id": "vpc-03d80fbb4e8fb75d0",

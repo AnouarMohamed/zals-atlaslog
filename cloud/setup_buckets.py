@@ -181,8 +181,10 @@ def main():
         if verified_policy != permission:
             raise RuntimeError("Backup user policy differs from the requested policy.")
         report["backup_user"] = {"name": user["UserName"], "policy": verified_policy,
-                                  "credentials": "No access key issued by this operation. Vault handoff remains required."}
-        state["backup_user"] = {"name": BACKUP_USER, "credential_status": "not_issued"}
+                                  "credentials": "This operation creates no access keys. Vault storage and handoff are tracked separately."}
+        backup_record = state.setdefault("backup_user", {})
+        backup_record["name"] = BACKUP_USER
+        backup_record.setdefault("credential_status", "not_issued_by_this_setup")
         save_state()
 
         docs = state["buckets"]["documents"]["name"]

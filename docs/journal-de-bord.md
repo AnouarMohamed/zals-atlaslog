@@ -1,5 +1,11 @@
 # Journal de bord
 
+### 2026-12-21 — clé du compte technique enregistrée au coffre
+
+- Anouar confirme avoir créé puis enregistré la clé du compte svc-backup-grp04 dans l'entrée aws/svc-backup-grp04. Aucun identifiant de clé ni secret transmis dans la conversation ou copié au dépôt. Accès à l'entrée par Zakaria encore à confirmer.
+- Deux politiques demandées par le playbook exportées depuis le rapport vérifié, policy-docs.json et policy-backup-user.json. Compte remplacé par <ACCOUNT_ID> dans la copie documentaire lorsque présent.
+- Correction de suivi local, une réexécution de setup_buckets ne remplace plus les informations de coffre et de remise par not_issued. Aucune modification AWS effectuée par cette correction locale.
+
 ### 2026-12-21 — structure du coffre KeePassXC capturée
 
 - Capture du coffre ZALS fournie, neuf groupes attendus visibles, aucun secret ni détail d'entrée exposé. Image ajoutée sans modification et indexée P0-04-01.

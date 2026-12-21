@@ -434,6 +434,13 @@
 - Préparation réalisée via SSH temporaire à la demande d'Anouar, écart à l'installation sans SSH du playbook. Retirer SSH et l'interface réseau avant la génération des clés de la CA.
 - Prochaine étape, nommer la VM active pour GRP04, terminer la préparation et documenter son isolement réseau.
 
+## 2026-12-21 — Anouar — Préparation du client atl-cli-GRP04
+
+- Client accessible en SSH sur son réseau NAT de préparation, adresse relevée 192.168.122.99. Ubuntu 24.04.5 LTS et renommage en atl-cli-GRP04 confirmés dans les sorties transmises.
+- WireGuard installé ; paire de clés générée dans /etc/wireguard, sans contenu de clé privée transmis ni versionné. Configuration du tunnel en attente de la clé publique wg-ext et de la confirmation du peer par Louki. Endpoint annoncé dans la PR #9 : zals-grp04.ddns.net:51823, sans handshake encore démontré.
+- Certificat public pki/public/root.cert.pem transféré au client, installé sous /usr/local/share/ca-certificates/atlaslog-root-GRP04.crt. update-ca-certificates indique 1 added ; openssl verify -CApath /etc/ssl/certs ~/root.cert.pem retourne OK.
+- Preuve conservée sans modification : [confiance de la racine sur le client](../evidence/P1/AN-08-confiance-ca_atl-cli-GRP04_20261221_anouar.png). La confiance système de la racine est démontrée ; les tests HTTPS du véritable site restent à réaliser après raccordement réseau et émission du certificat serveur.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

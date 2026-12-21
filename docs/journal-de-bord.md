@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-20 — revue des preuves OPNsense de la PR 7
+
+- La PR était fusionnable sans conflit Git, mais bloquée par la revue requise. CodeRabbit indiquait succès, sans revue humaine enregistrée dans les métadonnées fournies par Anouar.
+- Régression repérée dans le diff, restauration de variables GRPnn/grpnn dans les noms de VM, DNS et ressources cloud. Valeurs de référence rétablies à la version GRP04 de main, en conservant les données réseau déjà intégrées.
+- Deux captures consultées et conservées sans modification de leur contenu. Fichiers renommés selon la convention et le hostname serveur réellement visible, puis indexés et légendés.
+- Inventaire OPNsense actualisé sur les informations observées, version 26.7.11p3, WAN 10.0.0.23/27 et interfaces WireGuard. em2 et em3 sont non attribuées dans cette capture.
+- LO-01 reste partiel, restriction LAN seule, origine atl-admin, HTTPS et vérification des mises à jour non démontrés. Divergence entre adresses de tunnels de référence et interfaces observées signalée, sans changement arbitraire du plan réseau.
+
 ### 2026-12-21 — preuve de chiffrement des logs complétée
 
 - Nouvelle capture fournie avec cloud-trail-logs-grp01 visible dans la navigation et chiffrement SSE-S3 lisible. Acceptée et indexée sans modification, la vue trop recadrée précédente reste hors des preuves publiées.

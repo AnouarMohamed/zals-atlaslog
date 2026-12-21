@@ -409,8 +409,8 @@
 
 ## 2026-12-21 — Louki (`atl-vpn-GRP04` / `GRP04`) — Tâche LO-01b (Box, DDNS, redirection UDP et règle F18)
 - **DDNS (`{{DDNS_HUB}}`)** : `zals-grp04.ddns.net` configuré et vérifié via `nslookup zals-grp04.ddns.net 8.8.8.8` résolvant l'IP publique confirmée par `api.ipify.org` (IP masquée sur les preuves).
-- **Box & OPNsense** : réservation DHCP `{{WAN_HUB}}` pour l'interface WAN (`em0`) d'OPNsense (`atl-vpn-GRP04`, `10.100.0.2`), redirection des ports **UDP 51821–51824** sur la box vers `{{WAN_HUB}}` et règle pare-feu **`F18`** sur WAN OPNsense autorisant **UDP 51821–51824**.
-- **Preuves ajoutées** : `P0-06-01` (`evidence/P1/P0-06-01_atl-vpn-GRP04_20261221_louki.png`) et `P1-02-01` (`evidence/P1/P1-02-01_atl-vpn-GRP04_20261221_louki.png`).
+- **Box & OPNsense** : réservation DHCP `{{WAN_HUB}}` pour l'interface WAN (`em0`) d'OPNsense (`atl-vpn-GRP04` ; `10.100.0.2` est son adresse LAN), redirection des ports **UDP 51821–51824** sur la box vers `{{WAN_HUB}}` et règle pare-feu **`F18`** sur WAN OPNsense autorisant **UDP 51821–51824**.
+- **Preuves ajoutées** : `P0-06-01` (`evidence/P0/P0-06-01_atl-vpn-GRP04_20261221_louki.png`) et `P1-02-01` (`evidence/P1/P1-02-01_atl-vpn-GRP04_20261221_louki.png`).
 
 ## Modèle d’entrée
 

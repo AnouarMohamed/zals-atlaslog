@@ -453,6 +453,12 @@
 - Relevé TXT du 21 décembre à 13:14:02 UTC importé sans modification dans evidence/P2/P2-S3-02-partiel_atl-cli-GRP04_20261221_anouar.txt. Complète les quatre captures du même relevé, avec les détails des processus lisibles.
 - Tableau des décisions commencé dans systems/services/atl-cli-GRP04.md. P2-S3 reste ouvert pour les services sans justification finale et le manque de relevé complet avant modification.
 
+## 2026-12-21 — Anouar — Conservation de la configuration client
+
+- Onze fichiers de configuration importés depuis l’archive fournie par Anouar dans systems/hardening/atl-cli-GRP04/etc/. Aucun secret trouvé au contrôle gitleaks. Espaces finaux des commentaires et lignes finales vides de login.defs nettoyés ; dix autres fichiers inchangés. Archive et clés privées hors dépôt.
+- Documentation des paramètres, tests transmis et limites dans systems/hardening/atl-cli-GRP04/README.md. Dernier score Lynis transmis : 74, seuil de 75 encore non atteint ; aucune clôture de P2.
+- Tableau services actualisé pour les confirmations Snap, Apport et Udisks2 reçues après le relevé intermédiaire. Captures finales et paramètres effectifs à collecter. Bannières exportées contenant encore la version Ubuntu, état conservé explicitement.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

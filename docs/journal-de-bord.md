@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-21 — configuration CLI du trail capturée
+
+- Capture CloudShell reçue et classée sans modification, get-trail-status et get-event-selectors exécutés explicitement en eu-west-3. Logging true, dernière livraison à 00:09:35 UTC, événements de gestion All inclus, aucune source exclue et aucun DataResources.
+- Complète la vue console montrant multi-régions et validation des fichiers. Contrôle des protections du bucket cloud-trail-logs-grp01 encore à réaliser, sans modifier les ressources existantes avant ce relevé.
+
 ### 2026-12-20 — corrélation de l'alerte avec CloudTrail démontrée
 
 - Capture CloudShell reçue, lookup-events exécuté explicitement en eu-west-3 avec EventId a78ffed3-2e9a-4820-95a3-98fe34b29d16. Résultat PutBucketPolicy, anouar.mohamed et 23:48:05 UTC identiques à l'email.

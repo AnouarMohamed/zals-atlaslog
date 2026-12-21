@@ -1,0 +1,96 @@
+{
+  "group": "grp04",
+  "region": "eu-west-3",
+  "buckets": {
+    "backup": {
+      "name": "atlaslog-backup-grp04",
+      "region": "eu-west-3",
+      "status": "verified"
+    },
+    "documents": {
+      "name": "atlaslog-docs-grp04",
+      "region": "eu-west-3",
+      "status": "verified"
+    }
+  },
+  "backup_user": {
+    "name": "svc-backup-grp04",
+    "credential_status": "created_and_stored_in_vault_user_confirmed",
+    "credential_storage": "KeePassXC aws/svc-backup-grp04",
+    "handoff_status": "pending_recipient_confirmation",
+    "credential_record_source": "User confirmation, 2026-12-21; no key material recorded"
+  },
+  "network": {
+    "vpc_id": "vpc-03d80fbb4e8fb75d0",
+    "cidr": "10.60.0.0/16",
+    "subnets": {
+      "public": "subnet-0fb543c719d8763b5",
+      "private": "subnet-070bf1a3de61e0437"
+    },
+    "route_tables": {
+      "public": "rtb-08b575048dff55958",
+      "private": "rtb-0e40aa94433cf83e6"
+    },
+    "internet_gateway_id": "igw-0dff78f1630f18e65",
+    "s3_gateway_endpoint_id": "vpce-0ed0bf2a99b177f4a",
+    "security_groups": {
+      "web": "sg-0af43447bd3961552",
+      "data": "sg-000324ad54ddb9080",
+      "admin": "sg-078a38626053998fd",
+      "default": "sg-006ed3ff83a55e2ee"
+    },
+    "evidence_source": "User-provided AWS Console screenshots and CloudShell outputs, 2026-12-20",
+    "admin_ssh_status": "closed_pending_hub_public_ip"
+  },
+  "monitoring": {
+    "trail_name": "cloud-trail-grp01",
+    "trail_bucket": "cloud-trail-logs-grp01",
+    "trail_reused": true,
+    "sns_topic_name": "alertes-securite-grp04",
+    "subscription_status": "confirmed",
+    "event_rule_name": "alerte-sg-bucket-grp04",
+    "event_bus": "default",
+    "execution_role": "Amazon_EventBridge_Invoke_Sns_790120380",
+    "test": {
+      "event_name": "PutBucketPolicy",
+      "bucket": "atlaslog-docs-grp04",
+      "event_id": "a78ffed3-2e9a-4820-95a3-98fe34b29d16",
+      "event_time_utc": "2026-12-20T23:48:05Z",
+      "event_region": "eu-west-3",
+      "email_received": true,
+      "cloudtrail_event_correlated": true
+    },
+    "evidence_source": "User-provided AWS Console, Gmail and CloudShell screenshots",
+    "remaining": [
+      "peer review and acceptance of existing trail naming"
+    ],
+    "trail_bucket_controls": {
+      "default_encryption": "AES256",
+      "public_access_block": "all four enabled, user-provided CLI output",
+      "versioning": "Enabled, CLI output and console screenshot",
+      "ownership": "BucketOwnerEnforced, user confirmation after requested check",
+      "bucket_policy": "Reviewed from user-provided CLI output; redacted copy in cloud/s3/policy-trail.json"
+    }
+  },
+  "iam_admin_group": {
+    "name": "grp-admins-grp04",
+    "managed_policy": "AdministratorAccess",
+    "inline_policy": "deny-without-mfa",
+    "membership_status": "anouar.mohamed_added_user_cli_confirmed",
+    "simulation": {
+      "action": "ec2:DescribeVpcs",
+      "mfa_false": "explicitDeny",
+      "mfa_true": "allowed"
+    },
+    "source": "User confirmation and CloudShell simulation screenshot, 2026-12-21",
+    "members": [
+      "anouar.mohamed"
+    ],
+    "live_check": "list-groups-for-user succeeded after addition; prior grp01-admins membership retained",
+    "console_policies_verified": true,
+    "membership_console_verified": true,
+    "remaining": [
+      "Soufiane peer review"
+    ]
+  }
+}

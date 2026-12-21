@@ -1,0 +1,14 @@
+{
+  "captured_at_utc": "20261220T202524Z",
+  "budget_name": "atlaslog-budget-grp04",
+  "verification": {
+    "status": "read",
+    "recipients": [
+      {
+        "address": "<EMAIL>",
+        "status": "inactive"
+      }
+    ],
+    "delivery": "Email receipt has not been verified by this read-only check."
+  }
+}

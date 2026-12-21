@@ -1,0 +1,13 @@
+{
+  "detail-type": ["AWS API Call via CloudTrail"],
+  "source": ["aws.ec2", "aws.s3"],
+  "detail": {
+    "eventName": [
+      "AuthorizeSecurityGroupIngress",
+      "PutBucketPolicy",
+      "DeleteBucketPolicy",
+      "PutBucketAcl",
+      "DeletePublicAccessBlock"
+    ]
+  }
+}

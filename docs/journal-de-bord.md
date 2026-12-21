@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-21 — paramètres du bucket documents capturés dans CloudShell
+
+- Deux vues reçues du même relevé, vue complète avec en-tête CloudShell retenue sans modification pour éviter un doublon. atlaslog-docs-grp04, région Paris et trois commandes visibles.
+- Quatre protections publiques true, chiffrement AES256 et versioning Enabled lisibles. Dernière capture attendue pour cette série, lecture de la politique du bucket via get-bucket-policy.
+
 ### 2026-12-21 — compteurs de sécurité root illustrés
 
 - Capture CloudShell de get-account-summary reçue et indexée sans modification. Projection AccountMFAEnabled et AccountAccessKeysPresent affichant respectivement 1 et 0.

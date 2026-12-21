@@ -44,4 +44,8 @@ Anouar confirme le redémarrage puis une reconnexion SSH. Deux captures indexée
 
 L’export d’audit ultérieur confirme neuf règles audit chargées avec lost=0, les paramètres SSH effectifs, les timers sysstat et les quinze fichiers de configuration identiques aux copies du dépôt après normalisation de présentation déjà documentée. Le relevé montre 19 services running et 46 unités service enabled ; la revue des besoins de chaque service reste dans le tableau dédié.
 
+## Test fonctionnel audit du 21 décembre
+
+Sortie transmise par Anouar après création d’un fichier vide temporaire sous /etc/ssh/ puis suppression immédiate : événements 24363 (openat, PATH CREATE, success=yes) et 24373 (unlinkat, PATH DELETE, success=yes) à 15:20:22, key=ssh_config, auid=anouar, uid/euid=root. La création et la suppression sont donc effectivement journalisées par la règle du répertoire ; il ne s’agit pas seulement d’un service actif. Aucun fichier SSH de configuration existant n’a été modifié. Ce résultat est conservé comme constat d’une sortie transmise, sans prétendre qu’une capture de ce test a été collectée. Il ne démontre pas encore la réception par le SIEM distant.
+
 Ces copies ne démontrent ni une clôture de P2 ni la validation préalable de P1. VPN, services métier, certificats réels, chemin d’administration final, justificatifs des services restants et relecture sont encore nécessaires.

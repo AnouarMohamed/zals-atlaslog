@@ -498,6 +498,11 @@
 - Inventaire du client actualisé : libvirt ubuntu24.04, hostname atl-cli-GRP04, Ubuntu 24.04.5 LTS / noyau 6.8.0-155-generic, IP NAT 192.168.122.99. Allocations hyperviseur conservées avec source du 20 décembre, états CA non réinterprétés.
 - Seuil de 75 validé sur le client ; arrêt des itérations de score. VPN et administration finale, preuves métier, décisions de services restantes, CA hors ligne et relecture continuent séparément.
 
+## 2026-12-21 — Anouar — Test fonctionnel de la journalisation audit
+
+- Fichier temporaire vide créé avec mktemp sous /etc/ssh/ puis supprimé ; aucune configuration SSH existante modifiée. ausearch sur le chemin exact montre CREATE/openat et DELETE/unlinkat avec success=yes, key=ssh_config, auid=anouar et uid/euid=root, événements 24363 et 24373 à 15:20:22.
+- Résultat relu dans la sortie transmise par Anouar. La journalisation locale de modifications du répertoire SSH est démontrée ; réception SIEM distante non testée. Aucun nouveau scan Lynis requis pour ce test.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

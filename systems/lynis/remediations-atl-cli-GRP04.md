@@ -1,5 +1,7 @@
 # Remédiations du client atl-cli-GRP04
 
+Dernier résultat vérifié après reboot : **82**, 282 tests, Lynis 3.1.8 ; [rapport courant](apres/atl-cli-GRP04_20261221-postboot.txt). Le warning paquets PKGS-7392 est absent ; seul FIRE-4512 subsiste avec les règles nftables effectives conservées dans l’export. Rapports et capture antérieurs à 76 conservés comme historique. Cette étape dépasse le seuil client ; AN-09 reste ouvert pour les CA, le parcours VPN et les validations restantes.
+
 État au 21 décembre 2026, après exécution du complément finish-client.sh sur la VM. Le score initial de 59 est illustré par la capture historique du 9 décembre. Le score de 76 est illustré par la nouvelle capture et le [rapport complet](apres/atl-cli-GRP04_20261221.txt). Les scores intermédiaires proviennent des sorties transmises par Anouar.
 
 | Contrôle | Mesure et résultat transmis | État / preuve |
@@ -23,7 +25,7 @@ Voir [finish-client.md](../hardening/finish-client.md) et [le script](../hardeni
 
 ## Vérification ultérieure des cinq paquets signalés
 
-Anouar transmet apt-get update et apt-get upgrade : 0 upgraded, 0 not upgraded. apt-cache policy indique Installed = Candidate = 1.20.1-6ubuntu2.13 pour krb5-locales, libgssapi-krb5-2, libk5crypto3, libkrb5-3 et libkrb5support0, depuis noble-security. Les cinq paquets sont au niveau candidat des dépôts configurés au moment de ce contrôle. Ce constat ne modifie pas le rapport Lynis antérieur et ne prouve pas l’absence de toute vulnérabilité. Aucun nouveau score ou effacement du warning n’est revendiqué.
+Anouar transmet apt-get update et apt-get upgrade : 0 upgraded, 0 not upgraded. apt-cache policy indique Installed = Candidate = 1.20.1-6ubuntu2.13 pour krb5-locales, libgssapi-krb5-2, libk5crypto3, libkrb5-3 et libkrb5support0, depuis noble-security. Le nouvel inventaire après reboot confirme ces versions et le nouveau rapport Lynis ne contient plus PKGS-7392. Les cinq paquets sont au niveau candidat des dépôts configurés au moment du contrôle ; cela ne prouve pas l’absence de toute vulnérabilité et le rapport historique n’est pas réécrit.
 
 ## Points à ne pas modifier pour obtenir un score artificiel
 

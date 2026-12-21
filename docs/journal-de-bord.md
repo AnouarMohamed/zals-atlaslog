@@ -490,6 +490,14 @@
 - Résultats visibles : nftables/auditd actifs, sudo whoami=root, ip_forward=0, kptr_restrict=2 ; SSH PasswordAuthentication no, AuthenticationMethods publickey, AllowGroups zals-admins ; règles nftables inchangées et chargées. Pas d’assertion sur des paramètres non montrés.
 - Accès SSH depuis le NAT Fedora et sortie permissive conservés pendant la préparation. Le parcours final depuis atl-admin, les tests métier et la clôture des politiques réseau attendent toujours le VPN.
 
+## 2026-12-21 — Anouar — Audit client après reboot, indice 82
+
+- Archive de vérification du client relue, identité d’export du 21 décembre à 15:15:13 UTC. Rapport Lynis 3.1.8 complet après reboot importé séparément de celui à 76 : 82/100, 282 tests, seul warning FIRE-4512. Images originales du résumé et du hostname/score conservées sans modification, indexées P2-S1-02-postboot.
+- PKGS-7392 absent du nouveau rapport. Inventaire confirmant les cinq paquets Kerberos en 1.20.1-6ubuntu2.13 ; résultats antérieurs conservés comme historique. Aucun test Lynis désactivé pour augmenter l’indice.
+- Export courant de SSH/sudo, pare-feu, audit, paquets, paramètres et services ajouté en TXT. Neuf règles audit actives avec lost=0, timers sysstat présents, 19 services running et 46 unités service enabled. Quinze configurations inchangées par rapport aux copies déjà versionnées, après le nettoyage de présentation documenté.
+- Inventaire du client actualisé : libvirt ubuntu24.04, hostname atl-cli-GRP04, Ubuntu 24.04.5 LTS / noyau 6.8.0-155-generic, IP NAT 192.168.122.99. Allocations hyperviseur conservées avec source du 20 décembre, états CA non réinterprétés.
+- Seuil de 75 validé sur le client ; arrêt des itérations de score. VPN et administration finale, preuves métier, décisions de services restantes, CA hors ligne et relecture continuent séparément.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

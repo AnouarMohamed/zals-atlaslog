@@ -1,5 +1,7 @@
 # Configuration observée du client atl-cli-GRP04
 
+Résultat courant après redémarrage : **Lynis 82/100, 282 tests**, export du 21 décembre 2026 à 15:15:13 UTC. Le [rapport complet après reboot](../../lynis/apres/atl-cli-GRP04_20261221-postboot.txt) et les deux captures indexées P2-S1-02-postboot prouvent le dépassement du seuil de 75 sur ce client. Seul warning restant : FIRE-4512 ; règles nftables actives vérifiées. Le score ne clôture pas les tests VPN, les CA ou l’ensemble de P2.
+
 Les quinze fichiers sous `etc/` sont les copies de la configuration exportée après application réelle de finish-client.sh et audit du 21 décembre 2026. Les espaces de fin de ligne et lignes finales vides de login.defs, ainsi que les lignes finales vides de default/sysstat, ont été nettoyés ; leurs paramètres restent inchangés. Les treize autres fichiers sont identiques aux originaux exportés. L’archive de transfert reste hors dépôt. Aucun mot de passe, fichier shadow, contenu de clé privée ou configuration WireGuard contenant une clé n’est inclus. Ces fichiers décrivent l’état courant observé ; leur présence ne signifie pas que P2 est clôturé.
 
 ## Fichiers et validation
@@ -30,6 +32,7 @@ Les validations ci-dessus proviennent de l’export réel et des sorties transmi
 - Postfix local-only, bannière smtpd_banner=$myhostname ESMTP selon postconf. Configuration Postfix non incluse dans l’archive.
 - Progression Lynis : 59 initialement, puis 64, 66, 67, 73, 74 et **76** après le complément réellement appliqué. Rapport courant et capture importés, seuil atteint sur le client. PKGS-7392 signale krb5-locales, libgssapi-krb5-2, libk5crypto3, libkrb5-3 et libkrb5support0 ; contrôle ultérieur apt-cache policy transmis avec les cinq paquets à la version candidate noble-security 1.20.1-6ubuntu2.13. Aucun nouvel audit après ce contrôle, rapport historique conservé.
 - Warning FIRE-4512 : vue iptables vide alors que les règles nftables inet sont chargées et filtrent. Conserver ce constat avec les deux sorties ; ne pas masquer le test ou ajouter des règles sans nécessité pour augmenter le score.
+- Contrôle courant après redémarrage : score 82, PKGS-7392 absent du rapport. Les cinq paquets Kerberos sont en 1.20.1-6ubuntu2.13 selon l’inventaire du nouvel export. Ne pas présenter cette vérification comme une garantie d’absence de toute vulnérabilité.
 
 ## Reprise et précautions
 
@@ -38,5 +41,7 @@ Ne pas copier tout le répertoire etc/ sur une autre machine. Vérifier les chem
 ## Contrôle après redémarrage
 
 Anouar confirme le redémarrage puis une reconnexion SSH. Deux captures indexées montrent nftables et auditd actifs, sudo fonctionnel, ip_forward=0, kptr_restrict=2, SSH par publickey limité au groupe zals-admins et règles nftables toujours chargées. Les vérifications portent sur ces paramètres précis ; elles ne remplacent pas un contrôle de tous les services et modules.
+
+L’export d’audit ultérieur confirme neuf règles audit chargées avec lost=0, les paramètres SSH effectifs, les timers sysstat et les quinze fichiers de configuration identiques aux copies du dépôt après normalisation de présentation déjà documentée. Le relevé montre 19 services running et 46 unités service enabled ; la revue des besoins de chaque service reste dans le tableau dédié.
 
 Ces copies ne démontrent ni une clôture de P2 ni la validation préalable de P1. VPN, services métier, certificats réels, chemin d’administration final, justificatifs des services restants et relecture sont encore nécessaires.

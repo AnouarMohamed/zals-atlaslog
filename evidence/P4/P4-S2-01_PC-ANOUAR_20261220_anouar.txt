@@ -1,0 +1,239 @@
+PC-ANOUAR inventory collected on 2026-12-20T19:04:24+00:00
+Read-only queries. VM lifecycle, disks, network and snapshots are not modified.
+
+$ hostnamectl
+   Static hostname: morgoth
+         Icon name: computer-laptop
+           Chassis: laptop 💻
+ Chassis Asset Tag: TriNet
+        Machine ID: 280606c3cc354bcc9835b326fa75400d
+           Boot ID: aedb744c415d4177a750f45082c053ef
+  Operating System: Fedora Linux 43 (Workstation Edition)
+       CPE OS Name: cpe:/o:fedoraproject:fedora:43
+    OS Support End: Wed 2026-12-02
+OS Support Expired: 2w 4d
+            Kernel: Linux 7.3.4-100.fc43.x86_64
+      Architecture: x86-64
+   Hardware Vendor: HP
+    Hardware Model: HP EliteBook 840 G5
+      Hardware SKU: 4QL56US#ABA
+  Hardware Version: SBKPF
+  Firmware Version: Q78 Ver. 01.31.00
+     Firmware Date: Mon 2025-03-10
+      Firmware Age: 1y 9month 1w 4d
+
+$ lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz
+CPU family:                              6
+Model:                                   142
+Thread(s) per core:                      2
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                10
+CPU(s) scaling MHz:                      91%
+CPU max MHz:                             4200.0000
+CPU min MHz:                             400.0000
+BogoMIPS:                                4199.88
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities
+Virtualization:                          VT-x
+L1d cache:                               128 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                1 MiB (4 instances)
+L3 cache:                                8 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-7
+Vulnerability Gather data sampling:      Mitigation; Microcode
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             KVM: Mitigation: Split huge pages
+Vulnerability L1tf:                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable
+Vulnerability Mds:                       Mitigation; Clear CPU buffers; SMT vulnerable
+Vulnerability Meltdown:                  Mitigation; PTI
+Vulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Mitigation; IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; IBRS; IBPB conditional; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Mitigation; Microcode
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Mitigation; TSX disabled
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       6.4Gi       7.1Gi       620Mi        18Gi        24Gi
+Swap:          8.0Gi          0B       8.0Gi
+
+$ df -h /home/anouar/Projects/ZALS-AtlasLog-Obsidian/ZALS-AtlasLog/zals-atlaslog
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda3       475G  387G   82G  83% /home
+
+$ rpm -q libvirt qemu-kvm virt-manager
+package libvirt is not installed
+qemu-kvm-10.1.5-1.fc43.x86_64
+virt-manager-5.1.0-3.fc43.noarch
+Query exit code 1. Review this item before recording it as verified.
+
+$ virsh -c qemu:///system version
+Compiled against library: libvirt 11.6.0
+Using library: libvirt 11.6.0
+Using API: QEMU 11.6.0
+Running hypervisor: QEMU 10.1.5
+
+
+$ virsh -c qemu:///system list --all
+ Id   Name                 State
+-------------------------------------
+ 2    atl-ica-GRP04        running
+ -    atl-cloud-GRP01      shut off
+ -    atl-rca-GRP04        shut off
+ -    kali                 shut off
+ -    tpt-metasploitable   shut off
+ -    ubuntu24.04          shut off
+
+
+$ virsh -c qemu:///system net-info default
+Name:           default
+UUID:           91a566b3-e669-48eb-aad3-dc05c2fb1643
+Active:         yes
+Persistent:     yes
+Autostart:      yes
+Bridge:         virbr0
+
+
+$ ip -4 -br address show virbr0
+virbr0           DOWN           192.168.122.1/24 
+
+$ virsh -c qemu:///system net-dhcp-leases default
+ Expiry Time   MAC address   Protocol   IP address   Hostname   Client ID or DUID
+-----------------------------------------------------------------------------------
+
+
+$ virsh -c qemu:///system dominfo atl-rca-GRP04
+Id:             -
+Name:           atl-rca-GRP04
+UUID:           47241997-88f3-46c0-b5e5-c5d772c1aaa3
+OS Type:        hvm
+State:          shut off
+CPU(s):         1
+Max memory:     2097152 KiB
+Used memory:    2097152 KiB
+Persistent:     yes
+Autostart:      disable
+Autostart Once: disable
+Managed save:   no
+Security model: selinux
+Security DOI:   0
+
+
+$ virsh -c qemu:///system domblklist atl-rca-GRP04 --details
+ Type   Device   Target   Source
+--------------------------------------------------------------------------------------------------------------------------------
+ file   disk     vda      /var/lib/libvirt/images/ubuntu24.04-2.qcow2
+ file   cdrom    sda      /home/anouar/Projects/ZALS-AtlasLog-Obsidian/ZALS-AtlasLog/zals-atlaslog/pki/atlaslog-pki-config.iso
+
+
+$ virsh -c qemu:///system domblkinfo atl-rca-GRP04 vda --human
+Capacity:       8.000 GiB
+Allocation:     3.198 GiB
+Physical:       8.001 GiB
+
+
+$ virsh -c qemu:///system domiflist atl-rca-GRP04
+ Interface   Type   Source   Model   MAC
+------------------------------------------
+
+
+$ virsh -c qemu:///system snapshot-list atl-rca-GRP04 --tree
+
+
+$ virsh -c qemu:///system dominfo atl-ica-GRP04
+Id:             2
+Name:           atl-ica-GRP04
+UUID:           94292950-80ad-4d5d-9142-3da44621ec03
+OS Type:        hvm
+State:          running
+CPU(s):         1
+CPU time:       91.7s
+Max memory:     2252800 KiB
+Used memory:    2252800 KiB
+Persistent:     yes
+Autostart:      disable
+Autostart Once: disable
+Managed save:   no
+Security model: selinux
+Security DOI:   0
+Security label: system_u:system_r:svirt_t:s0:c108,c605 (enforcing)
+
+
+$ virsh -c qemu:///system domblklist atl-ica-GRP04 --details
+ Type   Device   Target   Source
+------------------------------------------------------------------------------------------------------------------------------------
+ file   disk     vda      /var/lib/libvirt/images/atl-ica-GRP04.qcow2
+ file   cdrom    sda      /home/anouar/Projects/ZALS-AtlasLog-Obsidian/ZALS-AtlasLog/zals-atlaslog/pki/atlaslog-pki-revocation.iso
+
+
+$ virsh -c qemu:///system domblkinfo atl-ica-GRP04 vda --human
+Capacity:       8.000 GiB
+Allocation:     4.745 GiB
+Physical:       8.001 GiB
+
+
+$ virsh -c qemu:///system domiflist atl-ica-GRP04
+ Interface   Type   Source   Model   MAC
+------------------------------------------
+
+
+$ virsh -c qemu:///system snapshot-list atl-ica-GRP04 --tree
+
+
+$ virsh -c qemu:///system dominfo ubuntu24.04
+Id:             -
+Name:           ubuntu24.04
+UUID:           dd324e27-f1bf-4f6d-9c91-656e626f1db1
+OS Type:        hvm
+State:          shut off
+CPU(s):         4
+Max memory:     4194304 KiB
+Used memory:    4194304 KiB
+Persistent:     yes
+Autostart:      disable
+Autostart Once: disable
+Managed save:   no
+Security model: selinux
+Security DOI:   0
+
+
+$ virsh -c qemu:///system domblklist ubuntu24.04 --details
+ Type   Device   Target   Source
+---------------------------------------------------------------------
+ file   disk     vda      /var/lib/libvirt/images/ubuntu24.04.qcow2
+ file   cdrom    sda      -
+
+
+$ virsh -c qemu:///system domblkinfo ubuntu24.04 vda --human
+Capacity:       25.000 GiB
+Allocation:     5.689 GiB
+Physical:       25.004 GiB
+
+
+$ virsh -c qemu:///system domiflist ubuntu24.04
+ Interface   Type      Source    Model    MAC
+-------------------------------------------------------------
+ -           network   default   virtio   52:54:00:b2:d3:fa
+
+
+$ virsh -c qemu:///system snapshot-list ubuntu24.04 --tree
+20261209-J0-installation-propre
+
+

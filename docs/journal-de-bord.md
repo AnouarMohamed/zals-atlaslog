@@ -1,5 +1,32 @@
 # Journal de bord
 
+### 2026-12-21 — matériel du poste capturé et inventaire antérieur intégré
+
+- Capture matérielle fournie par Anouar, morgoth sous Fedora 43, i7-8650U, huit CPU logiques, VT-x, RAM 31 Gio et 83 Gio libres sur /home. Image conservée sans modification, inventaire hôte actualisé.
+- Original de la capture des versions et VM du 20 décembre récupéré depuis la branche d'inventaire, avec ses deux rapports techniques existants. Aucun remplacement de capture par un rapport et aucune nouvelle collecte simulée. Dates historiques conservées.
+- Section VM d'Anouar enrichie avec les allocations relevées le 20 décembre, trois VM supplémentaires explicitement signalées. Section partagée de Louki conservée, en particulier les observations OPNsense intégrées via PR 7. Prochaine étape, relever l'état actuel des VM avant de reprendre le client.
+
+### 2026-12-21 — arborescence racine PKI capturée
+
+- Capture fournie depuis root@atl-rca-GRP04, find de /root/pki jusqu'à profondeur 3 limité aux dossiers. root, crl, certs, csr, newcerts et private visibles, aucun contenu de clé exposé.
+- Image ajoutée sans modification et indexée P1-S1-04, complète l'arborescence émettrice déjà capturée. Arrêt de la CA racine à demander après cette lecture, aucune interface réseau ajoutée pour ce relevé.
+
+### 2026-12-21 — quatre lectures S3 illustrées et commandes réseau conservées
+
+- Capture complète get-bucket-policy reçue, deux refus et conditions lisibles pour atlaslog-docs-grp04. Compte masqué avant classement. Avec la capture précédente, quatre get exigés par P6-S1-01 désormais présents.
+- Fichier cloud/vpc/create-vpc.sh ajouté pour reproduire le plan construit dans CloudShell. Inspection en lecture seule par défaut, création explicite avec refus des noms ou CIDR déjà présents et de l'identité incorrecte. Aucune exécution réelle de création via ce fichier.
+- Contrôles locaux passés, syntaxe Bash, neuf scénarios simulés couvrant lecture seule, doublons, CIDR ou utilisateur incorrect, absence de VPC, création attendue, arrêt sur échec partiel et option inconnue. Séparation des routes et règles vérifiée dans les appels simulés, requête de projection des groupes validée par le modèle du CLI sans appel réseau. Aucun nouveau rapport de diagnostic ajouté aux preuves.
+
+### 2026-12-21 — paramètres du bucket documents capturés dans CloudShell
+
+- Deux vues reçues du même relevé, vue complète avec en-tête CloudShell retenue sans modification pour éviter un doublon. atlaslog-docs-grp04, région Paris et trois commandes visibles.
+- Quatre protections publiques true, chiffrement AES256 et versioning Enabled lisibles. Dernière capture attendue pour cette série, lecture de la politique du bucket via get-bucket-policy.
+
+### 2026-12-21 — compteurs de sécurité root illustrés
+
+- Capture CloudShell de get-account-summary reçue et indexée sans modification. Projection AccountMFAEnabled et AccountAccessKeysPresent affichant respectivement 1 et 0.
+- Complète visuellement le rapport API antérieur sur l'absence de clé root, sans utilisation de la session root ni exposition de données d'identification. Relecture Soufiane encore en attente.
+
 ### 2026-12-21 — membre du groupe administrateurs illustré
 
 - Vue Users de grp-admins-grp04 reçue, un membre anouar.mohamed visible. Comptes masqués dans le bandeau et l'ARN avant indexation.
@@ -407,10 +434,44 @@
 - Préparation réalisée via SSH temporaire à la demande d'Anouar, écart à l'installation sans SSH du playbook. Retirer SSH et l'interface réseau avant la génération des clés de la CA.
 - Prochaine étape, nommer la VM active pour GRP04, terminer la préparation et documenter son isolement réseau.
 
-## 2026-12-21 — Louki (`GRP04`) — Tâche LO-01c (`atl-siem-GRP04` et `atl-admin-GRP04` sur `VMnet2`)
-- Installation et raccordement de `atl-siem-GRP04` (`10.100.0.3/27`) et `atl-admin-GRP04` (`10.100.0.4/27`) sur `VMnet2` (passerelle OPNsense `10.100.0.2`).
-- Validation de la connectivité LAN : `ping -c 4 10.100.0.2` réussi (0 % perte) depuis les deux VM.
-- Preuve ajoutée : `P0-07-02` (`evidence/P0/P0-07-02_atl-siem-admin-GRP04_20261221_louki.png`).
+## 2026-12-21 — Anouar — Préparation du client atl-cli-GRP04
+
+- Client accessible en SSH sur son réseau NAT de préparation, adresse relevée 192.168.122.99. Ubuntu 24.04.5 LTS et renommage en atl-cli-GRP04 confirmés dans les sorties transmises.
+- WireGuard installé ; paire de clés générée dans /etc/wireguard, sans contenu de clé privée transmis ni versionné. Configuration du tunnel en attente de la clé publique wg-ext et de la confirmation du peer par Louki. Endpoint annoncé dans la PR #9 : zals-grp04.ddns.net:51823, sans handshake encore démontré.
+- Certificat public pki/public/root.cert.pem transféré au client, installé sous /usr/local/share/ca-certificates/atlaslog-root-GRP04.crt. update-ca-certificates indique 1 added ; openssl verify -CApath /etc/ssl/certs ~/root.cert.pem retourne OK.
+- Preuve conservée sans modification : [confiance de la racine sur le client](../evidence/P1/AN-08-confiance-ca_atl-cli-GRP04_20261221_anouar.png). La confiance système de la racine est démontrée ; les tests HTTPS du véritable site restent à réaliser après raccordement réseau et émission du certificat serveur.
+
+## 2026-12-21 — Anouar — Relevé intermédiaire des services du client
+
+- Quatre captures du relevé ports TCP/UDP, services actifs et unités activées au démarrage ajoutées sous evidence/P2/P2-S3-02-partiel-*. Images conservées sans modification et indexées comme état intermédiaire.
+- 21 services actifs et 49 unités service activées affichés. SSH écoute sur toutes les adresses ; filtrage nftables temporaire depuis l’hôte Fedora vérifié dans les sorties transmises, restriction finale à atl-admin en attente du VPN. SMTP et DNS écoutent sur loopback.
+- Désactivation de ModemManager, multipathd.service et multipathd.socket confirmée dans les sorties transmises. Udisks2 actif, Snap et Apport encore activés : décisions restantes à documenter avant clôture P2-S3.
+- Le relevé complet des ports avant désactivation n’a pas été collecté. La liste des services antérieure existe dans les échanges ; aucune preuve avant modification n’est recréée. TXT complet du relevé courant encore à transférer depuis le client. Relecture Louki en attente.
+
+## 2026-12-21 — Anouar — Import du relevé complet des services client
+
+- Relevé TXT du 21 décembre à 13:14:02 UTC importé sans modification dans evidence/P2/P2-S3-02-partiel_atl-cli-GRP04_20261221_anouar.txt. Complète les quatre captures du même relevé, avec les détails des processus lisibles.
+- Tableau des décisions commencé dans systems/services/atl-cli-GRP04.md. P2-S3 reste ouvert pour les services sans justification finale et le manque de relevé complet avant modification.
+
+## 2026-12-21 — Anouar — Conservation de la configuration client
+
+- Onze fichiers de configuration importés depuis l’archive fournie par Anouar dans systems/hardening/atl-cli-GRP04/etc/. Aucun secret trouvé au contrôle gitleaks. Espaces finaux des commentaires et lignes finales vides de login.defs nettoyés ; dix autres fichiers inchangés. Archive et clés privées hors dépôt.
+- Documentation des paramètres, tests transmis et limites dans systems/hardening/atl-cli-GRP04/README.md. Dernier score Lynis transmis : 74, seuil de 75 encore non atteint ; aucune clôture de P2.
+- Tableau services actualisé pour les confirmations Snap, Apport et Udisks2 reçues après le relevé intermédiaire. Captures finales et paramètres effectifs à collecter. Bannières exportées contenant encore la version Ubuntu, état conservé explicitement.
+
+## 2026-12-21 — Louki — DDNS et vue WAN F18, preuve partielle LO-01b
+
+- Capture fournie : nslookup zals-grp04.ddns.net 8.8.8.8 résout vers la même IP publique que celle retournée par api.ipify.org. Cette IP est lisible dans l’image ; elle n’est pas masquée.
+- Vue WAN OPNsense : règle IPv4 UDP F18 vers WAN adresse et alias de ports P_WG, suivie d’une règle de blocage. Cette vue ne montre ni le contenu de l’alias ni une validation du trafic après application.
+- Captures inchangées : [DDNS](../evidence/P0/P0-06-01_atl-vpn-GRP04_20261221_louki.png), [vue F18](../evidence/P1/P1-02-01_atl-vpn-GRP04_20261221_louki.png). Constat et limites dans [la relecture LO-01b](02-Playbook/Preuves-LO-01b-DDNS-F18.md).
+- Restent à fournir : réservation DHCP du WAN, redirection UDP 51821–51824 sur la box vers ce WAN, définition de P_WG et test externe. Pas de clôture de LO-01b ou de validation du tunnel.
+
+## 2026-12-21 — Louki — Connectivité LAN admin et SIEM, preuve partielle LO-01c
+
+- Deux captures originales conservées séparément : [atl-admin-GRP04](../evidence/P0/P0-07-02_atl-admin-GRP04_20261221_louki.png) depuis la PR #10 et [atl-siem-GRP04](../evidence/P0/P0-07-02_atl-siem-GRP04_20261221_louki.png) depuis la PR #12.
+- Chaque capture montre hostnamectl --static, ip -br a et quatre réponses au ping vers 10.100.0.2 sans perte. Adresses invitées ens33 : admin 10.100.0.4/27, SIEM 10.100.0.3/27.
+- Les deux images portaient initialement le même nom de fichier sur des branches différentes. Elles ont été renommées sans modification de leur contenu pour éviter un remplacement lors de l’intégration.
+- Les captures prouvent la connectivité invitée observée. Elles ne montrent pas le raccordement VMnet2 dans l’hyperviseur ni la totalité de l’installation ; ces preuves restent à fournir avant clôture de LO-01c. Voir [la relecture](02-Playbook/Preuves-LO-01c-connectivite.md).
 
 ## Modèle d’entrée
 

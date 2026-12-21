@@ -210,7 +210,7 @@ aws ec2 create-vpc-endpoint --vpc-id $VPC --service-name com.amazonaws.$R.s3 --r
 Les noms de groupes utilisent le préfixe atlaslog, AWS réservant les noms commençant par sg-.
 
 ```bash
-MYIP=<IP publique de la box de Louki>/32            # nslookup {{DDNS_HUB}}
+MYIP=<IP publique de la box de Louki>/32            # nslookup zals-grp04.ddns.net
 SGWEB=$(aws ec2 create-security-group --vpc-id $VPC --group-name atlaslog-web-$G \
   --description "Web AtlasLog - HTTPS uniquement" --query GroupId --output text)
 aws ec2 authorize-security-group-ingress --group-id $SGWEB --protocol tcp --port 443 --cidr 0.0.0.0/0

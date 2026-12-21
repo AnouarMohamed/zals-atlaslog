@@ -18,7 +18,7 @@ tags: [zals, reference, adressage]
 | Nom d'équipe | `ZALS` | utilisé dans les documents, **jamais** à la place de `GRP04` |
 | Domaine AD | `grp04.atlaslog.local` | NetBIOS : `GRP04` |
 | DN des certificats | `O=Université Mundiapolis, OU=3ALI-SEC-2627, CN=<fqdn>` | valeur littérale du CdC §6.1 |
-| `{{DDNS_HUB}}` | nom DDNS de la box de Louki (ex. `zals-hub.duckdns.org`) | à créer en P0 |
+| `zals-grp04.ddns.net` | nom DDNS de la box de Louki (fournisseur No-IP) | créé en P0 |
 | `{{WAN_HUB}}` | IP locale réservée pour le WAN d'OPNsense sur la box de Louki (ex. `192.168.1.250`) | réservation DHCP sur la box |
 | `{{nom}}` | noms de famille des membres | comptes `prenom.nom` |
 
@@ -74,7 +74,7 @@ tags: [zals, reference, adressage]
 | `wg-ext` | 51823 | 10.100.0.161/27 | `atl-cli` → 10.100.0.162/32 |
 | `wg-app` (bonus) | 51824 | 10.100.0.129/27 | `atl-k3s` → 10.100.0.130/32 |
 
-- Endpoint pour tous les peers : `{{DDNS_HUB}}:<port de l'instance>`.
+- Endpoint pour tous les peers : `zals-grp04.ddns.net:<port de l'instance>`.
 - Box de Louki : redirection **UDP 51821-51824** vers `{{WAN_HUB}}`.
 - Côté VM : `Address = <ip>/27`, `AllowedIPs = 0.0.0.0/0` (tout passe par OPNsense), `PersistentKeepalive = 25`.
 
@@ -134,10 +134,10 @@ tags: [zals, reference, adressage]
 | Rôles IAM | `role-admin-grp04`, `role-audit-grp04`, `role-backup-grp04` |
 ## WireGuard `atl-vpn-GRP04` (3 instances par zone)
 
-| Zone / VLAN | Instance | Interface FW | Port UDP | Réseau tunnel | Passerelle WG | Zone locale cible | Clé publique serveur |
-|---|---|---|---|---|---|---|---|
-| Management | `atl-wg-mgmt` (`wg0`) | `WG_MGMT` | `51820` | `10.100.10.0/27` | `10.100.10.1` | `LAN` (`10.100.0.0/27`) | `E++rawsT1DsB8H9aFx0XTRaj6jSJpjqewQ4p161AkWA=` |
-| Production | `atl-wg-prod` (`wg1`) | `WG_PROD` | `51821` | `10.100.10.32/27` | `10.100.10.33` | `OPT1` (`10.100.0.32/27`) | `W/9meobiq/99sC2Ux/6/CjtxyyOzNIZREbhTD7zYcmI=` |
-| DMZ | `atl-wg-dmz` (`wg2`) | `WG_DMZ` | `51822` | `10.100.10.64/27` | `10.100.10.65` | `OPT2` (`10.100.0.64/27`) | `NBXkQ65n4of/EDldRBRn7PasyHc1bvgGQNCBjblADH4=` |
+| Zone / VLAN | Instance              | Interface FW | Port UDP | Réseau tunnel     | Passerelle WG  | Zone locale cible         | Clé publique serveur                           |
+| ----------- | --------------------- | ------------ | -------- | ----------------- | -------------- | ------------------------- | ---------------------------------------------- |
+| Management  | `atl-wg-mgmt` (`wg0`) | `WG_MGMT`    | `51820`  | `10.100.10.0/27`  | `10.100.10.1`  | `LAN` (`10.100.0.0/27`)   | `E++rawsT1DsB8H9aFx0XTRaj6jSJpjqewQ4p161AkWA=` |
+| Production  | `atl-wg-prod` (`wg1`) | `WG_PROD`    | `51821`  | `10.100.10.32/27` | `10.100.10.33` | `OPT1` (`10.100.0.32/27`) | `W/9meobiq/99sC2Ux/6/CjtxyyOzNIZREbhTD7zYcmI=` |
+| DMZ         | `atl-wg-dmz` (`wg2`)  | `WG_DMZ`     | `51822`  | `10.100.10.64/27` | `10.100.10.65` | `OPT2` (`10.100.0.64/27`) | `NBXkQ65n4of/EDldRBRn7PasyHc1bvgGQNCBjblADH4=` |
 
 Endpoint DDNS : à compléter après activation d'`os-ddclient` (et redirection UDP `51820–51822` côté box/routeur amont si `WAN` reste en RFC 1918).

@@ -45,7 +45,7 @@ flowchart LR
 |---|---|---|---|---|---|---|---|---|---|
 | LO-00 | Inventaire PC, VMware, VMnet2 | P4-S2, P4-S1 | S | P0 | — | VMnet2 sans adaptateur hôte ni DHCP | P0-01, P0-02, P0-03 | Anouar | 2 |
 | LO-01 | Installer OPNsense, WAN/LAN, GUI sur LAN seulement | E-01 | S | P1 §1-2 | LO-00 | GUI `https://10.100.0.2` depuis atl-admin seulement ; firmware à jour | P1-01-01 | Anouar | 4 |
-| LO-01b | Box : CGNAT vérifié, DDNS, réservation, redirection UDP | P1-S3 | S | P0-06, P1 §2 | LO-01 | `nslookup {{DDNS_HUB}}` = IP publique ; règle F18 | P0-06-01, P1-02-01 | Zakaria | 2 |
+| LO-01b | Box : CGNAT vérifié, DDNS, réservation, redirection UDP | P1-S3 | S | P0-06, P1 §2 | LO-01 | `nslookup zals-grp04.ddns.net` = IP publique ; règle F18 | P0-06-01, P1-02-01 | Zakaria | 2 |
 | LO-01c | Installer atl-siem et atl-admin (VMnet2) | — | S | P0-07b | LO-01 | ping 10.100.0.2 depuis les deux | P0-07-02 | Zakaria | 3 |
 | LO-02 | 3 instances WireGuard, interfaces, règles provisoires, peers | P1-S3 | S | P1 §3-4 | LO-01b | handshake des 4 peers ; ping inter-postes ; Wireshark chiffré | P1-S3-01..04 | Anouar | 6 |
 | LO-02b | NTP et Unbound (redirection de la zone AD) | P1-S3 | S | P1 §5 | LO-02, SO-02 | `resolvectl query atl-dc…` OK depuis web | P1-05-01 | Zakaria | 2 |

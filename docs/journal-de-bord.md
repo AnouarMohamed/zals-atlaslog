@@ -1,5 +1,35 @@
 # Journal de bord
 
+### 2026-12-21 — Zakaria · préparation des revues
+
+- Synchronisation avec les apports de l’équipe, installation du contrôle Gitleaks et préparation des branches et brouillons de PR. Répétition en groupe à programmer. Temps estimé à 5 minutes.
+
+### 2026-12-21 — Zakaria · ALL-05
+
+- Préparation du guide de soutenance et clarification des deux étapes de déploiement. Gitleaks indisponible dans le PATH. Temps estimé à une minute. Répétition et revue après validation des VM.
+
+### 2026-12-21 — Zakaria · préparation hors ligne ZA-07 à ZA-14
+
+- Préparation des fichiers de challenges et bonus, du suivi CIS et du brouillon systèmes et données. Ordre de déploiement inchangé. Aucun service activé.
+- Dix tests Python réussis et cinq scripts vérifiés avec bash -n. PostgreSQL simulé. Permissions du secret K3s à adapter avec Anouar. Génération de 200 insertions clients vérifiée avec une base simulée. Durée estimée à 4 minutes.
+
+### 2026-12-21 — Zakaria · préparation du socle hors VM
+
+- Séparation du service minimal P1 et de l’application P3. Préparation des configurations réseau, SSH, sudo, contrôles LUKS et sauvegardes. [Procédure de validation](03-Equipe-et-depot/Validation-Zakaria.md).
+- Huit tests Python locaux réussis avec PostgreSQL simulé pour le parcours applicatif. Aucun déploiement ni résultat de restauration. Temps estimé à 6 minutes.
+
+### 2026-12-21 — Zakaria · ZA-02 et ZA-05 hors VM
+
+- Préparation de la configuration PostgreSQL, du schéma et des tests locaux. Contrôle du format bcrypt complet au lieu du seul préfixe.
+- Environ 680 Mio disponibles au relevé. Aucun démarrage de VM. Vérification PostgreSQL et TLS à faire après ZA-04 et AN-02.
+- Temps estimé pour cette séance assistée, 2 minutes.
+
+### 2026-12-21 — Zakaria · ZA-00 et préparation ZA-02
+
+- Inventaire du poste et de VMnet8 relevé en PowerShell. Hyperviseur actif, indicateur de virtualisation du firmware négatif. Vérifier le démarrage des VM et compléter les captures P0.
+- Préparation locale de Flask, Gunicorn et nginx. Redirection vers le nom public fixe pour éviter de reprendre un hôte arbitraire. Tests réseau en attente des VM, des tunnels et du certificat web.
+- Temps passé estimé à 3 minutes pour cette première séance assistée.
+
 ### 2026-12-21 — matériel du poste capturé et inventaire antérieur intégré
 
 - Capture matérielle fournie par Anouar, morgoth sous Fedora 43, i7-8650U, huit CPU logiques, VT-x, RAM 31 Gio et 83 Gio libres sur /home. Image conservée sans modification, inventaire hôte actualisé.

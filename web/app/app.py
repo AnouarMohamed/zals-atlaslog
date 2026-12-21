@@ -1,6 +1,7 @@
 """AtlasLog — application métier de démonstration (groupe GRP04)."""
 import os
 import secrets
+from pathlib import Path
 import bcrypt
 import psycopg
 from flask import Flask, request, session, redirect, render_template_string, abort
@@ -14,10 +15,23 @@ app.config.update(MAX_CONTENT_LENGTH=8192, SESSION_COOKIE_SECURE=True, SESSION_C
 BCRYPT_COST = 12  # exigence CdC P3-S2 : coût >= 12
 
 
+def database_password():
+    directory = os.environ.get("CREDENTIALS_DIRECTORY")
+    if directory is not None:
+        if not directory or "DB_PASSWORD" in os.environ:
+            raise RuntimeError("Configuration ambiguë des identifiants")
+        password = (Path(directory) / "db_password").read_text(encoding="utf8").rstrip("\r\n")
+    else:
+        password = os.environ["DB_PASSWORD"]
+    if not password or password.startswith("<VAULT:"):
+        raise RuntimeError("Identifiant PostgreSQL absent")
+    return password
+
+
 def db():
     return psycopg.connect(
         host=os.environ["DB_HOST"], dbname=os.environ["DB_NAME"],
-        user=os.environ["DB_USER"], password=os.environ["DB_PASSWORD"],
+        user=os.environ["DB_USER"], password=database_password(),
         sslmode="verify-full", connect_timeout=5,
         sslrootcert=os.environ["DB_SSLROOTCERT"],
     )

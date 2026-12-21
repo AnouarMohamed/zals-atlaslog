@@ -21,6 +21,10 @@
 
 Voir [finish-client.md](../hardening/finish-client.md) et [le script](../hardening/finish-client.sh). Application du 21 décembre à 13:50:55 UTC, puis nouvelle connexion par clé et audit. Export vérifié : paquets/comptabilité, paramètres noyau, valeurs futures login.defs, minclass, neuf règles audit et directives SSH restantes. Score réel **76**, 282 tests. Les restrictions de modules sont configurées, pas une preuve de leur absence après redémarrage. Le rapport conserve deux warnings : PKGS-7392 (cinq paquets Kerberos) et FIRE-4512 (vue iptables vide, filtrage nftables actif). Le score requis est atteint, la clôture complète reste conditionnelle aux points ci-dessous.
 
+## Vérification ultérieure des cinq paquets signalés
+
+Anouar transmet apt-get update et apt-get upgrade : 0 upgraded, 0 not upgraded. apt-cache policy indique Installed = Candidate = 1.20.1-6ubuntu2.13 pour krb5-locales, libgssapi-krb5-2, libk5crypto3, libkrb5-3 et libkrb5support0, depuis noble-security. Les cinq paquets sont au niveau candidat des dépôts configurés au moment de ce contrôle. Ce constat ne modifie pas le rapport Lynis antérieur et ne prouve pas l’absence de toute vulnérabilité. Aucun nouveau score ou effacement du warning n’est revendiqué.
+
 ## Points à ne pas modifier pour obtenir un score artificiel
 
 - Conserver le warning iptables avec preuve du filtrage nftables effectif.

@@ -21,14 +21,14 @@ Les quinze fichiers sous `etc/` sont les copies de la configuration exportée ap
 | [modules](etc/modprobe.d/99-atlaslog-client.conf) | /etc/modprobe.d/99-atlaslog-client.conf | Restrictions de chargement configurées ; aucun module retiré de force. Aucun blocage USB/UDF appliqué. |
 | [sysstat](etc/default/sysstat) | /etc/default/sysstat | ENABLED=true ; timers collecte et résumé visibles dans services.txt, collecte déjà datée. Paquet acct installé et service activé ; ne pas confondre service oneshot et unité running. |
 
-Les validations ci-dessus proviennent de l’export réel et des sorties transmises par Anouar. Le [rapport de vérifications](../../../evidence/P2/P2-S1-02-verifications_atl-cli-GRP04_20261221_anouar.txt) assemble les fichiers de cet export avec leur nom source. Les captures exigées P2-S2 et P2-S4 restent à collecter ; une sortie TXT ne les remplace pas. Relecture Louki en attente.
+Les validations ci-dessus proviennent de l’export réel et des sorties transmises par Anouar. Le [rapport de vérifications](../../../evidence/P2/P2-S1-02-verifications_atl-cli-GRP04_20261221_anouar.txt) assemble les fichiers de cet export avec leur nom source. La capture P2-S2-01 des paramètres SSH effectifs est indexée. Les tests depuis atl-admin (P2-S2-02) et la capture sudo P2-S4 restent à collecter ; une sortie TXT ne les remplace pas. Relecture Louki en attente.
 
 ## Mesures hors de cette archive
 
 - Services : voir [tableau des décisions](../../services/atl-cli-GRP04.md). Un export courant des ports, unités actives, unités enabled et timers complète celui de 13:14 ; nouvelles captures P2-S3 et décisions sur les services optionnels encore nécessaires.
 - AIDE 0.18.6 : aideinit a créé aide.db et aide.db.new ; le contrôle a trouvé six différences sur des journaux et un horodatage de timer, code 4. Le journal audit a changé pendant son calcul d’empreinte. Baseline non remplacée. Timer quotidien observé, COPYNEWDB=no ; règles de gestion des journaux actifs à revoir. Configurations AIDE non incluses dans cette archive.
 - Postfix local-only, bannière smtpd_banner=$myhostname ESMTP selon postconf. Configuration Postfix non incluse dans l’archive.
-- Progression Lynis : 59 initialement, puis 64, 66, 67, 73, 74 et **76** après le complément réellement appliqué. Rapport courant et capture importés, seuil atteint sur le client. PKGS-7392 signale krb5-locales, libgssapi-krb5-2, libk5crypto3, libkrb5-3 et libkrb5support0 ; mises à jour à traiter, aucun correctif de ce warning encore revendiqué.
+- Progression Lynis : 59 initialement, puis 64, 66, 67, 73, 74 et **76** après le complément réellement appliqué. Rapport courant et capture importés, seuil atteint sur le client. PKGS-7392 signale krb5-locales, libgssapi-krb5-2, libk5crypto3, libkrb5-3 et libkrb5support0 ; contrôle ultérieur apt-cache policy transmis avec les cinq paquets à la version candidate noble-security 1.20.1-6ubuntu2.13. Aucun nouvel audit après ce contrôle, rapport historique conservé.
 - Warning FIRE-4512 : vue iptables vide alors que les règles nftables inet sont chargées et filtrent. Conserver ce constat avec les deux sorties ; ne pas masquer le test ou ajouter des règles sans nécessité pour augmenter le score.
 
 ## Reprise et précautions

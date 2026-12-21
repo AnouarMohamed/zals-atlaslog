@@ -474,6 +474,11 @@
 - Vérifié : SSH publickey avec AllowGroups zals-admins, groupe sudo vide, sudoers valides, audit actif avec neuf règles et lost=0, paramètres noyau ciblés, sysstat avec timers. Des captures spécifiques P2-S2/P2-S4 et vérifications après redémarrage restent à collecter.
 - Deux warnings maintenus : PKGS-7392 nomme krb5-locales, libgssapi-krb5-2, libk5crypto3, libkrb5-3 et libkrb5support0 ; mises à jour encore à traiter. FIRE-4512 reste documenté avec la vue nftables effective, aucun test désactivé. VPN, services optionnels, validation finale depuis atl-admin et relecture encore ouverts.
 
+## 2026-12-21 — Anouar — Paramètres SSH en capture et suivi des paquets
+
+- Capture originale P2-S2-01 ajoutée sans modification, montrant le hostname et les paramètres effectifs sshd -T : publickey seul, root et mots de passe interdits, AllowGroups zals-admins, trois essais, bannière. Tests depuis atl-admin encore en attente du tunnel.
+- Sorties transmises : apt-get upgrade indique 0 upgraded / 0 not upgraded. Installed et Candidate correspondent à 1.20.1-6ubuntu2.13 pour les cinq paquets Kerberos précédemment signalés, depuis noble-security. Constats ajoutés au tableau de remédiations ; le rapport Lynis antérieur à 76 reste inchangé.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

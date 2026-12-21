@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-21 — compteurs de sécurité root illustrés
+
+- Capture CloudShell de get-account-summary reçue et indexée sans modification. Projection AccountMFAEnabled et AccountAccessKeysPresent affichant respectivement 1 et 0.
+- Complète visuellement le rapport API antérieur sur l'absence de clé root, sans utilisation de la session root ni exposition de données d'identification. Relecture Soufiane encore en attente.
+
 ### 2026-12-21 — membre du groupe administrateurs illustré
 
 - Vue Users de grp-admins-grp04 reçue, un membre anouar.mohamed visible. Comptes masqués dans le bandeau et l'ARN avant indexation.

@@ -21,7 +21,7 @@ Les quinze fichiers sous `etc/` sont les copies de la configuration exportée ap
 | [modules](etc/modprobe.d/99-atlaslog-client.conf) | /etc/modprobe.d/99-atlaslog-client.conf | Restrictions de chargement configurées ; aucun module retiré de force. Aucun blocage USB/UDF appliqué. |
 | [sysstat](etc/default/sysstat) | /etc/default/sysstat | ENABLED=true ; timers collecte et résumé visibles dans services.txt, collecte déjà datée. Paquet acct installé et service activé ; ne pas confondre service oneshot et unité running. |
 
-Les validations ci-dessus proviennent de l’export réel et des sorties transmises par Anouar. Le [rapport de vérifications](../../../evidence/P2/P2-S1-02-verifications_atl-cli-GRP04_20261221_anouar.txt) assemble les fichiers de cet export avec leur nom source. La capture P2-S2-01 des paramètres SSH effectifs est indexée. Les tests depuis atl-admin (P2-S2-02) et la capture sudo P2-S4 restent à collecter ; une sortie TXT ne les remplace pas. Relecture Louki en attente.
+Les validations ci-dessus proviennent de l’export réel et des sorties transmises par Anouar. Le [rapport de vérifications](../../../evidence/P2/P2-S1-02-verifications_atl-cli-GRP04_20261221_anouar.txt) assemble les fichiers de cet export avec leur nom source. La capture P2-S2-01 des paramètres SSH effectifs est indexée. La capture P2-S4-01 montre la politique sudo, les groupes, le refus pour nobody et les commandes journalisées. Les tests depuis atl-admin (P2-S2-02) restent à réaliser ; une sortie TXT ne les remplace pas. Relecture Louki en attente.
 
 ## Mesures hors de cette archive
 

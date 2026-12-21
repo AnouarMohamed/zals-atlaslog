@@ -479,6 +479,11 @@
 - Capture originale P2-S2-01 ajoutée sans modification, montrant le hostname et les paramètres effectifs sshd -T : publickey seul, root et mots de passe interdits, AllowGroups zals-admins, trois essais, bannière. Tests depuis atl-admin encore en attente du tunnel.
 - Sorties transmises : apt-get upgrade indique 0 upgraded / 0 not upgraded. Installed et Candidate correspondent à 1.20.1-6ubuntu2.13 pour les cinq paquets Kerberos précédemment signalés, depuis noble-security. Constats ajoutés au tableau de remédiations ; le rapport Lynis antérieur à 76 reste inchangé.
 
+## 2026-12-21 — Anouar — Preuve sudo P2-S4-01 du client
+
+- Capture originale conservée dans evidence/P2/P2-S4-01_atl-cli-GRP04_20261221_anouar.png. Hostname, politique 10-zals et six paramètres lisibles ; zals-admins contient anouar, groupe sudo vide.
+- sudo -l -U nobody indique que ce compte non privilégié n’est pas autorisé. Journal sudo avec deux commandes, hostname, utilisateur et horodatage visible. Complète les tests précédents de nouvelle session, sudo whoami et compte temporaire supprimé. Relecture Louki encore requise.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

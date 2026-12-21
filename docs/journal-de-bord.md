@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-21 — arborescence racine PKI capturée
+
+- Capture fournie depuis root@atl-rca-GRP04, find de /root/pki jusqu'à profondeur 3 limité aux dossiers. root, crl, certs, csr, newcerts et private visibles, aucun contenu de clé exposé.
+- Image ajoutée sans modification et indexée P1-S1-04, complète l'arborescence émettrice déjà capturée. Arrêt de la CA racine à demander après cette lecture, aucune interface réseau ajoutée pour ce relevé.
+
 ### 2026-12-21 — quatre lectures S3 illustrées et commandes réseau conservées
 
 - Capture complète get-bucket-policy reçue, deux refus et conditions lisibles pour atlaslog-docs-grp04. Compte masqué avant classement. Avec la capture précédente, quatre get exigés par P6-S1-01 désormais présents.

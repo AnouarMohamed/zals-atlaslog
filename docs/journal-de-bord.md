@@ -466,6 +466,13 @@
 - Captures inchangées : [DDNS](../evidence/P0/P0-06-01_atl-vpn-GRP04_20261221_louki.png), [vue F18](../evidence/P1/P1-02-01_atl-vpn-GRP04_20261221_louki.png). Constat et limites dans [la relecture LO-01b](02-Playbook/Preuves-LO-01b-DDNS-F18.md).
 - Restent à fournir : réservation DHCP du WAN, redirection UDP 51821–51824 sur la box vers ce WAN, définition de P_WG et test externe. Pas de clôture de LO-01b ou de validation du tunnel.
 
+## 2026-12-21 — Louki — Connectivité LAN admin et SIEM, preuve partielle LO-01c
+
+- Deux captures originales conservées séparément : [atl-admin-GRP04](../evidence/P0/P0-07-02_atl-admin-GRP04_20261221_louki.png) depuis la PR #10 et [atl-siem-GRP04](../evidence/P0/P0-07-02_atl-siem-GRP04_20261221_louki.png) depuis la PR #12.
+- Chaque capture montre hostnamectl --static, ip -br a et quatre réponses au ping vers 10.100.0.2 sans perte. Adresses invitées ens33 : admin 10.100.0.4/27, SIEM 10.100.0.3/27.
+- Les deux images portaient initialement le même nom de fichier sur des branches différentes. Elles ont été renommées sans modification de leur contenu pour éviter un remplacement lors de l’intégration.
+- Les captures prouvent la connectivité invitée observée. Elles ne montrent pas le raccordement VMnet2 dans l’hyperviseur ni la totalité de l’installation ; ces preuves restent à fournir avant clôture de LO-01c. Voir [la relecture](02-Playbook/Preuves-LO-01c-connectivite.md).
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

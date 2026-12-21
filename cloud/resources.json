@@ -71,5 +71,17 @@
       "ownership": "BucketOwnerEnforced, user confirmation after requested check",
       "bucket_policy": "Reviewed from user-provided CLI output; redacted copy in cloud/s3/policy-trail.json"
     }
+  },
+  "iam_admin_group": {
+    "name": "grp-admins-grp04",
+    "managed_policy": "AdministratorAccess",
+    "inline_policy": "deny-without-mfa",
+    "membership_status": "user_addition_pending",
+    "simulation": {
+      "action": "ec2:DescribeVpcs",
+      "mfa_false": "explicitDeny",
+      "mfa_true": "allowed"
+    },
+    "source": "User confirmation and CloudShell simulation screenshot, 2026-12-21"
   }
 }

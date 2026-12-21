@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-21 — politiques du groupe testées avec contexte MFA
+
+- Attachement AdministratorAccess confirmé par Anouar, suivi de put-group-policy deny-without-mfa. Capture de simulation reçue, groupe grp-admins-grp04, action ec2:DescribeVpcs, explicitDeny avec MFA false et allowed avec true.
+- Image classée et indexée sans modification. Ce test vérifie les décisions simulées, pas une session réelle sans MFA. Ajout de l'utilisateur et test de session actuelle encore à effectuer, compte technique backup conservé séparément.
+
 ### 2026-12-21 — groupe administrateurs GRP04 créé
 
 - Liste des groupes transmise, Administrators et grp01-admins existaient. Création de grp-admins-grp04 confirmée par la sortie de create-group. Aucune appartenance utilisateur ni politique attachée encore confirmée à ce stade.

@@ -8,7 +8,7 @@ Le playbook demande des captures de console et de commandes, ainsi que des fichi
 
 | Tâche | État vérifiable dans cette branche et points ouverts |
 |---|---|
-| AN-03, compte | MFA root et utilisateur, zéro clé root et utilisateur, budget et contact actif documentés. Groupe grp-admins-grp04 créé selon la sortie transmise, politiques et appartenance à finaliser avant clôture. Utilisateur encore dans grp01-admins au dernier relevé. Réception d'alerte budgétaire non démontrée. |
+| AN-03, compte | MFA root et utilisateur, zéro clé root et utilisateur, budget et contact actif documentés. Groupe grp-admins-grp04 avec AdministratorAccess et deny-without-mfa, simulations ec2:DescribeVpcs explicitDeny sans MFA et allowed avec MFA capturées. Ajout de l'utilisateur et contrôle réel encore à finaliser. Réception d'alerte budgétaire non démontrée. |
 | AN-05, backup | Bucket et permissions du compte technique vérifiés. Anouar confirme avoir créé la clé et l'avoir enregistrée dans KeePassXC aws/svc-backup-grp04 le 21 décembre. Aucun identifiant de clé ni secret dans le dépôt. Accès à l'entrée par Zakaria encore à confirmer pour clôturer la remise. |
 | AN-06, documents | Paramètres, politiques et quatre refus illustrés. Sorties des quatre get exigées au format CloudShell encore à relever si ce format est retenu par le relecteur. |
 | AN-07, réseau | Groupes illustrés par trois vues de console, résumé CLI et recherche SSH/RDP vide. Deux sous-réseaux et leurs tables capturés, route Internet uniquement dans la table publique, endpoint privé S3 Gateway Available confirmé. Relecture Louki et IP du hub pour SSH restreint encore attendues. Identifiants conservés dans cloud/resources.json. |
@@ -17,7 +17,7 @@ Le playbook demande des captures de console et de commandes, ainsi que des fichi
 
 La présence d'images ne clôt pas seule une tâche. Le critère fonctionnel et la relecture par le membre désigné restent nécessaires. Ce tableau concerne P6, pas la clôture des autres tâches d'Anouar.
 
-Le groupe grp-admins-grp04 doit associer AdministratorAccess et [deny-without-mfa.json](iam/deny-without-mfa.json). Ce second document est un refus conditionnel, pas une autorisation autonome. Il conserve les exceptions d'enrôlement MFA du playbook. La présence d'un dispositif et l'authentification MFA de la session sont distinctes, les accès programmatiques doivent utiliser une session compatible MFA. Voir l'[exemple officiel IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage.html). Préparation du groupe avant ajout de l'utilisateur déjà enrôlé, sans changer les autres groupes du compte ni placer svc-backup dans ce groupe.
+Le groupe grp-admins-grp04 associe AdministratorAccess et [deny-without-mfa.json](iam/deny-without-mfa.json). L'attachement a été confirmé par Anouar, puis la simulation de ec2:DescribeVpcs a rendu explicitDeny pour le contexte MFA false et allowed pour true. L'ajout utilisateur et un contrôle de la session réelle restent à effectuer. Le document est un refus conditionnel, pas une autorisation autonome, et conserve les exceptions d'enrôlement du playbook. La présence d'un dispositif et l'authentification MFA de la session sont distinctes. Voir l'[exemple officiel IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage.html). Les autres groupes sont conservés et svc-backup reste hors de ce groupe administrateur.
 
 ## Trail existant retenu pour la suite
 

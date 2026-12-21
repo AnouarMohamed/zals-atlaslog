@@ -1,5 +1,10 @@
 # Journal de bord
 
+### 2026-12-21 — groupe administrateurs GRP04 créé
+
+- Liste des groupes transmise, Administrators et grp01-admins existaient. Création de grp-admins-grp04 confirmée par la sortie de create-group. Aucune appartenance utilisateur ni politique attachée encore confirmée à ce stade.
+- Politique de refus sans MFA du playbook préparée dans cloud/iam/deny-without-mfa.json. Vérification de la documentation IAM, dispositif MFA enrôlé et contexte MFA de la session sont distincts. Groupe à préparer avant ajout de l'utilisateur, autres groupes et compte technique préservés.
+
 ### 2026-12-21 — clé du compte technique enregistrée au coffre
 
 - Anouar confirme avoir créé puis enregistré la clé du compte svc-backup-grp04 dans l'entrée aws/svc-backup-grp04. Aucun identifiant de clé ni secret transmis dans la conversation ou copié au dépôt. Accès à l'entrée par Zakaria encore à confirmer.

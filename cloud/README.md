@@ -8,14 +8,16 @@ Le playbook demande des captures de console et de commandes, ainsi que des fichi
 
 | Tâche | État vérifiable dans cette branche et points ouverts |
 |---|---|
-| AN-03, compte | MFA root et utilisateur, zéro clé root et utilisateur, budget et contact actif documentés. Groupe actuel grp01-admins, groupe GRP04 et politique de refus sans MFA non finalisés. Réception d'alerte budgétaire non démontrée. |
+| AN-03, compte | MFA root et utilisateur, zéro clé root et utilisateur, budget et contact actif documentés. Groupe grp-admins-grp04 créé selon la sortie transmise, politiques et appartenance à finaliser avant clôture. Utilisateur encore dans grp01-admins au dernier relevé. Réception d'alerte budgétaire non démontrée. |
 | AN-05, backup | Bucket et permissions du compte technique vérifiés. Anouar confirme avoir créé la clé et l'avoir enregistrée dans KeePassXC aws/svc-backup-grp04 le 21 décembre. Aucun identifiant de clé ni secret dans le dépôt. Accès à l'entrée par Zakaria encore à confirmer pour clôturer la remise. |
 | AN-06, documents | Paramètres, politiques et quatre refus illustrés. Sorties des quatre get exigées au format CloudShell encore à relever si ce format est retenu par le relecteur. |
 | AN-07, réseau | Groupes illustrés par trois vues de console, résumé CLI et recherche SSH/RDP vide. Deux sous-réseaux et leurs tables capturés, route Internet uniquement dans la table publique, endpoint privé S3 Gateway Available confirmé. Relecture Louki et IP du hub pour SSH restreint encore attendues. Identifiants conservés dans cloud/resources.json. |
 | AN-08, journalisation | Trail actif en console et paramètres CLI capturés. Règle, cible SNS et droits illustrés. Test PutBucketPolicy, email reçu et même EventId retrouvé dans CloudTrail Paris démontrés. Bucket de logs contrôlé selon les sorties et confirmations transmises, chiffrement et versioning capturés. Relecture Louki et validation de la réutilisation du trail GRP01 encore attendues. |
-| Fichiers de configuration P6 | Motif EventBridge et trois politiques S3/IAM présents dans cloud/cloudtrail et cloud/s3. Les copies de politiques contenant le compte sont expurgées pour revue. cloud/iam/deny-without-mfa.json et cloud/vpc/create-vpc.sh demandés par le playbook restent à produire. |
+| Fichiers de configuration P6 | Motif EventBridge et trois politiques S3/IAM présents dans cloud/cloudtrail et cloud/s3. Copies contenant le compte expurgées pour revue. cloud/iam/deny-without-mfa.json préparé selon le playbook, application pas encore confirmée. cloud/vpc/create-vpc.sh reste à produire. |
 
 La présence d'images ne clôt pas seule une tâche. Le critère fonctionnel et la relecture par le membre désigné restent nécessaires. Ce tableau concerne P6, pas la clôture des autres tâches d'Anouar.
+
+Le groupe grp-admins-grp04 doit associer AdministratorAccess et [deny-without-mfa.json](iam/deny-without-mfa.json). Ce second document est un refus conditionnel, pas une autorisation autonome. Il conserve les exceptions d'enrôlement MFA du playbook. La présence d'un dispositif et l'authentification MFA de la session sont distinctes, les accès programmatiques doivent utiliser une session compatible MFA. Voir l'[exemple officiel IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage.html). Préparation du groupe avant ajout de l'utilisateur déjà enrôlé, sans changer les autres groupes du compte ni placer svc-backup dans ce groupe.
 
 ## Trail existant retenu pour la suite
 

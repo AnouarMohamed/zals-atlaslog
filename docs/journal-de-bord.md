@@ -459,6 +459,13 @@
 - Documentation des paramètres, tests transmis et limites dans systems/hardening/atl-cli-GRP04/README.md. Dernier score Lynis transmis : 74, seuil de 75 encore non atteint ; aucune clôture de P2.
 - Tableau services actualisé pour les confirmations Snap, Apport et Udisks2 reçues après le relevé intermédiaire. Captures finales et paramètres effectifs à collecter. Bannières exportées contenant encore la version Ubuntu, état conservé explicitement.
 
+## 2026-12-21 — Louki — DDNS et vue WAN F18, preuve partielle LO-01b
+
+- Capture fournie : nslookup zals-grp04.ddns.net 8.8.8.8 résout vers la même IP publique que celle retournée par api.ipify.org. Cette IP est lisible dans l’image ; elle n’est pas masquée.
+- Vue WAN OPNsense : règle IPv4 UDP F18 vers WAN adresse et alias de ports P_WG, suivie d’une règle de blocage. Cette vue ne montre ni le contenu de l’alias ni une validation du trafic après application.
+- Captures inchangées : [DDNS](../evidence/P0/P0-06-01_atl-vpn-GRP04_20261221_louki.png), [vue F18](../evidence/P1/P1-02-01_atl-vpn-GRP04_20261221_louki.png). Constat et limites dans [la relecture LO-01b](02-Playbook/Preuves-LO-01b-DDNS-F18.md).
+- Restent à fournir : réservation DHCP du WAN, redirection UDP 51821–51824 sur la box vers ce WAN, définition de P_WG et test externe. Pas de clôture de LO-01b ou de validation du tunnel.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

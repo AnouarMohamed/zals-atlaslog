@@ -1,0 +1,185 @@
+% Généré automatiquement par gen_atlaslog_annex.py — ne pas éditer à la main.
+\section{Inventaire des fichiers du dépôt}
+\label{annexe:fichiers}
+
+Cette annexe recense les \textbf{164 fichiers versionnés} du dépôt \texttt{zals-atlaslog} hors dossier \texttt{evidence/} (traité à l'annexe~\ref{annexe:preuves}). Elle couvre la documentation, les playbooks, les scripts, les configurations et les inventaires disponibles dans \texttt{main} au commit \texttt{dbd5017}. Répartition par répertoire principal : systems : 47, docs : 31, pki : 25, cloud : 21, data : 6, identity : 6, (racine) : 4, .github : 4, inventory : 3, network : 3, tools : 3, virtualization : 3, web : 3, db : 1, k3s : 1, siem : 1, tests : 1, vars : 1. Le présent rapport (source et PDF) ainsi que les deux annexes générées ne sont pas listés.
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{2.5cm} L{12.6cm}@{}}
+\toprule
+\textbf{Répertoire} & \textbf{Fichier (relatif à la racine du dépôt)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Répertoire} & \textbf{Fichier (relatif à la racine du dépôt)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+.github & \texttt{.\allowbreak{}github/\allowbreak{}CODEOWNERS} \\
+.github & \texttt{.\allowbreak{}github/\allowbreak{}ISSUE\_\allowbreak{}TEMPLATE/\allowbreak{}incident.\allowbreak{}md} \\
+.github & \texttt{.\allowbreak{}github/\allowbreak{}ISSUE\_\allowbreak{}TEMPLATE/\allowbreak{}tache.\allowbreak{}md} \\
+.github & \texttt{.\allowbreak{}github/\allowbreak{}PULL\_\allowbreak{}REQUEST\_\allowbreak{}TEMPLATE.\allowbreak{}md} \\
+(racine) & \texttt{.\allowbreak{}gitignore} \\
+(racine) & \texttt{.\allowbreak{}gitleaks.\allowbreak{}toml} \\
+(racine) & \texttt{.\allowbreak{}pre-\allowbreak{}commit-\allowbreak{}config.\allowbreak{}yaml} \\
+cloud & \texttt{cloud/\allowbreak{}audit\_\allowbreak{}account.\allowbreak{}py} \\
+cloud & \texttt{cloud/\allowbreak{}aws\_\allowbreak{}cli.\allowbreak{}py} \\
+cloud & \texttt{cloud/\allowbreak{}capture\_\allowbreak{}console.\allowbreak{}py} \\
+cloud & \texttt{cloud/\allowbreak{}cloudtrail/\allowbreak{}.\allowbreak{}gitkeep} \\
+cloud & \texttt{cloud/\allowbreak{}cloudtrail/\allowbreak{}alerte-\allowbreak{}eventbridge.\allowbreak{}json} \\
+cloud & \texttt{cloud/\allowbreak{}configure\_\allowbreak{}budget.\allowbreak{}py} \\
+cloud & \texttt{cloud/\allowbreak{}iam/\allowbreak{}.\allowbreak{}gitkeep} \\
+cloud & \texttt{cloud/\allowbreak{}iam/\allowbreak{}deny-\allowbreak{}without-\allowbreak{}mfa.\allowbreak{}json} \\
+cloud & \texttt{cloud/\allowbreak{}prowler/\allowbreak{}apres/\allowbreak{}.\allowbreak{}gitkeep} \\
+cloud & \texttt{cloud/\allowbreak{}prowler/\allowbreak{}avant/\allowbreak{}.\allowbreak{}gitkeep} \\
+cloud & \texttt{cloud/\allowbreak{}README.\allowbreak{}md} \\
+cloud & \texttt{cloud/\allowbreak{}resources.\allowbreak{}json} \\
+cloud & \texttt{cloud/\allowbreak{}s3/\allowbreak{}.\allowbreak{}gitkeep} \\
+cloud & \texttt{cloud/\allowbreak{}s3/\allowbreak{}policy-\allowbreak{}backup-\allowbreak{}user.\allowbreak{}json} \\
+cloud & \texttt{cloud/\allowbreak{}s3/\allowbreak{}policy-\allowbreak{}docs.\allowbreak{}json} \\
+cloud & \texttt{cloud/\allowbreak{}s3/\allowbreak{}policy-\allowbreak{}trail.\allowbreak{}json} \\
+cloud & \texttt{cloud/\allowbreak{}scp/\allowbreak{}.\allowbreak{}gitkeep} \\
+cloud & \texttt{cloud/\allowbreak{}setup\_\allowbreak{}buckets.\allowbreak{}py} \\
+cloud & \texttt{cloud/\allowbreak{}verify\_\allowbreak{}budget\_\allowbreak{}email.\allowbreak{}py} \\
+cloud & \texttt{cloud/\allowbreak{}vpc/\allowbreak{}.\allowbreak{}gitkeep} \\
+cloud & \texttt{cloud/\allowbreak{}vpc/\allowbreak{}create-\allowbreak{}vpc.\allowbreak{}sh} \\
+data & \texttt{data/\allowbreak{}backup/\allowbreak{}.\allowbreak{}gitkeep} \\
+data & \texttt{data/\allowbreak{}backup/\allowbreak{}restic.\allowbreak{}env.\allowbreak{}example} \\
+data & \texttt{data/\allowbreak{}backup/\allowbreak{}zals-\allowbreak{}backup.\allowbreak{}service} \\
+data & \texttt{data/\allowbreak{}backup/\allowbreak{}zals-\allowbreak{}backup.\allowbreak{}sh} \\
+data & \texttt{data/\allowbreak{}backup/\allowbreak{}zals-\allowbreak{}backup.\allowbreak{}timer} \\
+data & \texttt{data/\allowbreak{}luks/\allowbreak{}.\allowbreak{}gitkeep} \\
+db & \texttt{db/\allowbreak{}postgresql/\allowbreak{}.\allowbreak{}gitkeep} \\
+docs & \texttt{docs/\allowbreak{}00-\allowbreak{}INDEX.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}01-\allowbreak{}Architecture/\allowbreak{}Dossier-\allowbreak{}architecture.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}01-\allowbreak{}Architecture/\allowbreak{}Valeurs-\allowbreak{}de-\allowbreak{}reference.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}B-\allowbreak{}Bonus.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}C-\allowbreak{}Challenges.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}Conventions-\allowbreak{}captures-\allowbreak{}commits.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}P0-\allowbreak{}Preparation.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}P1-\allowbreak{}Reseau-\allowbreak{}socle.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}P2-\allowbreak{}Systemes-\allowbreak{}socle.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}P3-\allowbreak{}Donnees-\allowbreak{}socle.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}P4-\allowbreak{}Virtualisation-\allowbreak{}socle.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}P5-\allowbreak{}Identite-\allowbreak{}socle.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}P6-\allowbreak{}Cloud-\allowbreak{}socle.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}Preuves-\allowbreak{}LO-\allowbreak{}01b-\allowbreak{}DDNS-\allowbreak{}F18.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}Preuves-\allowbreak{}LO-\allowbreak{}01c-\allowbreak{}connectivite.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}Preuves-\allowbreak{}LO-\allowbreak{}02-\allowbreak{}WireGuard.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}Preuves-\allowbreak{}LO-\allowbreak{}08-\allowbreak{}durcissement.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}Preuves-\allowbreak{}LO-\allowbreak{}09-\allowbreak{}OPNsense.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}02-\allowbreak{}Playbook/\allowbreak{}Preuves-\allowbreak{}OPNsense-\allowbreak{}P1-\allowbreak{}01-\allowbreak{}01.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}03-\allowbreak{}Equipe-\allowbreak{}et-\allowbreak{}depot/\allowbreak{}Depot-\allowbreak{}GitHub.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}03-\allowbreak{}Equipe-\allowbreak{}et-\allowbreak{}depot/\allowbreak{}Taches-\allowbreak{}par-\allowbreak{}membre.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}04-\allowbreak{}Rapport-\allowbreak{}audit/\allowbreak{}Modele-\allowbreak{}rapport-\allowbreak{}audit.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}04-\allowbreak{}Rapport-\allowbreak{}audit/\allowbreak{}Revue-\allowbreak{}Zakaria-\allowbreak{}20261227.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}99-\allowbreak{}Annexes/\allowbreak{}Checklist-\allowbreak{}nommage.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}99-\allowbreak{}Annexes/\allowbreak{}Registre-\allowbreak{}ecarts.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}cahier\_\allowbreak{}de\_\allowbreak{}charges\_\allowbreak{}projet\_\allowbreak{}integrateur.\allowbreak{}pdf} \\
+docs & \texttt{docs/\allowbreak{}decisions/\allowbreak{}2026-\allowbreak{}12-\allowbreak{}09-\allowbreak{}kvm-\allowbreak{}anouar.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}decisions/\allowbreak{}2026-\allowbreak{}12-\allowbreak{}16-\allowbreak{}transfert-\allowbreak{}pki-\allowbreak{}virtuel.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}figures/\allowbreak{}.\allowbreak{}gitkeep} \\
+docs & \texttt{docs/\allowbreak{}journal-\allowbreak{}de-\allowbreak{}bord.\allowbreak{}md} \\
+docs & \texttt{docs/\allowbreak{}tailscale-\allowbreak{}overlay.\allowbreak{}md} \\
+identity & \texttt{identity/\allowbreak{}ad/\allowbreak{}.\allowbreak{}gitkeep} \\
+identity & \texttt{identity/\allowbreak{}bloodhound/\allowbreak{}captures/\allowbreak{}.\allowbreak{}gitkeep} \\
+identity & \texttt{identity/\allowbreak{}gpo/\allowbreak{}.\allowbreak{}gitkeep} \\
+identity & \texttt{identity/\allowbreak{}kerberoasting/\allowbreak{}.\allowbreak{}gitkeep} \\
+identity & \texttt{identity/\allowbreak{}pingcastle/\allowbreak{}apres/\allowbreak{}.\allowbreak{}gitkeep} \\
+identity & \texttt{identity/\allowbreak{}pingcastle/\allowbreak{}avant/\allowbreak{}.\allowbreak{}gitkeep} \\
+inventory & \texttt{inventory/\allowbreak{}hosts.\allowbreak{}md} \\
+inventory & \texttt{inventory/\allowbreak{}vms.\allowbreak{}md} \\
+inventory & \texttt{inventory/\allowbreak{}wireguard-\allowbreak{}public-\allowbreak{}keys.\allowbreak{}md} \\
+k3s & \texttt{k3s/\allowbreak{}.\allowbreak{}gitkeep} \\
+network & \texttt{network/\allowbreak{}opnsense/\allowbreak{}.\allowbreak{}gitkeep} \\
+network & \texttt{network/\allowbreak{}suricata/\allowbreak{}.\allowbreak{}gitkeep} \\
+network & \texttt{network/\allowbreak{}wireguard/\allowbreak{}.\allowbreak{}gitkeep} \\
+pki & \texttt{pki/\allowbreak{}backup-\allowbreak{}checksums.\allowbreak{}sha256} \\
+pki & \texttt{pki/\allowbreak{}crl/\allowbreak{}.\allowbreak{}gitkeep} \\
+pki & \texttt{pki/\allowbreak{}crl/\allowbreak{}issuing.\allowbreak{}crl.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}crl/\allowbreak{}root.\allowbreak{}crl.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}csr/\allowbreak{}.\allowbreak{}gitkeep} \\
+pki & \texttt{pki/\allowbreak{}csr/\allowbreak{}atl-\allowbreak{}db.\allowbreak{}csr.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}csr/\allowbreak{}atl-\allowbreak{}web.\allowbreak{}csr.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}csr/\allowbreak{}issuing.\allowbreak{}csr.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}csr/\allowbreak{}test-\allowbreak{}revoke.\allowbreak{}csr.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}issued/\allowbreak{}.\allowbreak{}gitkeep} \\
+pki & \texttt{pki/\allowbreak{}issued/\allowbreak{}atl-\allowbreak{}db.\allowbreak{}cert.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}issued/\allowbreak{}atl-\allowbreak{}vpn.\allowbreak{}cert.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}issued/\allowbreak{}atl-\allowbreak{}web.\allowbreak{}cert.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}issued/\allowbreak{}issuing.\allowbreak{}cert.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}issued/\allowbreak{}test-\allowbreak{}revoke.\allowbreak{}cert.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}openssl/\allowbreak{}ext/\allowbreak{}.\allowbreak{}gitkeep} \\
+pki & \texttt{pki/\allowbreak{}openssl/\allowbreak{}ext/\allowbreak{}test-\allowbreak{}revoke.\allowbreak{}ext} \\
+pki & \texttt{pki/\allowbreak{}openssl/\allowbreak{}openssl-\allowbreak{}issuing.\allowbreak{}cnf} \\
+pki & \texttt{pki/\allowbreak{}openssl/\allowbreak{}openssl-\allowbreak{}root.\allowbreak{}cnf} \\
+pki & \texttt{pki/\allowbreak{}openssl/\allowbreak{}test-\allowbreak{}revoke.\allowbreak{}cnf} \\
+pki & \texttt{pki/\allowbreak{}public/\allowbreak{}.\allowbreak{}gitkeep} \\
+pki & \texttt{pki/\allowbreak{}public/\allowbreak{}ca-\allowbreak{}chain.\allowbreak{}cert.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}public/\allowbreak{}root.\allowbreak{}cert.\allowbreak{}pem} \\
+pki & \texttt{pki/\allowbreak{}README.\allowbreak{}md} \\
+pki & \texttt{pki/\allowbreak{}transfer/\allowbreak{}README.\allowbreak{}md} \\
+(racine) & \texttt{README.\allowbreak{}md} \\
+siem & \texttt{siem/\allowbreak{}wazuh/\allowbreak{}.\allowbreak{}gitkeep} \\
+systems & \texttt{systems/\allowbreak{}apparmor/\allowbreak{}.\allowbreak{}gitkeep} \\
+systems & \texttt{systems/\allowbreak{}cis/\allowbreak{}.\allowbreak{}gitkeep} \\
+systems & \texttt{systems/\allowbreak{}firewall/\allowbreak{}.\allowbreak{}gitkeep} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}.\allowbreak{}gitkeep} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}admin-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}nftables\_\allowbreak{}atl-\allowbreak{}admin-\allowbreak{}GRP04.\allowbreak{}conf} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}audit/\allowbreak{}rules.\allowbreak{}d/\allowbreak{}50-\allowbreak{}atlaslog.\allowbreak{}rules} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}audit/\allowbreak{}rules.\allowbreak{}d/\allowbreak{}90-\allowbreak{}atlaslog-\allowbreak{}client.\allowbreak{}rules} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}default/\allowbreak{}debsums} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}default/\allowbreak{}sysstat} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}hosts} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}issue} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}issue.\allowbreak{}net} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}login.\allowbreak{}defs} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}modprobe.\allowbreak{}d/\allowbreak{}99-\allowbreak{}atlaslog-\allowbreak{}client.\allowbreak{}conf} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}nftables.\allowbreak{}conf} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}security/\allowbreak{}limits.\allowbreak{}d/\allowbreak{}99-\allowbreak{}atlaslog.\allowbreak{}conf} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}security/\allowbreak{}pwquality.\allowbreak{}conf.\allowbreak{}d/\allowbreak{}99-\allowbreak{}atlaslog.\allowbreak{}conf} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}ssh/\allowbreak{}sshd\_\allowbreak{}config.\allowbreak{}d/\allowbreak{}00-\allowbreak{}atlaslog.\allowbreak{}conf} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}sudoers.\allowbreak{}d/\allowbreak{}10-\allowbreak{}zals} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}sysctl.\allowbreak{}d/\allowbreak{}99-\allowbreak{}atlaslog-\allowbreak{}client.\allowbreak{}conf} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04/\allowbreak{}README.\allowbreak{}md} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}atl-\allowbreak{}siem-\allowbreak{}GRP04/\allowbreak{}etc/\allowbreak{}nftables-\allowbreak{}atl-\allowbreak{}siem-\allowbreak{}GRP04.\allowbreak{}conf} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}finish-\allowbreak{}client.\allowbreak{}md} \\
+systems & \texttt{systems/\allowbreak{}hardening/\allowbreak{}finish-\allowbreak{}client.\allowbreak{}sh} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}apres/\allowbreak{}.\allowbreak{}gitkeep} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}apres/\allowbreak{}atl-\allowbreak{}admin-\allowbreak{}GRP04\_\allowbreak{}20261227.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}apres/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04\_\allowbreak{}20261221-\allowbreak{}postboot.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}apres/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04\_\allowbreak{}20261221.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}apres/\allowbreak{}atl-\allowbreak{}db-\allowbreak{}GRP04\_\allowbreak{}20261227.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}apres/\allowbreak{}atl-\allowbreak{}ica-\allowbreak{}GRP04\_\allowbreak{}20261227.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}apres/\allowbreak{}atl-\allowbreak{}rca-\allowbreak{}GRP04\_\allowbreak{}20261227-\allowbreak{}final.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}apres/\allowbreak{}atl-\allowbreak{}rca-\allowbreak{}GRP04\_\allowbreak{}20261227.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}apres/\allowbreak{}atl-\allowbreak{}siem-\allowbreak{}GRP04\_\allowbreak{}20261227.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}apres/\allowbreak{}atl-\allowbreak{}web-\allowbreak{}GRP04\_\allowbreak{}20261227.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}avant/\allowbreak{}.\allowbreak{}gitkeep} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}avant/\allowbreak{}atl-\allowbreak{}admin-\allowbreak{}GRP04\_\allowbreak{}20261227.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}avant/\allowbreak{}atl-\allowbreak{}cli\_\allowbreak{}20261209.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}avant/\allowbreak{}atl-\allowbreak{}db-\allowbreak{}GRP04\_\allowbreak{}20261227.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}avant/\allowbreak{}atl-\allowbreak{}ica-\allowbreak{}GRP04\_\allowbreak{}20261227.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}avant/\allowbreak{}atl-\allowbreak{}rca-\allowbreak{}GRP04\_\allowbreak{}20261227.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}avant/\allowbreak{}atl-\allowbreak{}siem-\allowbreak{}GRP04\_\allowbreak{}20261227.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}avant/\allowbreak{}atl-\allowbreak{}web-\allowbreak{}GRP04\_\allowbreak{}20261227.\allowbreak{}txt} \\
+systems & \texttt{systems/\allowbreak{}lynis/\allowbreak{}remediations-\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04.\allowbreak{}md} \\
+systems & \texttt{systems/\allowbreak{}services/\allowbreak{}.\allowbreak{}gitkeep} \\
+systems & \texttt{systems/\allowbreak{}services/\allowbreak{}atl-\allowbreak{}cli-\allowbreak{}GRP04.\allowbreak{}md} \\
+systems & \texttt{systems/\allowbreak{}ssh/\allowbreak{}authorized\_\allowbreak{}keys/\allowbreak{}.\allowbreak{}gitkeep} \\
+systems & \texttt{systems/\allowbreak{}sudo/\allowbreak{}.\allowbreak{}gitkeep} \\
+tests & \texttt{tests/\allowbreak{}p1/\allowbreak{}.\allowbreak{}gitkeep} \\
+tools & \texttt{tools/\allowbreak{}.\allowbreak{}gitkeep} \\
+tools & \texttt{tools/\allowbreak{}check\_\allowbreak{}evidence.\allowbreak{}sh} \\
+tools & \texttt{tools/\allowbreak{}render.\allowbreak{}sh} \\
+vars & \texttt{vars/\allowbreak{}group.\allowbreak{}yml} \\
+virtualization & \texttt{virtualization/\allowbreak{}forensics/\allowbreak{}.\allowbreak{}gitkeep} \\
+virtualization & \texttt{virtualization/\allowbreak{}politique-\allowbreak{}snapshots.\allowbreak{}md} \\
+virtualization & \texttt{virtualization/\allowbreak{}registre-\allowbreak{}snapshots.\allowbreak{}md} \\
+web & \texttt{web/\allowbreak{}app/\allowbreak{}.\allowbreak{}gitkeep} \\
+web & \texttt{web/\allowbreak{}nginx/\allowbreak{}.\allowbreak{}gitkeep} \\
+web & \texttt{web/\allowbreak{}systemd/\allowbreak{}.\allowbreak{}gitkeep} \\
+\end{longtable}
+\endgroup

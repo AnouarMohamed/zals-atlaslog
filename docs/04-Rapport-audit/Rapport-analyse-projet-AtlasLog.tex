@@ -307,6 +307,20 @@ UDP passent par les box des membres ; l'usage de Tailscale comme transport
 sous-jacent a été introduit comme solution pragmatique, mais toutes ses
 preuves ne sont pas encore archivées.
 
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P1/P1-01-01-dashboard_atl-vpn-GRP04_20261220_louki.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P1/P1-01-01-interfaces_atl-vpn-GRP04_20261220_louki.png}
+\end{minipage}
+\caption{État observé d'OPNsense sur \texttt{atl-vpn-GRP04} (captures P1-01-01 du 20/12/2026) : tableau de bord (à gauche) et vue des interfaces (à droite). Le bandeau « Non sécurisé » de la GUI illustre la réserve LO-01 sur le certificat et l'accès HTTPS.}
+\label{fig:opnsense}
+\end{figure}
+
 \subsection{Segmentation et plan d'adressage}
 
 Le plan d'adressage imposé (\texttt{10.100.0.0/24}) est conservé pour les
@@ -405,12 +419,33 @@ dans l'architecture initiale ; elle est documentée dans
 Tailscale) et \texttt{P1-TS-03} (règles de pare-feu sur \texttt{tailscale0})
 restent à fournir.
 
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P1/P1-S3-01_instances-interfaces-wg_20261227_louki.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P1/P1-S3-02_handshake-4-peers_20261227_louki.png}
+\end{minipage}
+\caption{Configuration et état WireGuard sur \texttt{atl-vpn-GRP04} (P1-S3-01 et P1-S3-02, 27/12/2026) : quatre instances \texttt{wg0} à \texttt{wg3} et handshakes récents des quatre pairs.}
+\label{fig:wireguard}
+\end{figure}
+
 \textbf{Limites.} La capture Wireshark du trafic chiffré (\texttt{P1-S3-04})
 n'est pas archivée : le caractère chiffré du transport n'est donc pas encore
 prouvé visuellement. Les pings inter-postes montrent 4/4 réponses vers le DC
 et 3/4 vers le web (25 \% de perte), ce qui justifie un contrôle
 complémentaire. Enfin, un couplage fort existe entre Tailscale et WireGuard :
 en cas d'indisponibilité de l'overlay, les tunnels tombent.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{../../evidence/P1/P1-TS-01_tailscale-status_20261227_louki.png}
+\caption{Overlay Tailscale observé sur le hub (P1-TS-01, 27/12/2026) : quatre homologues (\texttt{atl-cli}, \texttt{atl-db}, \texttt{atl-web}, \texttt{atl-dc}) avec leurs adresses \texttt{100.x}. Les preuves P1-TS-02 et P1-TS-03 manquent encore.}
+\label{fig:tailscale}
+\end{figure}
 
 \subsection{OPNsense, matrice de flux et NAT}
 
@@ -473,6 +508,13 @@ lisibles et alignées sur les zones. Deux réserves techniques persistent :
         absents du dépôt.
 \end{enumerate}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{../../evidence/P1/P1-08-01_atl-vpn-GRP04_20261227_louki.png}
+\caption{Règles de NAT de destination F12 et F13 sur l'interface WG\_EXT (P1-08-01, 27/12/2026) : publication HTTPS 443$\to$8443 et redirection HTTP 80$\to$8080 vers \texttt{atl-web}.}
+\label{fig:nat}
+\end{figure}
+
 \subsection{PKI à deux niveaux}
 
 La PKI repose sur deux VM hors ligne sans carte réseau, conformément à
@@ -506,6 +548,14 @@ chiffrées des deux AC ont été relues et leurs empreintes SHA-256 sont
 consignées dans \texttt{pki/backup-checksums.sha256}. La PKI est l'un des
 socles les mieux documentés du projet.
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{../../evidence/P1/P1-S1-02_atl-rca-GRP04_20261220_anouar.png}\\[3pt]
+\includegraphics[width=0.82\linewidth]{../../evidence/P1/P1-S1-05-crl_final_PC-ANOUAR_20261227_anouar.png}
+\caption{Vérifications PKI (P1-S1-02 et P1-S1-05) : chaîne racine $\to$ émettrice valide (haut) ; après révocation, le certificat de test est rejeté et le certificat public nginx reste valide avec la même CRL (bas).}
+\label{fig:pki}
+\end{figure}
+
 \subsection{Supervision et SIEM}
 
 Le SIEM repose sur Wazuh (manager, indexeur, tableau de bord) hébergé sur
@@ -524,6 +574,13 @@ prouvée. Le durcissement de \texttt{atl-siem} est en revanche validé (Lynis
 challenge SIEM reste donc un chantier prioritaire pour la partie 1 du rapport
 d'audit.
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{../../evidence/P1/P1-S2-04-wg-ext-ids_atl-vpn-GRP04_20261227_louki.png}
+\caption{Alertes Suricata observées sur OPNsense le 27/12/2026 à 21:18 (P1-S2-04) pour des sondes depuis \texttt{atl-cli} vers le web. Ces alertes partielles ne remplacent pas la preuve des six règles et de la corrélation Wazuh attendue pour LO-04 et LO-10.}
+\label{fig:suricata}
+\end{figure}
+
 \subsection{Web, PostgreSQL, LUKS et sauvegardes 3-2-1}
 
 \textbf{Chaîne applicative.} L'application Flask/Gunicorn écoute sur
@@ -538,6 +595,13 @@ limité à \texttt{10.100.0.66/32}. Le rapport indexé confirme une connexion
 \texttt{verify-full} depuis \texttt{atl-web} en TLS 1.3, 200 clients fictifs
 et 2 comptes, avec zéro empreinte hors format bcrypt coût 12. Le refus depuis
 une autre source (10.100.0.67) est également prouvé.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{../../evidence/P1/P1-S2-02-tls_final_atl-cli-GRP04_20261227_anouar.png}
+\caption{Recette de publication TLS du 27/12/2026 à 17:35 UTC (P1-S2-02) : HTTP 301 puis 200, refus de TLS 1.0 et 1.1, TLS 1.2 et 1.3 vérifiés. Ce succès doit être rapproché des échecs de retest ultérieurs signalés dans le journal de bord.}
+\label{fig:tls}
+\end{figure}
 
 \begin{table}[H]
 \centering
@@ -562,6 +626,21 @@ serveur web, les sauvegardes sont chiffrées et dédoublonnées, et une
 restauration a réellement été testée. Les réserves sont documentaires
 (capture de l'invite de démarrage, preuve visuelle du parcours applicatif sur
 la base restaurée) plutôt qu'architecturales.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{../../evidence/P3/P3-S1-01_atl-db-GRP04_20261227_anouar.png}
+\caption{Contrôle du volume de données LUKS2 sur \texttt{atl-db} (P3-S1-01, 27/12/2026) : chiffrement \texttt{aes-xts-plain64} et deux slots Argon2id.}
+\label{fig:luks}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{../../evidence/P3/P3-S3-02-restic-snapshots-both_atl-db-GRP04_20261227_anouar.png}\\[3pt]
+\includegraphics[width=0.82\linewidth]{../../evidence/P3/P3-S3-03-restored-db-compare_atl-db-GRP04_20261227_anouar.png}
+\caption{Sauvegarde et restauration (P3-S3-02 et P3-S3-03) : snapshots Restic présents sur le support USB et dans S3 (haut) ; comparaison de la base live et de la base restaurée avec les mêmes comptages et empreintes MD5 (bas).}
+\label{fig:restic}
+\end{figure}
 
 \subsection{Identité et Active Directory}
 
@@ -616,6 +695,20 @@ publique stable du hub). Plusieurs relectures sont encore attendues
 (Soufiane, Louki, Zakaria) et l'alerte budgétaire n'est pas démontrée reçue.
 Le challenge Prowler et l'IAM de moindre privilège (MFA partout, no secrets)
 restent à consolider.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P6/P6-00-01-dashboard_console-aws_20261220_anouar.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P6/P6-S1-01-backup-encryption_console-aws_20261220_anouar.png}
+\end{minipage}
+\caption{Console AWS (P6) : tableau de bord IAM avec MFA actif (gauche) et chiffrement par défaut SSE-S3 du bucket de sauvegarde \texttt{atlaslog-backup-grp04} (droite).}
+\label{fig:aws}
+\end{figure}
 
 \subsection{Virtualisation, forensique et K3s}
 
@@ -753,6 +846,20 @@ dépassent le seuil de 75. Les progressions sont réelles et documentées, avec
 des réserves honnêtes (avertissements PKGS-7392 ou FIRE-4512 conservés,
 certains tests non exécutés). Le durcissement constitue l'un des volets les
 plus matures du projet.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P2/P2-lynis-apres-atl-siem-GRP04_louki.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P2/P2-lynis-apres-atl-admin-GRP04_louki.png}
+\end{minipage}
+\caption{Captures Lynis après durcissement (27/12/2026) : \texttt{atl-siem} à 78 (gauche) et \texttt{atl-admin} à 81 (droite), avec rappel des scores avant (64 et 65).}
+\label{fig:lynis}
+\end{figure}
 
 \subsection{Écarts et incidents}
 
@@ -1043,6 +1150,10 @@ pdflatex Rapport-analyse-projet-AtlasLog.tex
 Le PDF produit est \texttt{Rapport-analyse-projet-AtlasLog.pdf}. Les paquets
 utilisés sont courants : \texttt{babel} (français), \texttt{geometry},
 \texttt{booktabs}, \texttt{longtable}, \texttt{tabularx}, \texttt{xcolor},
-\texttt{tikz}, \texttt{listings}, \texttt{fancyhdr} et \texttt{hyperref}.
+\texttt{tikz}, \texttt{graphicx}, \texttt{listings}, \texttt{fancyhdr} et \texttt{hyperref}.
+
+
+\input{Annexe-preuves.tex}
+\input{Annexe-fichiers.tex}
 
 \end{document}

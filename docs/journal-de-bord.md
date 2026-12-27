@@ -1,5 +1,63 @@
 # Journal de bord
 
+### 2026-12-27 — Documentation du réseau overlay Tailscale (`P1-TS`)
+
+- **Auteur** : Abdel-hamid Mahamat Louki (`louki-abdelhamid`)
+- **Action** : Documentation du réseau overlay Tailscale utilisé pour transporter les tunnels WireGuard entre `atl-vpn-GRP04`, `atl-cli-GRP04`, `atl-dc-GRP04`, ainsi que les peers `atl-web-GRP04` et `atl-db-GRP04`.
+- **Fichiers créés / mis à jour** : [tailscale-overlay.md](tailscale-overlay.md), `evidence/INDEX.md`, capture [P1-TS-01](../evidence/P1/P1-TS-01_tailscale-status_20261227_louki.png).
+- **Constat vérifié** : la capture OPNsense `VPN: Échelle de la queue: Statut` (onglet `Homologues`) liste 4 homologues Tailscale avec leurs IP : `atl-cli-grp04` (`100.80.154.13`), `atl-db-grp04` (`100.71.74.50`), `atl-web-grp04` (`100.66.160.42`), `atl-dc-grp04` (`100.79.226.79`). L'IP Tailscale propre à l'OPNsense (`100.82.28.102`) et l'état `active; direct` ne sont pas visibles sur cette capture.
+- **À compléter** : `P1-TS-02` (sortie de `tailscale ping 100.80.154.13`, pong annoncé à ~22 ms) et `P1-TS-03` (règles pare-feu OPNsense `UDP 51823`/`51821` sur `tailscale0`) ne sont pas encore archivées.
+
+### 2026-12-27 — Validation partielle `LO-02` (WireGuard) et état `LO-09`
+
+- **Auteur** : Abdel-hamid Mahamat Louki (`louki-abdelhamid`)
+- **Relecteur** : Anouar Mohamed
+- **Référence** : `LO-02` (`P1-S3`, `P1 §3-4`, preuves `P1-S3-01..04`) ; en complément de `LO-09` (`E-13`, checklist du 27/12/2026 — état dans l'entrée ci-dessous).
+- **Instances et interfaces WireGuard** vérifiées sur `atl-vpn-GRP04` (capture [P1-S3-01](../evidence/P1/P1-S3-01_instances-interfaces-wg_20261227_louki.png)) : WireGuard activé ; `atl-wg-mgmt` (`wg0`, port `51820`, tunnel `10.100.10.1/27`), `atl-wg-prod` (`wg1`, `51821`, `10.100.0.33/27`, peer `atl-dc-GRP04`), `atl-wg-dmz` (`wg2`, `51822`, `10.100.0.65/27`, peers `atl-db-GRP04` et `atl-web-GRP04`), `atl-wg-ext` / `WG_EXT` (`wg3`, `51823`, `10.100.0.161/27`, peer `atl-cli-GRP04`).
+- **Handshake des 4 peers** (capture [P1-S3-02](../evidence/P1/P1-S3-02_handshake-4-peers_20261227_louki.png)) : les 4 peers ont un handshake récent (5 à 106 s) via des endpoints Tailscale — `atl-dc-GRP04` (`100.79.226.79:51820`, 23.65 MB envoyés / 2.71 MB reçus), `atl-cli-GRP04` (`100.80.154.13:51823`, **1.82 GB envoyés / 138.04 MB reçus**), `atl-web-GRP04` (`100.66.160.42:55395`, 65.11 MB / 3.34 MB), `atl-db-GRP04` (`100.71.74.50:52465`, 23.91 MB / 468.01 KB). Les `AllowedIPs` (`10.100.0.162/32` pour `atl-cli`, `10.100.0.34/32` pour `atl-dc`) correspondent aux [Valeurs de référence](01-Architecture/Valeurs-de-reference.md) ; l'adresse Tailscale de l'OPNsense (`100.82.28.102`) n'est pas visible sur les captures.
+- **Tests de connectivité inter-postes** (capture [P1-S3-03](../evidence/P1/P1-S3-03_ping-inter-postes_20261227_louki.png)) : depuis `atl-admin-GRP04` : `ping -c 4 10.100.0.34` → 4/4 reçus, 0 % de perte (RTT moy. 33.755 ms) ; `ping -c 4 10.100.0.66` → 3/4 reçus, **25 % de perte** (RTT moy. 64.813 ms). Les tests `ping` vers `10.100.0.3` et `ping -S 10.100.0.161 10.100.0.162` ne figurent pas dans les captures archivées.
+- **Point restant** : capture **Wireshark** du trafic chiffré (`P1-S3-04`) **non réalisée** à ce stade — **à compléter**. `LO-02` reste donc **partiel** ; synthèse et limites dans [Preuves LO-02 — WireGuard](02-Playbook/Preuves-LO-02-WireGuard.md).
+
+### 2026-12-27 — Abdel-hamid Mahamat Louki
+
+#### Travaux réalisés
+
+* **LO-08 (Audit & durcissement Lynis — P2)** : **Validé ✅**
+  * `atl-siem-GRP04` (`10.100.0.3/27`, Ubuntu 24.04.5 LTS) : score Lynis **64 → 78** (objectif ≥ 75 atteint).
+  * `atl-admin-GRP04` (`10.100.0.4/27`, Debian 13 Trixie) : score Lynis **81** (263 tests effectués, objectif ≥ 75 atteint).
+  * Rapports exportés dans `systems/lynis/avant/` et `systems/lynis/apres/` (`*_20261227.txt`).
+* **LO-01c (Connectivité VMnet2 — P0-07-02)** : **Validé ✅**
+  * `atl-admin-GRP04` (`10.100.0.4/27`) : `ping -c 4 10.100.0.2` OK (0 % de perte, RTT moy. `0.800 ms`).
+  * `atl-siem-GRP04` (`10.100.0.3/27`) : voisinage ARP confirmé (`10.100.0.2` et `10.100.0.4` `REACHABLE` sur `ens33`).
+* **LO-03 (Destination NAT sur `WG_EXT` — P1 §8)** : **Configuré / En attente de test `P1-S2`**
+  * Règles créées sur OPNsense (`atl-vpn-GRP04`) :
+    * **F12 (HTTPS)** : `10.100.0.161:443` → `10.100.0.66:8443` (`atl-web`).
+    * **F13 (HTTP)** : `10.100.0.161:80` → `10.100.0.66:8080` (`atl-web`).
+  * Preuve `P1-08-01` archivée dans `evidence/P1/`.
+  * **Blocage** : tests `P1-S2` depuis `atl-cli` en attente de la liaison **Tailscale** par **Anouar**.
+* **LO-06 (Pare-feu local `nftables` — P1 §10.2)** : **Validé ✅**
+  * `nftables.service` activé au démarrage (`enabled`, `active`) sur `atl-siem-GRP04` et `atl-admin-GRP04`.
+  * Politique `drop` par défaut en `input`/`forward`, `accept` en `output`, loopback/established/ICMP/SSH autorisés.
+  * Configurations exportées dans `systems/hardening/atl-siem-GRP04/` et `systems/hardening/atl-admin-GRP04/`.
+  * Preuves `P1-S5-02` archivées dans `evidence/P1/`.
+
+#### Points en cours / Blocages
+
+* **LO-09 (Checklist de durcissement OPNsense — E-13)** : **Checklist renseignée — validation en attente**
+  * Le blocage HTTPS est levé : WebGUI en HTTPS sur le port 443. Selon la checklist du responsable, le certificat serveur est `atl-vpn.cert.pem` (SAN `DNS:atl-vpn-GRP04.grp04.atlaslog.local`, `IP:10.100.0.2`), émis par `AtlasLog Issuing CA GRP04`. La capture Administration montre HTTPS/443 et un certificat sélectionné libellé `atl-vpn-GRP04 WebGUI (CSR)` ; les détails d'émetteur, de SAN et le fichier `atl-vpn.cert.pem` restent à joindre.
+  * Checklist E-13 du 27/12/2026 renseignée par Abdel-hamid Mahamat Louki (7 contrôles cochés ; relecteur Anouar Mohamed). Captures archivées dans `evidence/P2/P2-E13_checklist-opnsense_20261227_*.png` et indexées dans `evidence/INDEX.md` ; synthèse et limites dans [Preuves LO-09 — OPNsense](02-Playbook/Preuves-LO-09-OPNsense.md).
+  * Confirmés par capture : compte nominatif `louki-abdelhamid` dans `admins`, SSH durci (interface MGMT, clé uniquement, root et mot de passe interdits, port 22), firmware 26.7.11p3 vérifié le 27/12 à 10:45 UTC, cible Syslog distante `10.100.0.3` active en TCP, export XML `config-atl-vpn-GRP04.grp04.atlaslog.local-20261227105357.xml`, blocage WAN par défaut F25.
+  * **Réserves avant clôture** : désactivation de `root` non démontrée (`root` toujours listé et session `root` visible sur les captures Administration) ; certificat serveur à détailler (nom, émetteur, SAN) ; règles `WG_EXT` `F22` et journalisation des règles non capturées (la capture fournie porte sur l'interface WAN : F18 UDP 51821-51824 et F25 ; F12/F13 figurent dans le NAT `P1-08-01`). `LO-09` reste à valider par Anouar.
+
+### 2026-12-27 — Louki — Session durcissement LO-08 (atl-siem-GRP04, atl-admin-GRP04)
+
+- Incident disque sur `atl-siem-GRP04` : partition racine `/` saturée à 100 % (28 Go, dont 21 Go dans `/var`), ce qui bloquait `ssh-copy-id`. Résolution : suppression des snapshots VMware, extension du disque virtuel de 30 Go à 45 Go, puis extension à chaud de la partition racine à 43 Go via `growpart /dev/sda 3`, `pvresize`, `lvextend -l +100%FREE` et `resize2fs` (~17 Go libres, ~60 % utilisés).
+- Configuration d'une clé SSH **Ed25519** protégée par passphrase sur `atl-admin-GRP04`, déployée vers `atl-siem-GRP04`, avec durcissement SSH/sudo (clé uniquement, root et mots de passe interdits, journalisation sudo) et bannière légale.
+- Redondance DNS : ajout d'`atl-dc-GRP04` (`10.100.0.34`) en DNS secondaire derrière OPNsense (`10.100.0.2`), avec le domaine de recherche `grp04.atlaslog.local`, sur `atl-siem-GRP04` via `01-zals.yaml` et sur `atl-admin-GRP04` via NetworkManager. Le conflit Netplan (`50-cloud-init.yaml` DHCP vs `01-zals.yaml` statique) a été résolu en désactivant le fichier DHCP.
+- Durcissement d'`atl-siem-GRP04` : score Lynis **64 → 78** ; `atl-admin-GRP04` : **65 → 81** après le ré-audit suivant l'initialisation d'**AIDE** (`aideinit`). Seuil ≥ 75 atteint sur les deux VM critiques : `LO-08` est validé.
+- Preuves importées : les quatre rapports texte sont dans `systems/lynis/avant/` et `systems/lynis/apres/` (`atl-siem-GRP04_20261227.txt` et `atl-admin-GRP04_20261227.txt`), et la capture après d'`atl-admin-GRP04` est ajoutée dans `evidence/P2/` avec mise à jour d'`evidence/INDEX.md`.
+- Documentation mise à jour : [Preuves LO-08 — durcissement](02-Playbook/Preuves-LO-08-durcissement.md), suivi dans [P2 — Systèmes d'exploitation](02-Playbook/P2-Systemes-socle.md), [Modèle de rapport d'audit](04-Rapport-audit/Modele-rapport-audit.md) et [Registre des écarts](99-Annexes/Registre-ecarts.md). Les captures Lynis conservent leur nom actuel, hors convention stricte `P2-S1-0x_<vm>_<AAAAMMJJ>_<prenom>.png`.
+
 ### 2026-12-21 — matériel du poste capturé et inventaire antérieur intégré
 
 - Capture matérielle fournie par Anouar, morgoth sous Fedora 43, i7-8650U, huit CPU logiques, VT-x, RAM 31 Gio et 83 Gio libres sur /home. Image conservée sans modification, inventaire hôte actualisé.
@@ -433,7 +491,6 @@
 - Ubuntu 24.04.3 LTS, OpenSSL 3.0.13 et 3,1 Go disponibles sur la partition racine visibles. Les mises à jour et le redémarrage ne sont pas confirmés par cette capture.
 - Préparation réalisée via SSH temporaire à la demande d'Anouar, écart à l'installation sans SSH du playbook. Retirer SSH et l'interface réseau avant la génération des clés de la CA.
 - Prochaine étape, nommer la VM active pour GRP04, terminer la préparation et documenter son isolement réseau.
-
 ## 2026-12-21 — Anouar — Préparation du client atl-cli-GRP04
 
 - Client accessible en SSH sur son réseau NAT de préparation, adresse relevée 192.168.122.99. Ubuntu 24.04.5 LTS et renommage en atl-cli-GRP04 confirmés dans les sorties transmises.

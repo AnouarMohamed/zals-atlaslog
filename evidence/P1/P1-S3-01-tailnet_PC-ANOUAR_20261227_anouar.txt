@@ -1,0 +1,13 @@
+2026-12-27T16:11:59Z
+AtlasLog GRP04. Access to this private system is restricted to authorized users.
+By continuing you consent to monitoring and audit logging. Unauthorized access is prohibited under the project security policy.
+atl-web-GRP04
+1.106.6
+active
+NeedsLogin
+AtlasLog GRP04. Access to this private system is restricted to authorized users.
+By continuing you consent to monitoring and audit logging. Unauthorized access is prohibited under the project security policy.
+atl-db-GRP04
+1.106.6
+active
+NeedsLogin

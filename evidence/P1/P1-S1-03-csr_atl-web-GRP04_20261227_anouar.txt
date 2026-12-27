@@ -1,0 +1,12 @@
+atl-web-GRP04
+2026-12-27T15:36:06Z
+CSR on service VM: /root/atl-web.csr.pem
+Private key metadata: /etc/nginx/tls/atl-web.key.pem mode=600 owner=root:root
++ openssl req -in /root/atl-web.csr.pem -noout -verify -subject
+Certificate request self-signature verify OK
+subject=O=Université Mundiapolis,OU=3ALI-SEC-2627,CN=atl-web-GRP04.grp04.atlaslog.local
++ openssl req -in /root/atl-web.csr.pem -noout -text | grep -A1 "Subject Alternative Name"
+                X509v3 Subject Alternative Name: 
+                    DNS:atl-web-GRP04.grp04.atlaslog.local, DNS:www.grp04.atlaslog.local
+CSR public key matches the service VM private key
+bf3b0e08f7c2a68040d335b465229330fe6d6b27bd375789ceb65f1d4c39d8f8  /root/atl-web.csr.pem

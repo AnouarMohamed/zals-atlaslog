@@ -1,0 +1,12 @@
+atl-db-GRP04
+2026-12-27T15:36:08Z
+CSR on service VM: /root/atl-db.csr.pem
+Private key metadata: /etc/postgresql/16/main/server.key mode=600 owner=root:root
++ openssl req -in /root/atl-db.csr.pem -noout -verify -subject
+subject=O=Université Mundiapolis,OU=3ALI-SEC-2627,CN=atl-db-GRP04.grp04.atlaslog.local
+Certificate request self-signature verify OK
++ openssl req -in /root/atl-db.csr.pem -noout -text | grep -A1 "Subject Alternative Name"
+                X509v3 Subject Alternative Name: 
+                    DNS:atl-db-GRP04.grp04.atlaslog.local, IP Address:10.100.0.67
+CSR public key matches the service VM private key
+c1d85806e248e0791a6a8054233e7876a0b33b45226ff6d1d24bf9367ae886ee  /root/atl-db.csr.pem

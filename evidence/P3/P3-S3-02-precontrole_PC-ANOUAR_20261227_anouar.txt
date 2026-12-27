@@ -1,0 +1,8 @@
+PC-ANOUAR (morgoth)
+2026-12-27T11:20:19Z
++ aws s3api list-objects-v2 --profile atlaslog --region eu-west-3 --bucket atlaslog-backup-grp04 --prefix restic/ --max-keys 1 --no-paginate --no-cli-pager --query KeyCount
+
+aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.
++ result=255
++ set +x
+S3 list exit status = 255

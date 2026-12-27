@@ -1,0 +1,31 @@
+Host: atl-db-GRP04
+2026-12-27T15:56:22Z
+active
+$ openssl s_client -starttls postgres -connect 10.100.0.67:5432 -verify_ip 10.100.0.67 -showcerts -verify_return_error -CAfile /usr/local/share/ca-certificates/atlaslog-root-GRP04.crt
+Verification: OK
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Verify return code: 0 (ok)
+Served certificate 1 matches working-tree PEM
+subject=O = Universit\C3\A9 Mundiapolis, OU = 3ALI-SEC-2627, CN = atl-db-GRP04.grp04.atlaslog.local
+sha256 Fingerprint=9C:56:9E:8C:8E:14:A1:13:4B:D9:17:E9:F0:39:E5:98:13:DB:B1:2F:9B:60:94:8C:15:6E:4F:21:C5:64:55:F7
+Served certificate 2 matches working-tree PEM
+subject=O = Universit\C3\A9 Mundiapolis, OU = 3ALI-SEC-2627, CN = AtlasLog Issuing CA GRP04
+sha256 Fingerprint=8F:4C:56:95:E0:A3:BD:E4:48:1E:00:D4:A8:C1:BD:32:DE:6B:A7:90:C7:5F:FE:7D:AC:23:52:52:C6:42:3E:A0
++ runuser -u postgres -- psql -X -d atlasapp -c 'SHOW ssl; SHOW listen_addresses;' -c 'SELECT count(*) AS customers FROM customer;'
+ ssl 
+-----
+ on
+(1 row)
+
+ listen_addresses 
+------------------
+ 10.100.0.67
+(1 row)
+
+ customers 
+-----------
+       200
+(1 row)
+
++ rm -rf /tmp/tmp.OrufYim5PR
+check_exit=0

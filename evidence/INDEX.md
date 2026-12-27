@@ -4,12 +4,34 @@ Chaque preuve est ajoutée ici avec sa capture ou sa sortie texte. Le relecteur 
 
 Les captures PNG constituent les preuves visuelles. Les rapports JSON et journaux TXT sont des compléments techniques, ils ne remplacent pas une capture exigée par le playbook. Les relevés initiaux ou en erreur sont conservés comme historique et ne décrivent pas nécessairement l'état final.
 
+## Validation du parcours et de la PKI — 27 décembre 2026
+
+| Exigence | Preuve | Résultat |
+|---|---|---|
+| P1-S1-03 | [Signature WebGUI](../evidence/P1/P1-S1-03-vpn_atl-ica-GRP04_20261227_anouar.png), [signature nginx et PostgreSQL](../evidence/P1/P1-S1-03-services_atl-ica-GRP04_20261227_anouar.png) | Certificats émis et vérifiés. Séries 2001, 2002 et 2003. Certificat présenté par le WebGUI à capturer côté Louki. |
+| P1-S1-02 | [Lecture de la sauvegarde émettrice](../evidence/P1/P1-S1-02-backup_services_atl-ica-GRP04_20261227_anouar.png) | Déchiffrement et lecture de l'index, du numéro de série et des deux certificats de service. Empreinte SHA-256 consignée et support démonté. |
+| P1-S3-01 | [Client après redémarrage](../evidence/P1/P1-S3-01-wg_ext_postboot_atl-cli-GRP04_20261227_anouar.png), [handshakes DMZ](../evidence/P1/P1-S3-01-dmz_retest_PC-ANOUAR_20261227_anouar.png) | WG_EXT actif, 4 réponses sur 4 du hub. WG_DMZ actif sur web et db avec handshakes récents. Les pings DMZ vers la passerelle restent sans réponse dans ce relevé. |
+| P1-S2-02 | [Publication avant déploiement](../evidence/P1/P1-S2-02-publication_bloquee_atl-cli-GRP04_20261227_anouar.png), [route NAT constatée](../evidence/P1/P1-S2-02-retour_nat_atl-web-GRP04_20261227_anouar.png), [publication corrigée](../evidence/P1/P1-S2-02-publication_pass_PC-ANOUAR_20261227_anouar.png) | Les requêtes arrivent sur 8080 et 8443. Après correction de la route de retour du serveur web, HTTP 301 et HTTPS 200 avec validation du certificat réussie depuis atl-cli. |
+| P1-S2-02 / P3-S2-01 | [Route enregistrée](../evidence/P1/P1-S2-02-route_retour_atl-web-GRP04_20261227_anouar.png), [contrôles après redémarrage](../evidence/P1/P1-S2-02-postboot_atl-web-GRP04_20261227_anouar.png) | Route de retour via wg0, HTTP 301, HTTPS 200. PostgreSQL verify-full fonctionne depuis atl-web et retourne TLS 1.3 et 200 clients. |
+| P3-S2-02 | [Parcours authentifié en HTTPS](../evidence/P3/P3-S2-02-parcours_atl-cli-GRP04_20261227_anouar.png) | 401 avant connexion, 200 et 50 lignes affichées après connexion, puis 401 après déconnexion. |
+| P1-S3-01 | [Premier succès WireGuard](../evidence/P1/P1-S3-01-wg_ext_partiel_atl-cli-GRP04_20261227_anouar.png) | Handshake WG_EXT et transferts confirmés à ce stade. Ping en échec avant le contrôle final. |
+
+### Preuves encore attendues
+
+- P1-S1-05. Révocation du certificat de test déjà capturée. Vérification CRL du certificat web réussie sur les PEM exportés. Capture des deux résultats ensemble attendue.
+- P1-S2-01 à 04. Capture du navigateur avec chaîne, essais TLS 1.0 à 1.3 via la publication, rapport testssl et relevé des ports internes filtrés depuis EXT. Les résultats TLS locaux et la publication HTTPS validée couvrent déjà une partie de P1-S2-02.
+- P1-S3-02 à 04 et P1-S5. Captures d'atl-admin, de trafic WireGuard chiffré et de la vue complète du hub. Matrice de flux, refus journalisés et contrôle du verrouillage de sortie à compléter.
+- P2-S2 à P2-S4. Accès SSH de gestion depuis atl-admin et preuves finales des services et de sudo pour web et db. Les audits Lynis avant et après existent.
+- P3-S1-03 et P3-S3. Invite de déchiffrement au démarrage du serveur db à capturer. Restauration S3 reportée.
+- P6-S2-01. Groupe d'administration vide au relevé. Le test SSH restreint attend la source publique approuvée. Confirmation de la remise du secret de sauvegarde par le coffre en attente.
+- P1-S1-04. Les arborescences sont capturées. La lecture de la sauvegarde racine v2 figure dans le relevé TXT, avec capture distincte de l'empreinte.
+
 Captures encore à collecter pour le travail d'Anouar en cours, sans considérer les rapports comme substituts :
 
 - P6-S2-01, résumé CLI, vues de console et résultat du filtre SSH/RDP présents. SSH restreint du groupe administration en attente de l'IP publique du hub, sans ouverture en attendant.
 - P6-S2-02, détails des deux sous-réseaux, routes et endpoint S3 Gateway Available capturés. Relecture Louki en attente.
 - P6-S1-01, les quatre get CloudShell et les vues de console sont capturés. Relecture Zakaria en attente.
-- P1-S1-03 et complément positif P1-S1-05, véritable certificat web attendu de l'équipe. Le certificat révoqué de test est déjà illustré.
+- P1-S1-05, complément visuel attendu pour la vérification CRL du certificat web. Voir les résultats du 27 décembre ci-dessus.
 - P1-S1-04, arborescences racine et émettrice capturées. La lecture du backup racine v2 existe en TXT avec une capture séparée de son empreinte, pas en capture de déchiffrement v2.
 
 P6-S3, trail en console et commandes de configuration, alerte EventBridge/SNS avec email reçu et événement CloudTrail corrélé illustrés. Chiffrement et versioning du bucket de logs capturés, protections publiques et politique relues dans les sorties transmises, ownership confirmé par Anouar. Relecture Louki en attente.

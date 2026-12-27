@@ -38,3 +38,12 @@ tags: [zals, ecarts, validation]
 7. Dates exactes des jalons, de la soutenance et du dépôt de l'archive `atlas-groupe-<nn>`.
 8. Le réseau de l'université laisse-t-il sortir l'UDP 51821-51824 (WireGuard) le jour de la soutenance ?
 9. Faut-il donner un accès au dépôt GitHub privé (quel compte) ?
+
+## 3. Incidents techniques et résolutions
+
+| ID | Date | Machine | Incident | Résolution | Statut |
+|---|---|---|---|---|---|
+| INC-01 | 2026-12-27 | `atl-siem-GRP04` (`10.100.0.3`) | Saturation disque à **100 %** sur `/` (`/dev/mapper/ubuntu--vg-ubuntu--lv`, 28 Go), dont **21 Go** dans `/var` ; `ssh-copy-id` échouait faute d'espace. | Suppression des snapshots VMware, agrandissement du disque virtuel de 30 Go à 45 Go, puis extension à chaud : `growpart /dev/sda 3` → `pvresize` → `lvextend -l +100%FREE` → `resize2fs`. Partition racine portée à **43 Go** (~17 Go libres, ~60 % utilisés). | Résolu |
+| INC-02 | 2026-12-27 | `atl-siem-GRP04` (`10.100.0.3`) | Conflit Netplan entre `50-cloud-init.yaml` (DHCP) et `01-zals.yaml` (statique), empêchant l'application fiable de la configuration réseau. | Désactivation du fichier DHCP (`/etc/netplan/50-cloud-init.yaml.bak`) pour ne conserver que la configuration statique `01-zals.yaml`, appliquée avec `netplan try` ; ajout de `atl-dc-GRP04` (`10.100.0.34`) en DNS secondaire. | Résolu |
+
+Ces incidents sont documentés dans [Preuves LO-08 — durcissement](../02-Playbook/Preuves-LO-08-durcissement.md). Ils ne constituent pas des écarts au cahier des charges mais des incidents d'exploitation résolus pendant le durcissement.

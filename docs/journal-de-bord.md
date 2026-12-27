@@ -1,5 +1,14 @@
 # Journal de bord
 
+### 2026-12-27 — Louki — Session durcissement LO-08 (atl-siem-GRP04, atl-admin-GRP04)
+
+- Incident disque sur `atl-siem-GRP04` : partition racine `/` saturée à 100 % (28 Go, dont 21 Go dans `/var`), ce qui bloquait `ssh-copy-id`. Résolution : suppression des snapshots VMware, extension du disque virtuel de 30 Go à 45 Go, puis extension à chaud de la partition racine à 43 Go via `growpart /dev/sda 3`, `pvresize`, `lvextend -l +100%FREE` et `resize2fs` (~17 Go libres, ~60 % utilisés).
+- Configuration d'une clé SSH **Ed25519** protégée par passphrase sur `atl-admin-GRP04`, déployée vers `atl-siem-GRP04`, avec durcissement SSH/sudo (clé uniquement, root et mots de passe interdits, journalisation sudo) et bannière légale.
+- Redondance DNS : ajout d'`atl-dc-GRP04` (`10.100.0.34`) en DNS secondaire derrière OPNsense (`10.100.0.2`), avec le domaine de recherche `grp04.atlaslog.local`, sur `atl-siem-GRP04` via `01-zals.yaml` et sur `atl-admin-GRP04` via NetworkManager. Le conflit Netplan (`50-cloud-init.yaml` DHCP vs `01-zals.yaml` statique) a été résolu en désactivant le fichier DHCP.
+- Durcissement d'`atl-siem-GRP04` : score Lynis **64 → 78**, seuil ≥ 75 atteint. `atl-admin-GRP04` passe de 65 à 73 (score déclaré, capture après à produire) et l'initialisation de la base **AIDE** (`aideinit`) est toujours en cours ; `LO-08` reste donc ouvert pour cette VM.
+- Documentation mise à jour : [Preuves LO-08 — durcissement](02-Playbook/Preuves-LO-08-durcissement.md), suivi dans [P2 — Systèmes d'exploitation](02-Playbook/P2-Systemes-socle.md), [Modèle de rapport d'audit](04-Rapport-audit/Modele-rapport-audit.md) et [Registre des écarts](99-Annexes/Registre-ecarts.md).
+- Les rapports texte restent sur les VM (`~/lynis-*.txt`) et ne sont pas encore importés dans `systems/lynis/`. Les captures Lynis conservent leur nom actuel, hors convention stricte `P2-S1-0x_<vm>_<AAAAMMJJ>_<prenom>.png`.
+
 ### 2026-12-21 — matériel du poste capturé et inventaire antérieur intégré
 
 - Capture matérielle fournie par Anouar, morgoth sous Fedora 43, i7-8650U, huit CPU logiques, VT-x, RAM 31 Gio et 83 Gio libres sur /home. Image conservée sans modification, inventaire hôte actualisé.
@@ -433,13 +442,6 @@
 - Ubuntu 24.04.3 LTS, OpenSSL 3.0.13 et 3,1 Go disponibles sur la partition racine visibles. Les mises à jour et le redémarrage ne sont pas confirmés par cette capture.
 - Préparation réalisée via SSH temporaire à la demande d'Anouar, écart à l'installation sans SSH du playbook. Retirer SSH et l'interface réseau avant la génération des clés de la CA.
 - Prochaine étape, nommer la VM active pour GRP04, terminer la préparation et documenter son isolement réseau.
-<<<<<<< HEAD
-## 2026-12-21 — Louki (`GRP04`) — Tâche LO-01c (`atl-siem-GRP04` et `atl-admin-GRP04` sur `VMnet2`)
-- Installation et raccordement de `atl-siem-GRP04` (`10.100.0.3/27`) et `atl-admin-GRP04` (`10.100.0.4/27`) sur `VMnet2` (passerelle OPNsense `10.100.0.2`).
-- Validation de la connectivité LAN : `ping -c 4 10.100.0.2` réussi (0 % perte) depuis les deux VM.
-- Preuve ajoutée : `P0-07-02` (`evidence/P0/P0-07-02_atl-siem-admin-GRP04_20261221_louki.png`).
-=======
-
 ## 2026-12-21 — Anouar — Préparation du client atl-cli-GRP04
 
 - Client accessible en SSH sur son réseau NAT de préparation, adresse relevée 192.168.122.99. Ubuntu 24.04.5 LTS et renommage en atl-cli-GRP04 confirmés dans les sorties transmises.

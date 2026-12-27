@@ -411,6 +411,17 @@ Les suggestions volontairement non traitées sont listées avec leur justificati
 > [!success] 💾 COMMIT
 > **Branche :** `feat/<prenom>/p2-s1-hardening-<vm>` · **Fichiers :** `systems/hardening/ubuntu-baseline.sh`, `systems/lynis/apres/<vm>.txt`, `systems/lynis/remediations-<vm>.md`, `systems/services/<vm>.md`, preuves · **Message :** `feat(p2-s1): durcissement <vm>, lynis XX -> YY`
 
+### Suivi d'avancement LO-08 — seuil Lynis ≥ 75
+
+| VM | Score avant | Score après | Seuil ≥ 75 | Statut LO-08 | Preuves |
+|---|---|---|---|---|---|
+| `atl-siem-GRP04` | 64 | **78** | ✅ | Validé (+14 pts) | [capture avant](../../evidence/P2/P2-lynis-avant-atl-siem-GRP04_louki.png), [capture après](../../evidence/P2/P2-lynis-apres-atl-siem-GRP04_louki.png) |
+| `atl-admin-GRP04` | 65 | 73 *(déclaré)* | ⏳ | En attente du ré-audit après AIDE | [capture avant](../../evidence/P2/P2-lynis-avant-atl-admin-GRP04_louki.png) ; capture après à importer |
+
+Le score après d'`atl-admin-GRP04` (73) est déclaré ; sa capture et son rapport texte restent à importer. `aideinit` est en cours sur cette VM. Les autres VM Linux seront renseignées par leurs responsables.
+
+**`LO-08` reste ouvert** tant que les deux VM critiques n'ont pas un score après ≥ 75 démontré par une capture. Synthèse complète des mesures CIS / Zero Trust et des remédiations : [Preuves LO-08 — durcissement](Preuves-LO-08-durcissement.md).
+
 ---
 
 ## Durcissement d'OPNsense (écart E-13 : à la place de Lynis)

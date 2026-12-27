@@ -52,7 +52,7 @@ Infrastructure sans segmentation ni chiffrement entre sites (situation de dépar
 | P1-S2 HTTPS seul | nginx TLS 1.2+, 301, NAT 443→8443 | `P1-S2-01` à `-04` | |
 | P1-S3 WireGuard | 4 instances, 4 peers, pings inter-postes ; Wireshark à compléter | `P1-S3-01` à `-03` (capture Wireshark `P1-S3-04` manquante) | Partiel |
 | P1-S4 Suricata | 6 règles, 6 alertes | `P1-S4-01` à `-07` | |
-| P1-S5 Matrice | OPNsense + nftables + Windows, tests | `P1-S5-01` à `-04` | |
+| P1-S5 Matrice | OPNsense + nftables + Windows, tests ; alias OPNsense et refus F22 journalisés vers `10.100.0.66` ; règles par interface, export et `flows.sh` à compléter | `P1-S5-01`, `-03` (règles par interface et sortie `flows.sh` manquantes) ; `P1-S5-02` partiel (siem, admin) | Partiel |
 | P1-C1 SIEM | Wazuh, corrélation 100200 | `P1-C1-01` à `-03` | |
 | P1-C2 Zero Trust | 3 politiques | dossier §27 | |
 | P1-B1 | OCSP stapling, rotation WG | `P1-B1-*` | |

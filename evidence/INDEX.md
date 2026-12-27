@@ -62,6 +62,7 @@ Les 17 PR de Zakaria sont cartographiées dans la [revue](../docs/04-Rapport-aud
 | P1-S1-02 (sauvegarde racine v2) | [Lecture de l'archive et empreinte](../evidence/P1/P1-S1-02-backup_readback_atl-rca-GRP04_20261227_anouar.png) | Déchiffrement et lecture de la sauvegarde racine v2 sur atl-rca-GRP04. L'empreinte SHA-256 correspond au manifeste. |
 | P3-S3-02 (initialisation du dépôt S3) | [Console atl-db](P3/P3-S3-02-restic-init_atl-db-GRP04_20261227_anouar.png) | Dépôt Restic initialisé dans `s3://atlaslog-backup-grp04/restic`. À cet instant, aucun snapshot n’avait encore été créé. La capture ne montre pas les valeurs des secrets. |
 | P3-S3-01/02 (snapshot S3 et contrôle Restic) | [Contrôle du dépôt et snapshot](P3/P3-S3-01-restic-backup-check_atl-db-GRP04_20261227_anouar.png) | Snapshot `7010cc25` créé pour `/var/lib/postgresql/dumps` sur `atl-db-GRP04`. `restic check` vérifie le snapshot et ses blobs sans erreur. Restauration isolée et comparaison des données restent à faire. |
+| P3-S3-03 (intégrité du dump restauré) | [Comparaison SHA-256](P3/P3-S3-03-restic-restore-sha256_atl-db-GRP04_20261227_anouar.png) | Dump restauré depuis `7010cc25` dans un répertoire séparé. Son SHA-256 correspond au fichier source. Import dans une base test et comparaison des données restent à faire. |
 
 Dernier retest disponible : à 18:26 UTC, le client n’a pas obtenu de réponse HTTP/HTTPS via WG_EXT et la capture sur atl-web n’a vu aucun paquet. Le contrôle précédent à 17:06 UTC avait réussi (HTTP 301, HTTPS 200). Le test direct vers 10.100.0.66 à 18:23 UTC a filtré 22, 5000, 8080 et 8443. Ces résultats décrivent des essais faits après des changements de règles et ne remplacent pas les captures de réussite historiques.
 
@@ -70,7 +71,7 @@ Dernier retest disponible : à 18:26 UTC, le client n’a pas obtenu de réponse
 - P1-S2-01 et P1-S2-04. Capture du navigateur avec chaîne. Retest des ports après correction de F22. À 17 h 39 UTC, le chemin WG_EXT filtrait 22, 5000 et 8080, tandis que le port direct 8443 répondait.
 - P1-S3-02 à 04 et P1-S5. Captures d'atl-admin, de trafic WireGuard chiffré et de la vue complète du hub. Matrice de flux, refus journalisés et contrôle du verrouillage de sortie à compléter.
 - P2-S2 à P2-S4. Accès SSH de gestion depuis atl-admin et preuves finales des services et de sudo pour web et db. Les audits Lynis avant et après existent.
-- P3-S1-03 et P3-S3. Invite de déchiffrement au démarrage du serveur db à capturer. Snapshot S3 `7010cc25` créé et vérifié ; copie locale sur support distinct et restauration isolée avec comparaison restent à faire.
+- P3-S1-03 et P3-S3. Invite de déchiffrement au démarrage du serveur db à capturer. Snapshot S3 `7010cc25` créé et vérifié ; fichier restauré avec SHA-256 identique. Copie locale sur support distinct et comparaison des données dans la base restaurée restent à faire.
 - P6-S2-01. Groupe d'administration vide au relevé. Le test SSH restreint attend la source publique approuvée. Confirmation de la remise du secret de sauvegarde par le coffre en attente.
 
 Captures encore à collecter pour le travail d'Anouar en cours, sans considérer les rapports comme substituts :

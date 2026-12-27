@@ -18,7 +18,7 @@ tags: [zals, rapport, audit, modele]
 | Partie | Socle | Challenges | Bonus | Indicateur principal avant → après |
 |---|---|---|---|---|
 | 1 Réseau et périmètre | ☐ complet | _/2 | _/1 | flux non maîtrisés : X → 0 ; règles IDS : 0 → 6 |
-| 2 Systèmes | ☐ | _/2 | _/1 | Lynis (LO-08) : atl-siem 64 → 78 ✅ ; atl-admin 65 → 73 ⏳ (ré-audit après AIDE) |
+| 2 Systèmes | ☐ | _/2 | _/1 | Lynis (LO-08) : atl-siem 64 → 78 ✅ ; atl-admin 65 → 81 ✅ |
 | 3 Donnée | ☐ | _/2 | _/1 | données en clair au repos : oui → non |
 | 4 Virtualisation | ☐ | _/1 | _/1 | — |
 | 5 Identité | ☐ | _/3 | _/1 | PingCastle : XX → YY |
@@ -76,21 +76,21 @@ Infrastructure sans segmentation ni chiffrement entre sites (situation de dépar
 | atl-web | | | | `P2-S1-01/02` |
 | atl-db | | | | |
 | atl-siem-GRP04 | 64 | **78** | Mesures CIS / Zero Trust (SSH, sudo, auditd, fail2ban, noyau, DNS) | `P2-lynis-avant/après-atl-siem-GRP04_louki.png` ; [synthèse LO-08](../02-Playbook/Preuves-LO-08-durcissement.md) |
-| atl-admin-GRP04 | 65 | 73* | Mesures CIS / Zero Trust + AIDE (en cours) | `P2-lynis-avant-atl-admin-GRP04_louki.png` ; capture après à importer |
+| atl-admin-GRP04 | 65 | **81** | Mesures CIS / Zero Trust + AIDE | `P2-lynis-avant/après-atl-admin-GRP04_louki.png` ; [synthèse LO-08](../02-Playbook/Preuves-LO-08-durcissement.md) |
 | atl-cli | | | | |
 | atl-rca | | | | |
 | atl-ica | | | | |
 
-\* Score après déclaré pour `atl-admin-GRP04` ; ré-audit final en attente de la fin d'`aideinit` et de l'import des rapports texte (`~/lynis-*.txt`). Les scores des autres VM restent à renseigner par leurs responsables.
+Les rapports texte correspondants sont importés dans `systems/lynis/avant/` et `systems/lynis/apres/` (`atl-siem-GRP04_20261227.txt`, `atl-admin-GRP04_20261227.txt`). Les scores des autres VM restent à renseigner par leurs responsables.
 
 #### 3.1.1 Suivi LO-08 — seuil Lynis ≥ 75
 
 | VM critique | Score après | Seuil ≥ 75 | Statut |
 |---|---|---|---|
 | `atl-siem-GRP04` | 78 | ✅ | Validé |
-| `atl-admin-GRP04` | 73 *(déclaré)* | ⏳ | En attente du ré-audit après AIDE |
+| `atl-admin-GRP04` | 81 | ✅ | Validé (ré-audit après AIDE) |
 
-**Statut `LO-08` : ouvert.** Le durcissement d'`atl-siem-GRP04` est validé (64 → 78). `atl-admin-GRP04` (65 avant, 73 après déclaré) doit encore produire sa capture après ≥ 75. Détail des remédiations et incidents (saturation disque, conflit Netplan) : [Preuves LO-08 — durcissement](../02-Playbook/Preuves-LO-08-durcissement.md) et [Registre des écarts — incidents](../99-Annexes/Registre-ecarts.md#3-incidents-techniques-et-résolutions).
+**Statut `LO-08` : validé** pour les deux VM critiques : `atl-siem-GRP04` (64 → 78) et `atl-admin-GRP04` (65 → 81), captures et rapports texte à l'appui. Détail des remédiations et incidents (saturation disque, conflit Netplan) : [Preuves LO-08 — durcissement](../02-Playbook/Preuves-LO-08-durcissement.md) et [Registre des écarts — incidents](../99-Annexes/Registre-ecarts.md#3-incidents-techniques-et-résolutions).
 
 ### 3.2 Remédiations (extrait par VM, détail en annexe)
 ### 3.3 SSH, services, sudo

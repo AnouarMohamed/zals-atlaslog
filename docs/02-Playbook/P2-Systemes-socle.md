@@ -415,12 +415,10 @@ Les suggestions volontairement non traitées sont listées avec leur justificati
 
 | VM | Score avant | Score après | Seuil ≥ 75 | Statut LO-08 | Preuves |
 |---|---|---|---|---|---|
-| `atl-siem-GRP04` | 64 | **78** | ✅ | Validé (+14 pts) | [capture avant](../../evidence/P2/P2-lynis-avant-atl-siem-GRP04_louki.png), [capture après](../../evidence/P2/P2-lynis-apres-atl-siem-GRP04_louki.png) |
-| `atl-admin-GRP04` | 65 | 73 *(déclaré)* | ⏳ | En attente du ré-audit après AIDE | [capture avant](../../evidence/P2/P2-lynis-avant-atl-admin-GRP04_louki.png) ; capture après à importer |
+| `atl-siem-GRP04` | 64 | **78** | ✅ | Validé (+14 pts) | [capture avant](../../evidence/P2/P2-lynis-avant-atl-siem-GRP04_louki.png), [capture après](../../evidence/P2/P2-lynis-apres-atl-siem-GRP04_louki.png), [rapports avant](../../systems/lynis/avant/atl-siem-GRP04_20261227.txt) / [après](../../systems/lynis/apres/atl-siem-GRP04_20261227.txt) |
+| `atl-admin-GRP04` | 65 | **81** | ✅ | Validé (+16 pts, ré-audit après AIDE) | [capture avant](../../evidence/P2/P2-lynis-avant-atl-admin-GRP04_louki.png), [capture après](../../evidence/P2/P2-lynis-apres-atl-admin-GRP04_louki.png), [rapports avant](../../systems/lynis/avant/atl-admin-GRP04_20261227.txt) / [après](../../systems/lynis/apres/atl-admin-GRP04_20261227.txt) |
 
-Le score après d'`atl-admin-GRP04` (73) est déclaré ; sa capture et son rapport texte restent à importer. `aideinit` est en cours sur cette VM. Les autres VM Linux seront renseignées par leurs responsables.
-
-**`LO-08` reste ouvert** tant que les deux VM critiques n'ont pas un score après ≥ 75 démontré par une capture. Synthèse complète des mesures CIS / Zero Trust et des remédiations : [Preuves LO-08 — durcissement](Preuves-LO-08-durcissement.md).
+Les deux VM critiques dépassent le seuil **≥ 75** avec capture et rapport texte à l'appui : **`LO-08` est validé**. Les autres VM Linux restent à renseigner par leurs responsables dans le cadre de P2. Synthèse complète des mesures CIS / Zero Trust et des remédiations : [Preuves LO-08 — durcissement](Preuves-LO-08-durcissement.md).
 
 ---
 

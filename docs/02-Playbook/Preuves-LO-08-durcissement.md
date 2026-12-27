@@ -8,10 +8,10 @@ Atteindre un **Hardening index Lynis ≥ 75** sur les deux VM Linux critiques (`
 
 | Machine | OS | IP | Score avant | Score après | Statut `LO-08` (≥ 75) |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **`atl-siem-GRP04`** | Ubuntu 24.04.5 LTS | `10.100.0.3/27` | `64` ([capture](../../evidence/P2/P2-lynis-avant-atl-siem-GRP04_louki.png)) | **`78`** ([capture](../../evidence/P2/P2-lynis-apres-atl-siem-GRP04_louki.png)) | Validé ✅ (+14 pts) |
-| **`atl-admin-GRP04`** | Debian 13 (Trixie) | `10.100.0.4` | `65` ([capture](../../evidence/P2/P2-lynis-avant-atl-admin-GRP04_louki.png)) | `73` *(déclaré, en cours de ré-audit après AIDE)* | En attente du ré-audit final |
+| **`atl-siem-GRP04`** | Ubuntu 24.04.5 LTS | `10.100.0.3/27` | `64` ([capture](../../evidence/P2/P2-lynis-avant-atl-siem-GRP04_louki.png), [rapport](../../systems/lynis/avant/atl-siem-GRP04_20261227.txt)) | **`78`** ([capture](../../evidence/P2/P2-lynis-apres-atl-siem-GRP04_louki.png), [rapport](../../systems/lynis/apres/atl-siem-GRP04_20261227.txt)) | Validé ✅ (+14 pts) |
+| **`atl-admin-GRP04`** | Debian 13 (Trixie) | `10.100.0.4` | `65` ([capture](../../evidence/P2/P2-lynis-avant-atl-admin-GRP04_louki.png), [rapport](../../systems/lynis/avant/atl-admin-GRP04_20261227.txt)) | **`81`** ([capture](../../evidence/P2/P2-lynis-apres-atl-admin-GRP04_louki.png), [rapport](../../systems/lynis/apres/atl-admin-GRP04_20261227.txt)) | Validé ✅ (+16 pts) |
 
-La capture « avant » d'`atl-admin-GRP04` indique un score initial de `65` (Lynis 3.1.4, 262 tests), et non une valeur non renseignée. Le score après de `73` est déclaré mais sa capture et son rapport texte restent à importer. En conséquence, `LO-08` n'est **pas encore clôturé** : seule la VM `atl-siem-GRP04` satisfait le seuil à ce stade.
+Le ré-audit final d'`atl-admin-GRP04` après AIDE élève le score de `65` à `81` (Lynis 3.1.4, 263 tests). Les deux VM critiques dépassent donc le seuil **≥ 75** et `LO-08` est **validé** pour `atl-siem-GRP04` et `atl-admin-GRP04`.
 
 ## Mesures techniques appliquées
 
@@ -42,7 +42,7 @@ La capture « avant » d'`atl-admin-GRP04` indique un score initial de `65` (Lyn
 - **Protection active** : activation de **`fail2ban`** (avec `jail.local`), installation de `libpam-tmpdir` et `needrestart`.
 - **Noyau (`sysctl`)** : configuration dans `/etc/sysctl.d/99-atlaslog-hardening.conf` (`kptr_restrict=2`, `dmesg_restrict=1`, `unprivileged_bpf_disabled=1`, `suid_dumpable=0`, `yama.ptrace_scope=1`, `bpf_jit_harden=2`, `tcp_syncookies=1`, désactivation des redirections/source routing ICMPv4/IPv6, `log_martians=1`).
 - **Surface d'attaque** : blocage des protocoles inutilisés (`dccp`, `sctp`, `rds`, `tipc`) et des pilotes de stockage amovible (`usb-storage`, `firewire-ohci`, `thunderbolt`) dans `/etc/modprobe.d/`.
-- **Intégrité des fichiers (`atl-admin-GRP04`)** : installation d'**AIDE** (`aideinit` en cours d'initialisation de la base de référence `/var/lib/aide/aide.db.new`).
+- **Intégrité des fichiers (`atl-admin-GRP04`)** : installation d'**AIDE** (`aideinit` pour la base de référence `/var/lib/aide/aide.db.new`).
 
 ## Preuves archivées
 
@@ -53,11 +53,13 @@ La capture « avant » d'`atl-admin-GRP04` indique un score initial de `65` (Lyn
 | Lynis avant `atl-siem-GRP04` | [P2-lynis-avant-atl-siem-GRP04_louki.png](../../evidence/P2/P2-lynis-avant-atl-siem-GRP04_louki.png) | Hardening index **64**, Lynis 3.0.9, 255 tests, invite `atl-siem-GRP04`. |
 | Lynis après `atl-siem-GRP04` | [P2-lynis-apres-atl-siem-GRP04_louki.png](../../evidence/P2/P2-lynis-apres-atl-siem-GRP04_louki.png) | Hardening index **78**, comparaison avant/après 64 → 78 visible, invite `atl-siem-GRP04`. |
 | Lynis avant `atl-admin-GRP04` | [P2-lynis-avant-atl-admin-GRP04_louki.png](../../evidence/P2/P2-lynis-avant-atl-admin-GRP04_louki.png) | Hardening index **65**, Lynis 3.1.4, 262 tests, invite `atl-admin-GRP04`. |
+| Lynis après `atl-admin-GRP04` | [P2-lynis-apres-atl-admin-GRP04_louki.png](../../evidence/P2/P2-lynis-apres-atl-admin-GRP04_louki.png) | Hardening index **81**, comparaison avant/après 65 → 81 visible (263 tests), invite `atl-admin-GRP04`. |
 
-### Sorties texte (sur les VM, à importer dans le dépôt)
+### Sorties texte importées dans le dépôt
 
-- `~/lynis-avant-atl-siem-GRP04.txt` (score : **64**)
-- `~/lynis-apres-atl-siem-GRP04.txt` (score : **78**)
-- `~/lynis-avant-atl-admin-GRP04.txt` / `~/lynis-apres-atl-admin-GRP04.txt` *(à mettre à jour dès la fin de `aideinit`)*
+- `systems/lynis/avant/atl-siem-GRP04_20261227.txt` (score : **64**) — [rapport](../../systems/lynis/avant/atl-siem-GRP04_20261227.txt)
+- `systems/lynis/apres/atl-siem-GRP04_20261227.txt` (score : **78**) — [rapport](../../systems/lynis/apres/atl-siem-GRP04_20261227.txt)
+- `systems/lynis/avant/atl-admin-GRP04_20261227.txt` (score : **65**) — [rapport](../../systems/lynis/avant/atl-admin-GRP04_20261227.txt)
+- `systems/lynis/apres/atl-admin-GRP04_20261227.txt` (score : **81**) — [rapport](../../systems/lynis/apres/atl-admin-GRP04_20261227.txt)
 
-Les rapports texte ne sont pas encore copiés dans `systems/lynis/avant/` et `systems/lynis/apres/`. La capture « après » d'`atl-admin-GRP04` et le rapport texte correspondant restent à produire et à indexer avant de déclarer `LO-08` clôturé. Les captures Lynis conservent leur nom actuel dans `evidence/P2/` et n'utilisent pas encore le nommage strict `P2-S1-0x_<vm>_<AAAAMMJJ>_<prenom>.png` du playbook.
+Les quatre rapports texte sont indexés dans `systems/lynis/` et repris dans `evidence/INDEX.md`. Les captures Lynis conservent leur nom actuel dans `evidence/P2/` et n'utilisent pas encore le nommage strict `P2-S1-0x_<vm>_<AAAAMMJJ>_<prenom>.png` du playbook.

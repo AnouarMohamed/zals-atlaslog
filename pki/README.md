@@ -27,10 +27,16 @@ openssl verify -CAfile pki/public/root.cert.pem -crl_check -CRLfile pki/crl/root
 
 Renouveler les CRL avant leurs échéances. La distribution de confiance et les certificats de serveurs relèvent de la suite AN-02.
 
-## Sauvegardes initiales
+## Certificat du WebGUI VPN
 
-La révocation du certificat de test a été démontrée dans la VM puis reproduite sur les fichiers exportés dans le dépôt. La CRL versionnée contient désormais cette révocation. Le [rapport de révocation](../evidence/P1/P1-S1-05-export_atl-ica-GRP04_20261220_anouar.txt) consigne le rejet attendu avec error 23 et la validité du certificat émettrice. La sauvegarde émettrice initiale précède ce test et devra être actualisée après les opérations restantes. Le contrôle positif du vrai certificat web reste à effectuer.
+L'émettrice a signé le [certificat public WebGUI](issued/atl-vpn.cert.pem) le 27 décembre 2026, numéro de série `2001`. Sur `morgoth`, la clé publique correspond à la CSR et la chaîne est valide pour l'usage TLS serveur, le nom `atl-vpn-GRP04.grp04.atlaslog.local` et l'adresse `10.100.0.2`. La [capture de signature](../evidence/P1/P1-S1-03-vpn_atl-ica-GRP04_20261227_anouar.png) couvre le volet VPN de P1-S1-03. L'installation sur le WebGUI et la vérification du certificat servi restent à confirmer. Le certificat web et celui de PostgreSQL sont en attente de leurs CSR.
+
+## Révocation et sauvegardes
+
+La révocation du certificat de test a été démontrée dans la VM puis reproduite sur les fichiers exportés dans le dépôt. La CRL versionnée contient désormais cette révocation. Le [rapport de révocation](../evidence/P1/P1-S1-05-export_atl-ica-GRP04_20261220_anouar.txt) consigne le rejet attendu avec error 23 et la validité du certificat émettrice. Le contrôle positif du vrai certificat web reste à effectuer.
 
 Les sauvegardes chiffrées de l'émettrice et de la racine actualisée ont passé le test de déchiffrement et de lecture de l'archive. Ceci ne constitue pas une restauration complète. Le [manifeste SHA-256](backup-checksums.sha256) contient leurs empreintes relevées dans les résultats fournis par Anouar.
+
+La sauvegarde émettrice du 27 décembre sur ZALS-BACKUP inclut l'état de la CA après la signature du certificat VPN. La [capture du contrôle](../evidence/P1/P1-S1-02-backup_atl-ica-GRP04_20261227_anouar.png) montre le déchiffrement, la lecture de l'index et du fichier de série dans l'archive et son empreinte SHA-256.
 
 Retenir `rca-backup-20261220-v2.tar.gz.enc` pour la racine. Le fichier du même jour sans suffixe v2 a échoué à la lecture et reste non validé. Les archives demeurent sur ZALS-BACKUP, hors Git. Mettre les sauvegardes à jour après les opérations modifiant la base CA. Les deux arborescences sont maintenant illustrées dans evidence/P1, émettrice le 20 décembre et racine le 21 décembre, sans contenu de clé. Relecture Louki encore attendue.

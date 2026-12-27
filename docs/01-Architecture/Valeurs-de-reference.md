@@ -10,17 +10,17 @@ tags: [zals, reference, adressage]
 
 ## 1. Variables du groupe
 
-| Variable | Valeur | Remarque |
-|---|---|---|
-| `GRP04` | à recevoir de l'enseignant (ex. `GRP03`) | obligatoire pour toute notation (CdC §6.1) |
-| `04` | numéro seul (ex. `03`) | |
-| `grp04` | minuscules (ex. `grp03`) | pour le DNS et le cloud |
-| Nom d'équipe | `ZALS` | utilisé dans les documents, **jamais** à la place de `GRP04` |
-| Domaine AD | `grp04.atlaslog.local` | NetBIOS : `GRP04` |
-| DN des certificats | `O=Université Mundiapolis, OU=3ALI-SEC-2627, CN=<fqdn>` | valeur littérale du CdC §6.1 |
-| `zals-grp04.ddns.net` | nom DDNS de la box de Louki (fournisseur No-IP) | créé en P0 |
-| `{{WAN_HUB}}` | IP locale réservée pour le WAN d'OPNsense sur la box de Louki (ex. `192.168.1.250`) | réservation DHCP sur la box |
-| `{{nom}}` | noms de famille des membres | comptes `prenom.nom` |
+| Variable              | Valeur                                                                              | Remarque                                                     |
+| --------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `GRP04`               | à recevoir de l'enseignant (ex. `GRP03`)                                            | obligatoire pour toute notation (CdC §6.1)                   |
+| `04`                  | numéro seul (ex. `03`)                                                              |                                                              |
+| `grp04`               | minuscules (ex. `grp03`)                                                            | pour le DNS et le cloud                                      |
+| Nom d'équipe          | `ZALS`                                                                              | utilisé dans les documents, **jamais** à la place de `GRP04` |
+| Domaine AD            | `grp04.atlaslog.local`                                                              | NetBIOS : `GRP04`                                            |
+| DN des certificats    | `O=Université Mundiapolis, OU=3ALI-SEC-2627, CN=<fqdn>`                             | valeur littérale du CdC §6.1                                 |
+| `zals-grp04.ddns.net` | nom DDNS de la box de Louki (fournisseur No-IP)                                     | créé en P0                                                   |
+| `{{WAN_HUB}}`         | IP locale réservée pour le WAN d'OPNsense sur la box de Louki (ex. `192.168.1.250`) | réservation DHCP sur la box                                  |
+| `{{nom}}`             | noms de famille des membres                                                         | comptes `prenom.nom`                                         |
 
 ## 2. Zones et sous-réseaux (plan imposé 10.100.0.0/24)
 
@@ -67,12 +67,12 @@ tags: [zals, reference, adressage]
 
 ## 5. WireGuard
 
-| Instance OPNsense | Port UDP | Adresse de l'instance | Peers (`AllowedIPs` côté OPNsense) |
-|---|---|---|---|
-| `wg-prod` | 51821 | 10.100.0.33/27 | `atl-dc` → 10.100.0.34/32 |
-| `wg-dmz` | 51822 | 10.100.0.65/27 | `atl-web` → 10.100.0.66/32 ; `atl-db` → 10.100.0.67/32 |
-| `wg-ext` | 51823 | 10.100.0.161/27 | `atl-cli` → 10.100.0.162/32 |
-| `wg-app` (bonus) | 51824 | 10.100.0.129/27 | `atl-k3s` → 10.100.0.130/32 |
+| Instance OPNsense | Port UDP | Adresse de l'instance | Peers (`AllowedIPs` côté OPNsense)                     |
+| ----------------- | -------- | --------------------- | ------------------------------------------------------ |
+| `wg-prod`         | 51821    | 10.100.0.33/27        | `atl-dc` → 10.100.0.34/32                              |
+| `wg-dmz`          | 51822    | 10.100.0.65/27        | `atl-web` → 10.100.0.66/32 ; `atl-db` → 10.100.0.67/32 |
+| `wg-ext`          | 51823    | 10.100.0.161/27       | `atl-cli` → 10.100.0.162/32                            |
+| `wg-app` (bonus)  | 51824    | 10.100.0.129/27       | `atl-k3s` → 10.100.0.130/32                            |
 
 - Endpoint pour tous les peers : `zals-grp04.ddns.net:<port de l'instance>`.
 - Box de Louki : redirection **UDP 51821-51824** vers `{{WAN_HUB}}`.

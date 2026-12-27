@@ -41,3 +41,6 @@ screenshots/
 __pycache__/
 *.pyc
 .venv/
+
+# Scripts personnels de Soufiane (ne pas pousser)
+ZALS-scripts-soufiane/

@@ -19,6 +19,7 @@ Les captures PNG constituent les preuves visuelles. Les rapports JSON et journau
 | P1-S2-02 | [Recette TLS publiée](../evidence/P1/P1-S2-02-tls_final_atl-cli-GRP04_20261227_anouar.png) | Chemin WG_EXT, HTTP 301, HTTPS 200, refus de TLS 1.0 et 1.1 par le serveur, TLS 1.2 et 1.3 vérifiés. |
 | P1-S2-03 | [Rapport testssl des protocoles](../evidence/P1/P1-S2-03_atl-cli-GRP04_20261227_anouar.png) | Sur le port 443 publié, TLS 1.2 et 1.3 proposés. SSLv2, SSLv3, TLS 1.0 et TLS 1.1 absents. |
 | P2-S2-02 | [Refus SSH par mot de passe](../evidence/P2/P2-S2-02_PC-ANOUAR_20261227_anouar.png) | Depuis morgoth vers atl-cli-GRP04, OpenSSH annonce uniquement publickey et rejette la tentative sans clé. |
+| P1-S1-02 (sauvegarde racine v2) | [Lecture de l'archive et empreinte](../evidence/P1/P1-S1-02-backup_readback_atl-rca-GRP04_20261227_anouar.png) | Déchiffrement et lecture de la sauvegarde racine v2 sur atl-rca-GRP04. L'empreinte SHA-256 correspond au manifeste. |
 
 ### Preuves encore attendues
 
@@ -27,14 +28,13 @@ Les captures PNG constituent les preuves visuelles. Les rapports JSON et journau
 - P2-S2 à P2-S4. Accès SSH de gestion depuis atl-admin et preuves finales des services et de sudo pour web et db. Les audits Lynis avant et après existent.
 - P3-S1-03 et P3-S3. Invite de déchiffrement au démarrage du serveur db à capturer. Restauration S3 reportée.
 - P6-S2-01. Groupe d'administration vide au relevé. Le test SSH restreint attend la source publique approuvée. Confirmation de la remise du secret de sauvegarde par le coffre en attente.
-- P1-S1-04. Les arborescences sont capturées. La lecture de la sauvegarde racine v2 figure dans le relevé TXT, avec capture distincte de l'empreinte.
 
 Captures encore à collecter pour le travail d'Anouar en cours, sans considérer les rapports comme substituts :
 
 - P6-S2-01, résumé CLI, vues de console et résultat du filtre SSH/RDP présents. SSH restreint du groupe administration en attente de l'IP publique du hub, sans ouverture en attendant.
 - P6-S2-02, détails des deux sous-réseaux, routes et endpoint S3 Gateway Available capturés. Relecture Louki en attente.
 - P6-S1-01, les quatre get CloudShell et les vues de console sont capturés. Relecture Zakaria en attente.
-- P1-S1-04, arborescences racine et émettrice capturées. La lecture du backup racine v2 existe en TXT avec une capture séparée de son empreinte, pas en capture de déchiffrement v2.
+- P1-S1-04, arborescences racine et émettrice capturées. La lecture du backup racine v2 existe en TXT avec une capture séparée de son empreinte, et la capture du contrôle v2 du 27 décembre figure ci-dessus.
 
 P6-S3, trail en console et commandes de configuration, alerte EventBridge/SNS avec email reçu et événement CloudTrail corrélé illustrés. Chiffrement et versioning du bucket de logs capturés, protections publiques et politique relues dans les sorties transmises, ownership confirmé par Anouar. Relecture Louki en attente.
 

@@ -1,5 +1,15 @@
 # Journal de bord
 
+### 2026-12-27 — Validation partielle `LO-02` (WireGuard) et état `LO-09`
+
+- **Auteur** : Abdel-hamid Mahamat Louki (`louki-abdelhamid`)
+- **Relecteur** : Anouar Mohamed
+- **Référence** : `LO-02` (`P1-S3`, `P1 §3-4`, preuves `P1-S3-01..04`) ; en complément de `LO-09` (`E-13`, checklist du 27/12/2026 — état dans l'entrée ci-dessous).
+- **Instances et interfaces WireGuard** vérifiées sur `atl-vpn-GRP04` (capture [P1-S3-01](../evidence/P1/P1-S3-01_instances-interfaces-wg_20261227_louki.png)) : WireGuard activé ; `atl-wg-mgmt` (`wg0`, port `51820`, tunnel `10.100.10.1/27`), `atl-wg-prod` (`wg1`, `51821`, `10.100.0.33/27`, peer `atl-dc-GRP04`), `atl-wg-dmz` (`wg2`, `51822`, `10.100.0.65/27`, peers `atl-db-GRP04` et `atl-web-GRP04`), `atl-wg-ext` / `WG_EXT` (`wg3`, `51823`, `10.100.0.161/27`, peer `atl-cli-GRP04`).
+- **Handshake des 4 peers** (capture [P1-S3-02](../evidence/P1/P1-S3-02_handshake-4-peers_20261227_louki.png)) : les 4 peers ont un handshake récent (5 à 106 s) via des endpoints Tailscale — `atl-dc-GRP04` (`100.79.226.79:51820`, 23.65 MB envoyés / 2.71 MB reçus), `atl-cli-GRP04` (`100.80.154.13:51823`, **1.82 GB envoyés / 138.04 MB reçus**), `atl-web-GRP04` (`100.66.160.42:55395`, 65.11 MB / 3.34 MB), `atl-db-GRP04` (`100.71.74.50:52465`, 23.91 MB / 468.01 KB). Les `AllowedIPs` (`10.100.0.162/32` pour `atl-cli`, `10.100.0.34/32` pour `atl-dc`) correspondent aux [Valeurs de référence](01-Architecture/Valeurs-de-reference.md) ; l'adresse Tailscale de l'OPNsense (`100.82.28.102`) n'est pas visible sur les captures.
+- **Tests de connectivité inter-postes** (capture [P1-S3-03](../evidence/P1/P1-S3-03_ping-inter-postes_20261227_louki.png)) : depuis `atl-admin-GRP04` : `ping -c 4 10.100.0.34` → 4/4 reçus, 0 % de perte (RTT moy. 33.755 ms) ; `ping -c 4 10.100.0.66` → 3/4 reçus, **25 % de perte** (RTT moy. 64.813 ms). Les tests `ping` vers `10.100.0.3` et `ping -S 10.100.0.161 10.100.0.162` ne figurent pas dans les captures archivées.
+- **Point restant** : capture **Wireshark** du trafic chiffré (`P1-S3-04`) **non réalisée** à ce stade — **à compléter**. `LO-02` reste donc **partiel** ; synthèse et limites dans [Preuves LO-02 — WireGuard](02-Playbook/Preuves-LO-02-WireGuard.md).
+
 ### 2026-12-27 — Abdel-hamid Mahamat Louki
 
 #### Travaux réalisés

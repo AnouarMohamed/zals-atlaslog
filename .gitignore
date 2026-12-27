@@ -41,3 +41,9 @@ screenshots/
 __pycache__/
 *.pyc
 .venv/
+
+# Sorties intermédiaires LaTeX du rapport d'analyse
+docs/04-Rapport-audit/*.aux
+docs/04-Rapport-audit/*.log
+docs/04-Rapport-audit/*.out
+docs/04-Rapport-audit/*.toc

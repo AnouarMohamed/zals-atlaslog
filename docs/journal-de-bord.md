@@ -467,6 +467,50 @@
 - Documentation des paramètres, tests transmis et limites dans systems/hardening/atl-cli-GRP04/README.md. Dernier score Lynis transmis : 74, seuil de 75 encore non atteint ; aucune clôture de P2.
 - Tableau services actualisé pour les confirmations Snap, Apport et Udisks2 reçues après le relevé intermédiaire. Captures finales et paramètres effectifs à collecter. Bannières exportées contenant encore la version Ubuntu, état conservé explicitement.
 
+## 2026-12-21 — Anouar — Complément de durcissement client préparé
+
+- Comparaison de la configuration exportée avec P2-S1b et P2-S2 ; contrôles restants regroupés dans systems/hardening/finish-client.sh, réservé à Ubuntu 24.04 x86_64 / atl-cli-GRP04. Documentation des mesures et exceptions dans finish-client.md.
+- Script avec inspection par défaut, sauvegardes root-only, garde de machine, validation de la politique SSH et restauration du drop-in en cas d’erreur de validation/reload. Pas de modification de pare-feu, routes, montage disque ou clés privées. Application et audit séparés pour permettre le test d’une nouvelle connexion avant le scan.
+- Bash syntaxe, refus des modes dangereux sur cet hôte et validation de la configuration candidate par le parseur OpenSSH local vérifiés ; contrôle gitleaks sans secret. L’application et le score restent à vérifier sur la VM, aucun déploiement revendiqué.
+- Tableau de remédiations créé dans systems/lynis/remediations-atl-cli-GRP04.md. Dernier score observé transmis toujours 74 ; objectif ≥75 et preuves finales encore ouverts.
+
+## 2026-12-21 — Anouar — Client durci, Lynis 76 et export vérifié
+
+- finish-client.sh --apply exécuté à 13:50:55 UTC sur atl-cli-GRP04, Ubuntu 24.04. Nouvelle connexion par clé avant audit, puis score Lynis réel 76 avec 282 tests. Seuil requis de 75 atteint sur le client ; ne clôture pas les deux CA ni AN-09.
+- Capture originale du hostname et du résultat conservée dans evidence/P2/P2-S1-02_atl-cli-GRP04_20261221_anouar.png. Rapport complet importé dans systems/lynis/apres/atl-cli-GRP04_20261221.txt, codes ANSI de présentation et espaces finaux retirés sans modification des résultats.
+- Export courant assemblé dans evidence/P2/P2-S1-02-verifications_atl-cli-GRP04_20261221_anouar.txt : identité, SSH/sudo, nftables/iptables, audit, paquets, paramètres et services/timers. Quinze fichiers de configuration mis à jour à partir de l’export réel. Archive et rapport DAT brut conservés hors Git, pas de secret trouvé par gitleaks sur l’export.
+- Vérifié : SSH publickey avec AllowGroups zals-admins, groupe sudo vide, sudoers valides, audit actif avec neuf règles et lost=0, paramètres noyau ciblés, sysstat avec timers. Des captures spécifiques P2-S2/P2-S4 et vérifications après redémarrage restent à collecter.
+- Deux warnings maintenus : PKGS-7392 nomme krb5-locales, libgssapi-krb5-2, libk5crypto3, libkrb5-3 et libkrb5support0 ; mises à jour encore à traiter. FIRE-4512 reste documenté avec la vue nftables effective, aucun test désactivé. VPN, services optionnels, validation finale depuis atl-admin et relecture encore ouverts.
+
+## 2026-12-21 — Anouar — Paramètres SSH en capture et suivi des paquets
+
+- Capture originale P2-S2-01 ajoutée sans modification, montrant le hostname et les paramètres effectifs sshd -T : publickey seul, root et mots de passe interdits, AllowGroups zals-admins, trois essais, bannière. Tests depuis atl-admin encore en attente du tunnel.
+- Sorties transmises : apt-get upgrade indique 0 upgraded / 0 not upgraded. Installed et Candidate correspondent à 1.20.1-6ubuntu2.13 pour les cinq paquets Kerberos précédemment signalés, depuis noble-security. Constats ajoutés au tableau de remédiations ; le rapport Lynis antérieur à 76 reste inchangé.
+
+## 2026-12-21 — Anouar — Preuve sudo P2-S4-01 du client
+
+- Capture originale conservée dans evidence/P2/P2-S4-01_atl-cli-GRP04_20261221_anouar.png. Hostname, politique 10-zals et six paramètres lisibles ; zals-admins contient anouar, groupe sudo vide.
+- sudo -l -U nobody indique que ce compte non privilégié n’est pas autorisé. Journal sudo avec deux commandes, hostname, utilisateur et horodatage visible. Complète les tests précédents de nouvelle session, sudo whoami et compte temporaire supprimé. Relecture Louki encore requise.
+
+## 2026-12-21 — Anouar — Contrôles ciblés après redémarrage client
+
+- Redémarrage du seul client puis reconnexion SSH confirmés par Anouar. Deux captures originales ajoutées et indexées sous P2-S1-02-postboot-*.
+- Résultats visibles : nftables/auditd actifs, sudo whoami=root, ip_forward=0, kptr_restrict=2 ; SSH PasswordAuthentication no, AuthenticationMethods publickey, AllowGroups zals-admins ; règles nftables inchangées et chargées. Pas d’assertion sur des paramètres non montrés.
+- Accès SSH depuis le NAT Fedora et sortie permissive conservés pendant la préparation. Le parcours final depuis atl-admin, les tests métier et la clôture des politiques réseau attendent toujours le VPN.
+
+## 2026-12-21 — Anouar — Audit client après reboot, indice 82
+
+- Archive de vérification du client relue, identité d’export du 21 décembre à 15:15:13 UTC. Rapport Lynis 3.1.8 complet après reboot importé séparément de celui à 76 : 82/100, 282 tests, seul warning FIRE-4512. Images originales du résumé et du hostname/score conservées sans modification, indexées P2-S1-02-postboot.
+- PKGS-7392 absent du nouveau rapport. Inventaire confirmant les cinq paquets Kerberos en 1.20.1-6ubuntu2.13 ; résultats antérieurs conservés comme historique. Aucun test Lynis désactivé pour augmenter l’indice.
+- Export courant de SSH/sudo, pare-feu, audit, paquets, paramètres et services ajouté en TXT. Neuf règles audit actives avec lost=0, timers sysstat présents, 19 services running et 46 unités service enabled. Quinze configurations inchangées par rapport aux copies déjà versionnées, après le nettoyage de présentation documenté.
+- Inventaire du client actualisé : libvirt ubuntu24.04, hostname atl-cli-GRP04, Ubuntu 24.04.5 LTS / noyau 6.8.0-155-generic, IP NAT 192.168.122.99. Allocations hyperviseur conservées avec source du 20 décembre, états CA non réinterprétés.
+- Seuil de 75 validé sur le client ; arrêt des itérations de score. VPN et administration finale, preuves métier, décisions de services restantes, CA hors ligne et relecture continuent séparément.
+
+## 2026-12-21 — Anouar — Test fonctionnel de la journalisation audit
+
+- Fichier temporaire vide créé avec mktemp sous /etc/ssh/ puis supprimé ; aucune configuration SSH existante modifiée. ausearch sur le chemin exact montre CREATE/openat et DELETE/unlinkat avec success=yes, key=ssh_config, auid=anouar et uid/euid=root, événements 24363 et 24373 à 15:20:22.
+- Résultat relu dans la sortie transmise par Anouar. La journalisation locale de modifications du répertoire SSH est démontrée ; réception SIEM distante non testée. Aucun nouveau scan Lynis requis pour ce test.
+
 ## 2026-12-21 — Louki — DDNS et vue WAN F18, preuve partielle LO-01b
 
 - Capture fournie : nslookup zals-grp04.ddns.net 8.8.8.8 résout vers la même IP publique que celle retournée par api.ipify.org. Cette IP est lisible dans l’image ; elle n’est pas masquée.

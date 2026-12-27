@@ -1,14 +1,14 @@
 # LO-01c — Connectivité invitée admin et SIEM
 
-| Capture originale de Louki | Constat vérifié |
+| Capture de Louki | Constat vérifié |
 |---|---|
-| [Admin](../../evidence/P0/P0-07-02_atl-admin-GRP04_20261221_louki.png) | hostname atl-admin-GRP04 ; ens33 10.100.0.4/27 ; ping vers 10.100.0.2, quatre paquets reçus sur quatre. |
-| [SIEM](../../evidence/P0/P0-07-02_atl-siem-GRP04_20261221_louki.png) | hostname atl-siem-GRP04 ; ens33 10.100.0.3/27 ; ping vers 10.100.0.2, quatre paquets reçus sur quatre. |
+| [Admin — 27/12/2026](../../evidence/P0/P0-07-02_atl-admin-GRP04_20261227_louki.png) | hostname atl-admin-GRP04 ; ens33 10.100.0.4/27 ; `ping -c 4 10.100.0.2`, quatre paquets reçus sur quatre, 0 % de perte. |
+| [SIEM — 21/12/2026 (nom historique)](../../evidence/P0/P0-07-02_atl-siem-admin-GRP04_20261221_louki.png) | hostname atl-siem-GRP04 ; ens33 10.100.0.3/27 ; `ping -c 4 10.100.0.2`, quatre paquets reçus sur quatre, 0 % de perte. |
 
-Les images ont été renommées pour distinguer les deux VM ; leurs octets sont identiques aux originaux des PR #10 et #12. La capture SIEM ajoutée via #12 est conservée dans cette consolidation, sans reprendre ses marqueurs de conflit ni son tableau corrompu.
+La capture admin du 27 décembre 2026 confirme la connectivité d'`atl-admin-GRP04` vers la passerelle OPNsense. La capture SIEM conservée sous le nom historique `P0-07-02_atl-siem-admin-GRP04_20261221_louki.png` affiche bien `atl-siem-GRP04`. Les anciennes copies renommées du 21 décembre ont été retirées du dépôt ; seuls les fichiers actuels sont référencés ici.
 
 ## Portée et limites
 
-La connectivité IP invitée vers la passerelle LAN est démontrée. Une adresse invitée et un ping ne prouvent pas le choix de VMnet2 dans les paramètres de l’hyperviseur. Ajouter ces captures pour chaque VM avant de clôturer cette partie de LO-01c. La version OS complète, les allocations, la configuration SSH finale et l’installation des services métier ne sont pas démontrées par ces deux images.
+La connectivité IP invitée vers la passerelle LAN est démontrée pour les deux VM. Une adresse invitée et un ping ne prouvent pas le choix de VMnet2 dans les paramètres de l’hyperviseur. Le raccordement VMnet2, la version OS complète, les allocations, la configuration SSH finale et l’installation des services métier ne sont pas démontrés par ces images.
 
 Aucune capture manquante n’est recréée, aucune tâche d’installation complète n’est déclarée terminée. La consolidation préserve les autres lignes de l’index et le journal de main.

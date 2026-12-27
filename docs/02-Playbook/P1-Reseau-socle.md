@@ -88,8 +88,8 @@ Dans le menu console :
 ### 2.2 DDNS dans OPNsense
 
 1. `System → Firmware → Plugins` : installer `os-ddclient`. ⚠ À VÉRIFIER : nom du plugin dans votre version.
-2. `Services → Dynamic DNS` : ajouter le compte (fournisseur choisi, nom `{{DDNS_HUB}}`, jeton `<VAULT:opnsense/ddns-token>`), méthode de détection de l'IP « interface + service web » (le WAN est privé, il faut l'IP publique).
-3. Vérifier depuis n'importe quel PC : `nslookup {{DDNS_HUB}}` renvoie l'IP publique de la box de Louki.
+2. `Services → Dynamic DNS` : ajouter le compte (fournisseur choisi, nom `zals-grp04.ddns.net`, jeton `<VAULT:opnsense/ddns-token>`), méthode de détection de l'IP « interface + service web » (le WAN est privé, il faut l'IP publique).
+3. Vérifier depuis n'importe quel PC : `nslookup zals-grp04.ddns.net` renvoie l'IP publique de la box de Louki.
 
 ### 2.3 Règle WAN pour les tunnels
 
@@ -213,7 +213,7 @@ PostDown   = resolvectl revert %i; resolvectl default-route ens33 true
 [Peer]
 # OPNsense, instance wg-dmz
 PublicKey           = <clé publique de l'instance wg-dmz>
-Endpoint            = {{DDNS_HUB}}:51822
+Endpoint            = zals-grp04.ddns.net:51822
 AllowedIPs          = 0.0.0.0/0
 PersistentKeepalive = 25
 ```
@@ -253,7 +253,7 @@ curl -s https://ifconfig.me ; echo   # doit afficher l'IP publique de la box de 
 
 | Symptôme | Cause probable | Action |
 |---|---|---|
-| Pas de handshake | redirection UDP absente, DDNS faux, règle WAN absente | `nslookup {{DDNS_HUB}}` ; journal `Firewall → Log Files → Live View` filtré sur 5182x |
+| Pas de handshake | redirection UDP absente, DDNS faux, règle WAN absente | `nslookup zals-grp04.ddns.net` ; journal `Firewall → Log Files → Live View` filtré sur 5182x |
 | Handshake mais pas de ping | règle provisoire absente sur l'interface WG | §3.3 |
 | Internet ne marche plus | NAT sortant absent ou DNS | §3.3 NAT Outbound ; `resolvectl status wg0` |
 | Pertes de paquets | MTU | ajouter `MTU = 1380` dans `[Interface]` |
@@ -277,7 +277,7 @@ Address    = 10.100.0.34/27
 
 [Peer]
 PublicKey           = <clé publique de l'instance wg-prod>
-Endpoint            = {{DDNS_HUB}}:51821
+Endpoint            = zals-grp04.ddns.net:51821
 AllowedIPs          = 0.0.0.0/0
 PersistentKeepalive = 25
 ```
@@ -1129,7 +1129,7 @@ table inet filter {
     oifname "wg0" accept                                   # tout ce qui part dans le tunnel est filtré par OPNsense
     # --- Verrouillage de la carte NAT : seul le transport du tunnel est permis ---
     oifname "ens33" udp dport $WG_PORT accept              # paquets WireGuard chiffrés vers le hub
-    oifname "ens33" ip daddr $VMNAT_DNS udp dport 53 accept   # résolution de {{DDNS_HUB}} au démarrage du tunnel
+    oifname "ens33" ip daddr $VMNAT_DNS udp dport 53 accept   # résolution de zals-grp04.ddns.net au démarrage du tunnel
     oifname "ens33" udp sport 68 udp dport 67 accept       # renouvellement DHCP
     limit rate 10/minute log prefix "NFT-OUT-DROP "
   }

@@ -411,19 +411,32 @@ Les suggestions volontairement non traitées sont listées avec leur justificati
 > [!success] 💾 COMMIT
 > **Branche :** `feat/<prenom>/p2-s1-hardening-<vm>` · **Fichiers :** `systems/hardening/ubuntu-baseline.sh`, `systems/lynis/apres/<vm>.txt`, `systems/lynis/remediations-<vm>.md`, `systems/services/<vm>.md`, preuves · **Message :** `feat(p2-s1): durcissement <vm>, lynis XX -> YY`
 
+### Suivi d'avancement LO-08 — seuil Lynis ≥ 75
+
+| VM | Score avant | Score après | Seuil ≥ 75 | Statut LO-08 | Preuves |
+|---|---|---|---|---|---|
+| `atl-siem-GRP04` | 64 | **78** | ✅ | Validé (+14 pts) | [capture avant](../../evidence/P2/P2-lynis-avant-atl-siem-GRP04_louki.png), [capture après](../../evidence/P2/P2-lynis-apres-atl-siem-GRP04_louki.png), [rapports avant](../../systems/lynis/avant/atl-siem-GRP04_20261227.txt) / [après](../../systems/lynis/apres/atl-siem-GRP04_20261227.txt) |
+| `atl-admin-GRP04` | 65 | **81** | ✅ | Validé (+16 pts, ré-audit après AIDE) | [capture avant](../../evidence/P2/P2-lynis-avant-atl-admin-GRP04_louki.png), [capture après](../../evidence/P2/P2-lynis-apres-atl-admin-GRP04_louki.png), [rapports avant](../../systems/lynis/avant/atl-admin-GRP04_20261227.txt) / [après](../../systems/lynis/apres/atl-admin-GRP04_20261227.txt) |
+
+Les deux VM critiques dépassent le seuil **≥ 75** avec capture et rapport texte à l'appui : **`LO-08` est validé**. Les autres VM Linux restent à renseigner par leurs responsables dans le cadre de P2. Synthèse complète des mesures CIS / Zero Trust et des remédiations : [Preuves LO-08 — durcissement](Preuves-LO-08-durcissement.md).
+
 ---
 
 ## Durcissement d'OPNsense (écart E-13 : à la place de Lynis)
 
-| Contrôle | Vérification | Capture |
-|---|---|---|
-| Firmware à jour | `System → Firmware → Status` | ☐ |
-| GUI uniquement sur LAN, HTTPS, certificat de la PKI | `System → Settings → Administration` | ☐ |
-| SSH désactivé | idem | ☐ |
-| Compte root non utilisé au quotidien, compte nominatif `louki.{{nom}}` | `System → Access → Users` | ☐ |
-| Journalisation distante vers le SIEM | `System → Settings → Logging → Remote` | ☐ |
-| Sauvegarde chiffrée de la configuration | `System → Configuration → Backups` | ☐ |
-| Pas de règle « any → any pass » | revue des règles P1-S5 | ☐ |
+Checklist renseignée le **27/12/2026** par Abdel-hamid Mahamat Louki (responsable) pour `atl-vpn-GRP04` (`10.100.0.2`, OPNsense 26.7.11p3) ; relecteur : Anouar Mohamed — **relecture en attente**. Détail des constats et limites : [Preuves LO-09 — OPNsense](Preuves-LO-09-OPNsense.md).
+
+| # | Contrôle | Vérification | Preuve | Statut preuve |
+|---|---|---|---|---|
+| 1 | Authentification & comptes : compte nominatif `louki-abdelhamid` dans `admins` ; compte `root` désactivé | `System → Access → Users` | [Utilisateurs](../../evidence/P2/P2-E13_checklist-opnsense_20261227_louki.png) | ⚠️ Compte nominatif présent ; `root` toujours listé et session `root` visible sur les captures Administration → désactivation non démontrée |
+| 2 | WebGUI HTTPS avec certificat serveur signé par la PKI, accès restreint | `System → Settings → Administration` | [Administration / certificat](../../evidence/P2/P2-E13_checklist-opnsense_20261227_admin_settings_cert_louki.png) | ⚠️ HTTPS et port 443 actifs ; certificat affiché `atl-vpn-GRP04 WebGUI (CSR)` ; émetteur, SAN et `atl-vpn.cert.pem` non visibles dans la capture |
+| 3 | Accès SSH durci : interface MGMT, clé uniquement, root et mot de passe interdits | `System → Settings → Administration` (section Shell sécurisé) | [Shell sécurisé](../../evidence/P2/P2-E13_checklist-opnsense_20261227_ssh_louki.png) | ✅ Conforme (SSH actif sur MGMT, port 22 ; root et mot de passe désactivés) |
+| 4 | Firmware à jour, services inutiles désactivés (UPnP, Telnet, FTP, etc.) | `System → Firmware → Status`, menu `Services` | [Micrologiciel et menu Services](../../evidence/P2/P2-E13_checklist-opnsense_20261227_update&service_louki.png) | ✅ 26.7.11p3, vérification du 27/12/2026 10:45 UTC ; aucun service UPnP/Telnet/FTP visible |
+| 5 | Règles explicites uniquement, pas de `any → any` permissive, journalisation active | revue des règles P1-S5 | [Règles pare-feu — WAN](../../evidence/P2/P2-E13_checklist-opnsense_20261227_wan_rules_louki.png), [NAT F12/F13 sur WG_EXT](../../evidence/P1/P1-08-01_atl-vpn-GRP04_20261227_louki.png) | ⚠️ WAN : F18 UDP 51821-51824 et F25 blocage par défaut ; F12/F13 en NAT. Règles `WG_EXT` F22 et journalisation non montrées |
+| 6 | Journalisation distante vers le SIEM | `System → Settings → Logging → Remote` | [Journalisation distante](../../evidence/P2/P2-E13_checklist-opnsense_20261227_log_vers_siem_louki.png) | ✅ Ligne active, TCP(4), 10.100.0.3, description Wazuh SIEM atl-siem-GRP04 (TCP 514) |
+| 7 | Sauvegarde XML de la configuration | `System → Configuration → Backups` | [Export XML](../../evidence/P2/P2-E13_checklist-opnsense_20261227_backup_opnsense_louki.png) | ✅ Fichier `config-atl-vpn-GRP04...xml` présent ; chiffrement de la sauvegarde non démontré |
+
+**Statut `LO-09`** : checklist renseignée (7/7 déclarés), **4 contrôles confirmés par capture et 3 partiellement démontrés** (comptes/`root`, certificat serveur, règles `WG_EXT` F22 + journalisation). **Validation en attente** du relecteur Anouar Mohamed et des compléments de preuve listés dans [Preuves LO-09 — OPNsense](Preuves-LO-09-OPNsense.md).
 
 ---
 

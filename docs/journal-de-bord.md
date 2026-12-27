@@ -1,5 +1,13 @@
 # Journal de bord
 
+### 2026-12-27 — Documentation du réseau overlay Tailscale (`P1-TS`)
+
+- **Auteur** : Abdel-hamid Mahamat Louki (`louki-abdelhamid`)
+- **Action** : Documentation du réseau overlay Tailscale utilisé pour transporter les tunnels WireGuard entre `atl-vpn-GRP04`, `atl-cli-GRP04`, `atl-dc-GRP04`, ainsi que les peers `atl-web-GRP04` et `atl-db-GRP04`.
+- **Fichiers créés / mis à jour** : [tailscale-overlay.md](tailscale-overlay.md), `evidence/INDEX.md`, capture [P1-TS-01](../evidence/P1/P1-TS-01_tailscale-status_20261227_louki.png).
+- **Constat vérifié** : la capture OPNsense `VPN: Échelle de la queue: Statut` (onglet `Homologues`) liste 4 homologues Tailscale avec leurs IP : `atl-cli-grp04` (`100.80.154.13`), `atl-db-grp04` (`100.71.74.50`), `atl-web-grp04` (`100.66.160.42`), `atl-dc-grp04` (`100.79.226.79`). L'IP Tailscale propre à l'OPNsense (`100.82.28.102`) et l'état `active; direct` ne sont pas visibles sur cette capture.
+- **À compléter** : `P1-TS-02` (sortie de `tailscale ping 100.80.154.13`, pong annoncé à ~22 ms) et `P1-TS-03` (règles pare-feu OPNsense `UDP 51823`/`51821` sur `tailscale0`) ne sont pas encore archivées.
+
 ### 2026-12-27 — Validation partielle `LO-02` (WireGuard) et état `LO-09`
 
 - **Auteur** : Abdel-hamid Mahamat Louki (`louki-abdelhamid`)

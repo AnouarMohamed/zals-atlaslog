@@ -25,9 +25,11 @@
 
 #### Points en cours / Blocages
 
-* **LO-09 (Checklist de durcissement OPNsense — E-13)** : **En cours**
-  * Activation HTTPS de la WebGUI bloquée : `AtlasLog Issuing Certificate GRP04` est un certificat CA (*not intended for server use*) et sa clé privée n'est pas stockée sur OPNsense (`missing CA key`).
-  * **Action prévue** : générer et signer un certificat serveur (`serverAuth`, SAN `DNS:atl-vpn-GRP04`, `IP:10.100.0.2`) depuis la PKI externe puis l'importer dans *Système → Confiance → Certificats*, et finaliser les 7 contrôles de la checklist E-13.
+* **LO-09 (Checklist de durcissement OPNsense — E-13)** : **Checklist renseignée — validation en attente**
+  * Le blocage HTTPS est levé : WebGUI en HTTPS sur le port 443. Selon la checklist du responsable, le certificat serveur est `atl-vpn.cert.pem` (SAN `DNS:atl-vpn-GRP04.grp04.atlaslog.local`, `IP:10.100.0.2`), émis par `AtlasLog Issuing CA GRP04`. La capture Administration montre HTTPS/443 et un certificat sélectionné libellé `atl-vpn-GRP04 WebGUI (CSR)` ; les détails d'émetteur, de SAN et le fichier `atl-vpn.cert.pem` restent à joindre.
+  * Checklist E-13 du 27/12/2026 renseignée par Abdel-hamid Mahamat Louki (7 contrôles cochés ; relecteur Anouar Mohamed). Captures archivées dans `evidence/P2/P2-E13_checklist-opnsense_20261227_*.png` et indexées dans `evidence/INDEX.md` ; synthèse et limites dans [Preuves LO-09 — OPNsense](02-Playbook/Preuves-LO-09-OPNsense.md).
+  * Confirmés par capture : compte nominatif `louki-abdelhamid` dans `admins`, SSH durci (interface MGMT, clé uniquement, root et mot de passe interdits, port 22), firmware 26.7.11p3 vérifié le 27/12 à 10:45 UTC, cible Syslog distante `10.100.0.3` active en TCP, export XML `config-atl-vpn-GRP04.grp04.atlaslog.local-20261227105357.xml`, blocage WAN par défaut F25.
+  * **Réserves avant clôture** : désactivation de `root` non démontrée (`root` toujours listé et session `root` visible sur les captures Administration) ; certificat serveur à détailler (nom, émetteur, SAN) ; règles `WG_EXT` `F22` et journalisation des règles non capturées (la capture fournie porte sur l'interface WAN : F18 UDP 51821-51824 et F25 ; F12/F13 figurent dans le NAT `P1-08-01`). `LO-09` reste à valider par Anouar.
 
 ### 2026-12-27 — Louki — Session durcissement LO-08 (atl-siem-GRP04, atl-admin-GRP04)
 

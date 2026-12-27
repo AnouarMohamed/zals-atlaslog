@@ -97,6 +97,8 @@ Les rapports texte correspondants sont importés dans `systems/lynis/avant/` et 
 ### 3.4 AppArmor (P2-C1), CIS (P2-C2), TOTP et Windows (P2-B1)
 ### 3.5 Durcissement d'OPNsense (checklist, écart E-13)
 
+Checklist du 27/12/2026 renseignée par Abdel-hamid Mahamat Louki pour `atl-vpn-GRP04` (`10.100.0.2`, OPNsense 26.7.11p3 ; relecteur Anouar Mohamed, relecture en attente) : [Preuves LO-09 — OPNsense](../02-Playbook/Preuves-LO-09-OPNsense.md). 4 contrôles confirmés par capture (SSH durci, firmware/services, Syslog vers `atl-siem-GRP04`, export XML) ; réserves sur la désactivation de `root`, les détails du certificat serveur et les règles `WG_EXT` `F22` + journalisation. **Statut `LO-09` : en attente de validation.**
+
 ## 4. Partie 3 — Sécurité de la donnée
 ### 4.1 LUKS (état initial : données en clair) → `P3-S1-*`
 ### 4.2 bcrypt → `P3-S2-*`

@@ -24,7 +24,7 @@ tags: [zals, ecarts, validation]
 | E-10 | Décision du groupe : web → DB en L2 direct | Le flux web → DB **passe par OPNsense** (`wg-dmz`) | Chaque VM est un peer WireGuard : pas de L2 entre VM. Le flux est filtré, journalisé et visible par Suricata | ☐ (information) |
 | E-11 | §8 : Debian ou Ubuntu | **Ubuntu Server 24.04 LTS** pour toutes les VM Linux | Benchmarks CIS et politiques SCA de Wazuh disponibles, AppArmor actif par défaut | ☐ (information) |
 | E-12 | §8 : VMware Workstation **Player** | VMware Workstation **Pro** (gratuit pour usage personnel, Player abandonné par l'éditeur en 2024) | Seul produit VMware disponible | ☐ (information) |
-| E-13 | Lynis ≥ 75 « sur chaque VM Linux » | OPNsense (FreeBSD) hors Lynis : checklist de durcissement dédiée | Lynis est conçu pour Linux ; OPNsense n'est pas une VM Linux | ☐ |
+| E-13 | Lynis ≥ 75 « sur chaque VM Linux » | OPNsense (FreeBSD) hors Lynis : checklist de durcissement dédiée | Lynis est conçu pour Linux ; OPNsense n'est pas une VM Linux. Checklist renseignée le 27/12/2026 ([preuves LO-09](../02-Playbook/Preuves-LO-09-OPNsense.md)), validation en attente | ☐ |
 | E-14 | §8 : VMware Workstation Pro | KVM/QEMU avec virt-manager sur le PC Fedora d'Anouar | Hyperviseur déjà installé et fonctionnel ; [décision et équivalences](../decisions/2026-12-09-kvm-anouar.md) | ✅ Accord de l'enseignant confirmé par Anouar ; date et preuve à compléter |
 
 ## 2. Questions à l'enseignant (par ordre de priorité)

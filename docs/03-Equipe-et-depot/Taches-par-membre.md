@@ -55,7 +55,7 @@ flowchart LR
 | LO-06 | Pare-feu local siem et admin | P1-S5 | S | P1 §10.2 | LO-05 | `nft list ruleset` conforme | P1-S5-02 | Zakaria | 1 |
 | LO-07 | Test d'isolation PROD → MGMT | P4-S1 | S | P4 | LO-05 | ping refusé + log | P4-S1-01 | Soufiane | 1 |
 | LO-08 | Lynis avant/après, SSH, services, sudo : siem et admin | P2-S1..S4 | S | P2 | LO-06 | Lynis ≥ 75 sur les 2 VM | P2-* | Zakaria | 6 |
-| LO-09 | Checklist de durcissement OPNsense | E-13 | S | P2 | LO-05 | 7 contrôles cochés | capture | Anouar | 1 |
+| LO-09 | Checklist de durcissement OPNsense | E-13 | S | P2 | LO-05 | 7 contrôles cochés | P2-E13 | Anouar | 1 |
 | LO-10 | Wazuh, agents, syslog OPNsense, corrélation 100200 | P1-C1 | C | C1 | P2 validé | alerte 100200 déclenchée | P1-C1-01..03 | Zakaria | 8 |
 | LO-11 | Bonus : rotation clés WireGuard | P1-B1 | B | B4 | challenges validés | journal de rotation daté | P1-B1-02 | Zakaria | 2 |
 | LO-12 | Bonus : TOTP SSH sur toutes les VM Linux | P2-B1 | B | B3 | idem | connexion exige le code | P2-B1-01 | Zakaria | 3 |

@@ -1,5 +1,34 @@
 # Journal de bord
 
+### 2026-12-27 — Abdel-hamid Mahamat Louki
+
+#### Travaux réalisés
+
+* **LO-08 (Audit & durcissement Lynis — P2)** : **Validé ✅**
+  * `atl-siem-GRP04` (`10.100.0.3/27`, Ubuntu 24.04.5 LTS) : score Lynis **64 → 78** (objectif ≥ 75 atteint).
+  * `atl-admin-GRP04` (`10.100.0.4/27`, Debian 13 Trixie) : score Lynis **81** (263 tests effectués, objectif ≥ 75 atteint).
+  * Rapports exportés dans `systems/lynis/avant/` et `systems/lynis/apres/` (`*_20261227.txt`).
+* **LO-01c (Connectivité VMnet2 — P0-07-02)** : **Validé ✅**
+  * `atl-admin-GRP04` (`10.100.0.4/27`) : `ping -c 4 10.100.0.2` OK (0 % de perte, RTT moy. `0.800 ms`).
+  * `atl-siem-GRP04` (`10.100.0.3/27`) : voisinage ARP confirmé (`10.100.0.2` et `10.100.0.4` `REACHABLE` sur `ens33`).
+* **LO-03 (Destination NAT sur `WG_EXT` — P1 §8)** : **Configuré / En attente de test `P1-S2`**
+  * Règles créées sur OPNsense (`atl-vpn-GRP04`) :
+    * **F12 (HTTPS)** : `10.100.0.161:443` → `10.100.0.66:8443` (`atl-web`).
+    * **F13 (HTTP)** : `10.100.0.161:80` → `10.100.0.66:8080` (`atl-web`).
+  * Preuve `P1-08-01` archivée dans `evidence/P1/`.
+  * **Blocage** : tests `P1-S2` depuis `atl-cli` en attente de la liaison **Tailscale** par **Anouar**.
+* **LO-06 (Pare-feu local `nftables` — P1 §10.2)** : **Validé ✅**
+  * `nftables.service` activé au démarrage (`enabled`, `active`) sur `atl-siem-GRP04` et `atl-admin-GRP04`.
+  * Politique `drop` par défaut en `input`/`forward`, `accept` en `output`, loopback/established/ICMP/SSH autorisés.
+  * Configurations exportées dans `systems/hardening/atl-siem-GRP04/` et `systems/hardening/atl-admin-GRP04/`.
+  * Preuves `P1-S5-02` archivées dans `evidence/P1/`.
+
+#### Points en cours / Blocages
+
+* **LO-09 (Checklist de durcissement OPNsense — E-13)** : **En cours**
+  * Activation HTTPS de la WebGUI bloquée : `AtlasLog Issuing Certificate GRP04` est un certificat CA (*not intended for server use*) et sa clé privée n'est pas stockée sur OPNsense (`missing CA key`).
+  * **Action prévue** : générer et signer un certificat serveur (`serverAuth`, SAN `DNS:atl-vpn-GRP04`, `IP:10.100.0.2`) depuis la PKI externe puis l'importer dans *Système → Confiance → Certificats*, et finaliser les 7 contrôles de la checklist E-13.
+
 ### 2026-12-27 — Louki — Session durcissement LO-08 (atl-siem-GRP04, atl-admin-GRP04)
 
 - Incident disque sur `atl-siem-GRP04` : partition racine `/` saturée à 100 % (28 Go, dont 21 Go dans `/var`), ce qui bloquait `ssh-copy-id`. Résolution : suppression des snapshots VMware, extension du disque virtuel de 30 Go à 45 Go, puis extension à chaud de la partition racine à 43 Go via `growpart /dev/sda 3`, `pvresize`, `lvextend -l +100%FREE` et `resize2fs` (~17 Go libres, ~60 % utilisés).

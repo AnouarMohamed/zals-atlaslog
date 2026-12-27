@@ -45,7 +45,7 @@ flowchart LR
 |---|---|---|---|---|---|---|---|---|---|
 | LO-00 | Inventaire PC, VMware, VMnet2 | P4-S2, P4-S1 | S | P0 | — | VMnet2 sans adaptateur hôte ni DHCP | P0-01, P0-02, P0-03 | Anouar | 2 |
 | LO-01 | Installer OPNsense, WAN/LAN, GUI sur LAN seulement | E-01 | S | P1 §1-2 | LO-00 | GUI `https://10.100.0.2` depuis atl-admin seulement ; firmware à jour | P1-01-01 | Anouar | 4 |
-| LO-01b | Box : CGNAT vérifié, DDNS, réservation, redirection UDP | P1-S3 | S | P0-06, P1 §2 | LO-01 | `nslookup {{DDNS_HUB}}` = IP publique ; règle F18 | P0-06-01, P1-02-01 | Zakaria | 2 |
+| LO-01b | Box : CGNAT vérifié, DDNS, réservation, redirection UDP | P1-S3 | S | P0-06, P1 §2 | LO-01 | `nslookup zals-grp04.ddns.net` = IP publique ; règle F18 | P0-06-01, P1-02-01 | Zakaria | 2 |
 | LO-01c | Installer atl-siem et atl-admin (VMnet2) | — | S | P0-07b | LO-01 | ping 10.100.0.2 depuis les deux | P0-07-02 | Zakaria | 3 |
 | LO-02 | 3 instances WireGuard, interfaces, règles provisoires, peers | P1-S3 | S | P1 §3-4 | LO-01b | handshake des 4 peers ; ping inter-postes ; Wireshark chiffré | P1-S3-01..04 | Anouar | 6 |
 | LO-02b | NTP et Unbound (redirection de la zone AD) | P1-S3 | S | P1 §5 | LO-02, SO-02 | `resolvectl query atl-dc…` OK depuis web | P1-05-01 | Zakaria | 2 |
@@ -55,7 +55,7 @@ flowchart LR
 | LO-06 | Pare-feu local siem et admin | P1-S5 | S | P1 §10.2 | LO-05 | `nft list ruleset` conforme | P1-S5-02 | Zakaria | 1 |
 | LO-07 | Test d'isolation PROD → MGMT | P4-S1 | S | P4 | LO-05 | ping refusé + log | P4-S1-01 | Soufiane | 1 |
 | LO-08 | Lynis avant/après, SSH, services, sudo : siem et admin | P2-S1..S4 | S | P2 | LO-06 | Lynis ≥ 75 sur les 2 VM | P2-* | Zakaria | 6 |
-| LO-09 | Checklist de durcissement OPNsense | E-13 | S | P2 | LO-05 | 7 contrôles cochés | capture | Anouar | 1 |
+| LO-09 | Checklist de durcissement OPNsense | E-13 | S | P2 | LO-05 | 7 contrôles cochés | P2-E13 | Anouar | 1 |
 | LO-10 | Wazuh, agents, syslog OPNsense, corrélation 100200 | P1-C1 | C | C1 | P2 validé | alerte 100200 déclenchée | P1-C1-01..03 | Zakaria | 8 |
 | LO-11 | Bonus : rotation clés WireGuard | P1-B1 | B | B4 | challenges validés | journal de rotation daté | P1-B1-02 | Zakaria | 2 |
 | LO-12 | Bonus : TOTP SSH sur toutes les VM Linux | P2-B1 | B | B3 | idem | connexion exige le code | P2-B1-01 | Zakaria | 3 |

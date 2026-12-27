@@ -1,5 +1,12 @@
 # Journal de bord
 
+### 2026-12-27 — DC GRP04 : vérification avant promotion, tunnel wg-prod recréé
+
+- `01a-verification-avant-promotion.ps1` exécuté sur `ATL-DC-GRP04` : nom d'hôte et fuseau `Morocco Standard Time` conformes, rôles `AD-Domain-Services`, `DNS` et `RSAT-AD-PowerShell` installés, `Members` renseignés dans `00-config.ps1`, scripts `02` à `09` présents dans `C:\ZALS\identity\ad`. Forêt AD toujours pas créée.
+- 2 contrôles bloquants relevés par le script : aucun service `WireGuardTunnel*` sur le DC (`wg.exe show all` vide, seul `WireGuardManager` est présent) et DNS OPNsense `10.100.0.33:53` injoignable.
+- Tunnel `wg-prod` supprimé puis recréé le 2026-12-27 avec une nouvelle paire de clés générée sur le DC (clé privée jamais versionnée) : adresse `10.100.0.34/27`, clé publique serveur inchangée, endpoint `zals-grp04.ddns.net:51821`, `AllowedIPs = 0.0.0.0/0`, keepalive 25, sans DNS forcé sur l'interface. Nouvelle clé publique du DC consignée dans `inventory/wireguard-public-keys.md` et transmise à Louki pour remplacer l'ancienne dans le peer `atl-dc-GRP04` de l'instance `wg-prod` d'OPNsense (`AllowedIPs 10.100.0.34/32`) ; handshake et redirection UDP 51821 restent à vérifier après cette mise à jour.
+- Promotion toujours bloquée dans l'attente du tunnel `wg-prod` fonctionnel. Snapshot avant promotion à prendre, mot de passe DSRM au coffre KeePassXC et plan P5 à confirmer. Aucune tâche clôturée par cette entrée.
+
 ### 2026-12-21 — DC GRP04 préparé, promotion AD en attente du tunnel wg-prod
 
 - `atl-dc-GRP04` sous Windows Server 2025 : nom d'hôte et fuseau `Morocco Standard Time` conformes, rôles `AD-Domain-Services`, `DNS` et `RSAT-AD-PowerShell` installés, forêt AD pas encore créée.

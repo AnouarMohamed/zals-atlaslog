@@ -1,5 +1,15 @@
 # Journal de bord
 
+### 2026-12-27 — Matrice alias et règles par interface : preuves partielles `LO-05`
+
+- **Auteur** : Abdel-hamid Mahamat Louki (`louki-abdelhamid`)
+- **Relecteur** : Anouar Mohamed — relecture en attente
+- **Livrable / Référence** : `LO-05` (`P1-S5`, `P1 §10`, prérequis `LO-03`, preuves `P1-S5-01`, `P1-S5-03`) — **statut partiel, non validé**.
+- **Ce qui est constaté sur les captures** :
+  - [P1-S5-01](../evidence/P1/P1-S5-01_opnsense-alias-regles-matrice_20261227_louki.png) : page `Pare-feu: Alias` (onglet `Alias`), 19 alias visibles sur 34 déclarés : hôtes `H_ADMIN` (`10.100.0.4`), `H_CLI` (`10.100.0.162`), `H_DB` (`10.100.0.67`), `H_DC` (`10.100.0.34`), `H_K3S` (`10.100.0.130`), `H_PING_TARGETS`, `H_SIEM` (`10.100.0.3`), `H_SSH_TARGETS`, `H_WEB` (`10.100.0.66`) ; réseaux `NET_APP` (`10.100.0.128/27`), `NET_DMZ` (`10.100.0.64/27`), `NET_EXT` (`10.100.0.160/27`), `NET_MGMT` (`10.100.0.0/27`), `NET_PROD` (`10.100.0.32/27`), `RFC1918` ; ports `P_AD`, `P_HTTP_HTTPS` (`80 443`), `P_SSH_RDP` (`22 3389`), `P_WG`. Tous sont `Activé` et portent `Dernière mise à jour = 2026-12-20 16:52:23` (aucune modification le 27/12 démontrée). La capture ne montre **ni les règles par interface, ni l'export**.
+  - [P1-S5-03](../evidence/P1/P1-S5-03_flows-sh-pass-et-refus-journalises_20261227_louki.png) : page `Pare-feu: Fichiers journaux: Vue en direct`, filtre `dst contient "10.100.0.66"`. Flux `F12` (TCP `10.100.0.162` → `10.100.0.66:8443`) et `F13` (TCP → `:8080`) en `pass` sur `WG_EXT` (21:18:16 et 21:18:18) ; refus `F22 - Zone EXT non fiable (interdit + log)` journalisés en `block` sur `WG_EXT` pour TCP `10.100.0.162` → `10.100.0.66:22` et `:5000` (21:18:16 et 21:18:18). Lignes `WG_DMZ` `let out anything from firewall host itself` (réflexion NAT et UDP `10.100.0.65:41641` → `10.100.0.66:41641`). La capture **ne montre pas de sortie de `flows.sh`** et ne contient aucun résultat `PASS`.
+- **Limites et éléments manquants** : `tests/p1/flows.sh` et `tests/p1/resultats-20261227.md` absents (`tests/p1/` ne contient que `.gitkeep`) ; pas de capture des règles par interface avec `Fxx` et `Log` ; pas de capture de l'export (`network/opnsense/backup_config/config-atl-vpn-GRP04.grp04.atlaslog.local-20261227105357.xml`, chiffré, est ignoré par `.gitignore` et antérieur aux captures) ; refus journalisés démontrés pour deux flux seulement (`:22`, `:5000` vers `10.100.0.66`). Synthèse complète dans [Preuves LO-05 — matrice de flux](02-Playbook/Preuves-LO-05-matrice-flux.md).
+
 ### 2026-12-27 — Documentation du réseau overlay Tailscale (`P1-TS`)
 
 - **Auteur** : Abdel-hamid Mahamat Louki (`louki-abdelhamid`)

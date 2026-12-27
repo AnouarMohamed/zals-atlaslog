@@ -1,0 +1,14 @@
+# /etc/wireguard/wg0.conf — [atl-db-GRP04]   (droits 600, propriétaire root)
+[Interface]
+Address    = 10.100.0.67/27
+PrivateKey = <VAULT:wg/atl-db>
+# DNS : toutes les requêtes passent par OPNsense une fois le tunnel monté
+PostUp     = resolvectl dns %i 10.100.0.65; resolvectl domain %i "~."; resolvectl default-route ens33 false
+PostDown   = resolvectl revert %i; resolvectl default-route ens33 true
+
+[Peer]
+# OPNsense, instance wg-dmz
+PublicKey           = <clé publique de l'instance wg-dmz>
+Endpoint            = {{DDNS_HUB}}:51822
+AllowedIPs          = 0.0.0.0/0
+PersistentKeepalive = 25

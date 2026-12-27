@@ -1,0 +1,20 @@
++ hostname
+atl-db-GRP04
++ date -u +%FT%TZ
+2026-12-27T15:43:25Z
++ systemctl stop postgresql@16-main
++ umount /var/lib/postgresql
++ cryptsetup close pgdata
++ lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS /dev/disk/by-id/virtio-ATLASLOGDBDATA
+NAME SIZE FSTYPE      MOUNTPOINTS
+vdb   10G crypto_LUKS 
++ mount -o ro /dev/disk/by-id/virtio-ATLASLOGDBDATA /run/atlaslog-luks/test-mount
+mount: /run/atlaslog-luks/test-mount: unknown filesystem type 'crypto_LUKS'.
+       dmesg(1) may have more information after failed mount system call.
++ test '!' -b /dev/mapper/pgdata
++ set +x
++ findmnt -n -M /var/lib/postgresql
+/var/lib/postgresql /dev/mapper/pgdata ext4   rw,nosuid,nodev,noexec,relatime
++ sudo -u postgres psql -XAtd atlasapp -c 'SELECT count(*) FROM customer;'
+200
++ set +x

@@ -1,0 +1,16 @@
+AtlasLog GRP04 - Authorized access only.
+Activity may be logged and monitored.
+atl-web-GRP04
+2026-12-27T15:43:59Z
+permitrootlogin no
+passwordauthentication no
+allowgroups zals-admins
+authenticationmethods publickey
+0
+User nobody is not allowed to run sudo on atl-web-GRP04.
+
+Password-only SSH from PC-ANOUAR to 192.168.122.49
+AtlasLog GRP04 - Authorized access only.
+Activity may be logged and monitored.
+anouar@192.168.122.49: Permission denied (publickey).
+password-only SSH exit=255

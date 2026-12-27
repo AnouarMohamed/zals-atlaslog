@@ -1,0 +1,13 @@
+atl-web-GRP04
+2026-12-27T15:57:21Z
+$ openssl s_client -connect 127.0.0.1:8443 -servername www.grp04.atlaslog.local -tls1 -verify_hostname www.grp04.atlaslog.local
+4067D940AE740000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:1599:SSL alert number 70
+$ openssl s_client -connect 127.0.0.1:8443 -servername www.grp04.atlaslog.local -tls1_1 -verify_hostname www.grp04.atlaslog.local
+40479623B2720000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:1599:SSL alert number 70
+$ openssl s_client -connect 127.0.0.1:8443 -servername www.grp04.atlaslog.local -tls1_2 -verify_hostname www.grp04.atlaslog.local
+Protocol version: TLSv1.2
+Verification: OK
+$ openssl s_client -connect 127.0.0.1:8443 -servername www.grp04.atlaslog.local -tls1_3 -verify_hostname www.grp04.atlaslog.local
+Protocol version: TLSv1.3
+Verification: OK
+check_exit=0

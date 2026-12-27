@@ -1,0 +1,4 @@
+AtlasLog GRP04 - Authorized access only.
+Activity may be logged and monitored.
+Données fictives chargées.
+customers=200 app_users=2 invalid_bcrypt=0

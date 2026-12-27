@@ -1,0 +1,11 @@
+atl-db-GRP04
+2026-12-27T15:57:39Z
+Local TCP source test as svc-web, sslmode=disable
+WARNING: password file "/dev/null" is not a plain file
+psql: error: connection to server at "10.100.0.67", port 5432 failed: FATAL:  no pg_hba.conf entry for host "10.100.0.67", user "svc-web", database "atlasapp", no encryption
+psql_exit=2
+Local TCP source test as svc-web, sslmode=verify-full
+WARNING: password file "/dev/null" is not a plain file
+psql: error: connection to server at "10.100.0.67", port 5432 failed: FATAL:  no pg_hba.conf entry for host "10.100.0.67", user "svc-web", database "atlasapp", SSL encryption
+psql_exit=2
+check_exit=0

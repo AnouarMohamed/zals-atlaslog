@@ -1,0 +1,16 @@
+AtlasLog GRP04. Access to this private system is restricted to authorized users.
+By continuing you consent to monitoring and audit logging. Unauthorized access is prohibited under the project security policy.
+atl-web-GRP04
+2026-12-27T16:16:13Z
+/usr/bin/tcpdump
+UDP WireGuard header summary on tailscale0 (no packet payload)
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on tailscale0, link-type RAW (Raw IP), snapshot length 262144 bytes
+16:16:15.288573 IP 100.66.160.42.55395 > 100.82.28.102.51822: UDP, length 148
+16:16:20.920178 IP 100.66.160.42.55395 > 100.82.28.102.51822: UDP, length 148
+16:16:26.040227 IP 100.66.160.42.55395 > 100.82.28.102.51822: UDP, length 148
+
+3 packets captured
+3 packets received by filter
+0 packets dropped by kernel
+WireGuard last handshake epoch: 0

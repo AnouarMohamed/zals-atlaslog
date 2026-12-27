@@ -1,0 +1,33 @@
+AtlasLog GRP04. Access to this private system is restricted to authorized users.
+By continuing you consent to monitoring and audit logging. Unauthorized access is prohibited under the project security policy.
+Host: atl-web-GRP04
+2026-12-27T15:54:25Z
+/home/anouar/atl-web.cert.pem: OK
+Updating certificates in /etc/ssl/certs...
+0 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+Signed leaf matches the existing service private key
+Key metadata: 600 root:root /etc/nginx/tls/atl-web.key.pem
++ nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
++ systemctl enable --now nginx
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service → /usr/lib/systemd/system/nginx.service.
++ systemctl reload nginx
++ systemctl is-active nginx
+active
++ envfile=/etc/atlasapp/env
++ grep -E '^DB_HOST=|^DB_SSLMODE=' /etc/atlasapp/env
+DB_HOST=10.100.0.67
+DB_SSLMODE=verify-full
++ grep -q '^DB_PASSWORD=.' /etc/atlasapp/env
++ systemd-analyze verify /opt/atlasapp/atlasapp-p3.service
++ install -m 0644 /opt/atlasapp/atlasapp-p3.service /etc/systemd/system/atlasapp.service
++ systemctl daemon-reload
++ systemctl restart atlasapp.service
++ systemctl is-active atlasapp.service
+active
++ rm -f /tmp/user/0/tmp.Fp3t7oqlfZ

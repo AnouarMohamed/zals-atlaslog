@@ -574,6 +574,12 @@
 - Les deux images portaient initialement le même nom de fichier sur des branches différentes. Elles ont été renommées sans modification de leur contenu pour éviter un remplacement lors de l’intégration.
 - Les captures prouvent la connectivité invitée observée. Elles ne montrent pas le raccordement VMnet2 dans l’hyperviseur ni la totalité de l’installation ; ces preuves restent à fournir avant clôture de LO-01c. Voir [la relecture](02-Playbook/Preuves-LO-01c-connectivite.md).
 
+## 2026-12-27 — Anouar — Audits des CA hors ligne
+
+- atl-ica-GRP04 atteint 75 après un relevé initial à 65. Auditd, comptabilité système et politique nftables documentés. AIDE vérifie ensuite 3 364 entrées sans différence au premier contrôle.
+- atl-rca-GRP04 atteint 76 après des relevés à 59 puis 69. Les index APT et les paquets ont été transférés hors ligne. Le dernier paquet compté par apt-check, libdrm-amdgpu1, est arrivé comme nouvelle dépendance de la mise à jour de fwupd. Le relevé apt-check transmis après installation ne liste plus de mise à jour de sécurité standard. Le rapport Lynis final ne contient plus PKGS-7392 et conserve FIRE-4512.
+- Les captures et extraits TXT des deux CA figurent dans l’index des preuves. Les trois VM d’Anouar atteignent le seuil Lynis de 75. Les autres validations AN-09, dont les tests d’administration liés au VPN et la relecture de l’équipe, restent ouvertes.
+
 ## Modèle d’entrée
 
 ### AAAA-MM-JJ — séance N — prénom

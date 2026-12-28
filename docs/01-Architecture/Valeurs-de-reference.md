@@ -12,9 +12,9 @@ tags: [zals, reference, adressage]
 
 | Variable              | Valeur                                                                              | Remarque                                                     |
 | --------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `GRP04`               | à recevoir de l'enseignant (ex. `GRP03`)                                            | obligatoire pour toute notation (CdC §6.1)                   |
-| `04`                  | numéro seul (ex. `03`)                                                              |                                                              |
-| `grp04`               | minuscules (ex. `grp03`)                                                            | pour le DNS et le cloud                                      |
+| `GRP04`               | identifiant officiel du groupe                                                     | obligatoire pour toute notation (CdC §6.1)                   |
+| `04`                  | numéro seul                                                                         |                                                              |
+| `grp04`               | minuscules                                                                          | pour le DNS et le cloud                                      |
 | Nom d'équipe          | `ZALS`                                                                              | utilisé dans les documents, **jamais** à la place de `GRP04` |
 | Domaine AD            | `grp04.atlaslog.local`                                                              | NetBIOS : `GRP04`                                            |
 | DN des certificats    | `O=Université Mundiapolis, OU=3ALI-SEC-2627, CN=<fqdn>`                             | valeur littérale du CdC §6.1                                 |

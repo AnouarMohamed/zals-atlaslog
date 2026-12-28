@@ -9,12 +9,12 @@
 
 | Date | VM | Nom du snapshot | Avec mémoire ? | Auteur | Motif | Supprimé le |
 |---|---|---|---|---|---|---|
-| 2026-12-20 | atl-dc-GRP04 | 20261220-J1-apres-promotion | non | soufiane | état de référence après promotion AD/DNS | |
+| 2026-12-21 | atl-dc-GRP04 | 20261221-J1-dc-avant-promotion | non | soufiane | état avant promotion AD, à ne jamais restaurer depuis la promotion | |
 | 2026-12-20 | atl-vpn-GRP04 | 20261220-J1-valide | non | louki | jalon P1 validé (à confirmer par Louki) | |
 | 2026-12-20 | atl-siem-GRP04 | 20261220-J1-valide | non | louki | jalon P1 validé (à confirmer par Louki) | |
 | 2026-12-20 | atl-admin-GRP04 | 20261220-J1-valide | non | louki | jalon P1 validé (à confirmer par Louki) | |
 
-> Les lignes ci-dessus sont des **exemples à ajuster** par chaque responsable lors de
+> Les lignes de `atl-vpn`, `atl-siem` et `atl-admin` sont des **exemples à ajuster** par chaque responsable lors de
 > la mise en conformité (P4-S3) : ne conserver que les snapshots réellement présents
 > dans le Snapshot Manager, puis mettre à jour la colonne « Supprimé le ».
 

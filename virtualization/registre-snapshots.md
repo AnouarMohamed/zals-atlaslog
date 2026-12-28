@@ -10,6 +10,7 @@
 | Date | VM | Nom du snapshot | Avec mémoire ? | Auteur | Motif | Supprimé le |
 |---|---|---|---|---|---|---|
 | 2026-12-21 | atl-dc-GRP04 | 20261221-J1-dc-avant-promotion | non | soufiane | état avant promotion AD, à ne jamais restaurer depuis la promotion | |
+| 2026-12-28 | atl-dc-GRP04 | 20261228-J6-dc-apres-durcissement | non | soufiane | dernier jalon validé (AD, GPO, pare-feu, PingCastle « après »), DC — ne jamais restaurer | |
 | 2026-12-20 | atl-vpn-GRP04 | 20261220-J1-valide | non | louki | jalon P1 validé (à confirmer par Louki) | |
 | 2026-12-20 | atl-siem-GRP04 | 20261220-J1-valide | non | louki | jalon P1 validé (à confirmer par Louki) | |
 | 2026-12-20 | atl-admin-GRP04 | 20261220-J1-valide | non | louki | jalon P1 validé (à confirmer par Louki) | |

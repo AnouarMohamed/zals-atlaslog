@@ -1,0 +1,22 @@
+{
+    "Date":  "2026-12-21T13:39:23",
+    "PC":  "PC-ZAKARIA",
+    "OS":  {
+               "Caption":  "Microsoft Windows 11 Home",
+               "Version":  "10.0.26300"
+           },
+    "CPU":  {
+                "Name":  "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+                "NumberOfCores":  4,
+                "NumberOfLogicalProcessors":  8,
+                "VirtualizationFirmwareEnabled":  false
+            },
+    "System":  {
+                   "TotalPhysicalMemory":  8268005376,
+                   "HypervisorPresent":  true
+               },
+    "FreeGiB_C":  289.06,
+    "VMware":  "26.0.1 build-25688693",
+    "VMnet8":  "192.168.144.1",
+    "NAT":  "ip = 192.168.144.2/24"
+}

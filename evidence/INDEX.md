@@ -1,5 +1,9 @@
 # Index des preuves
 
+### P4-S2 — ZA-00 · Zakaria · 2026-12-21
+
+[Relevé matériel, VMware et NAT](P0/P0-01-01_PC-ZAKARIA_20261221_zakaria.json) (P0-01-01). Captures P0-01-01 et P0-02-01 à joindre avant revue par Anouar.
+
 Chaque preuve est ajoutée ici avec sa capture ou sa sortie texte. Le relecteur valide le résultat avant le merge.
 
 Les captures PNG constituent les preuves visuelles. Les rapports JSON et journaux TXT sont des compléments techniques, ils ne remplacent pas une capture exigée par le playbook. Les relevés initiaux ou en erreur sont conservés comme historique et ne décrivent pas nécessairement l'état final.

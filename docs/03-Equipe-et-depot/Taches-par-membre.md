@@ -67,7 +67,7 @@ flowchart LR
 | ID | Tâche | Exig. | Niv. | Phase | Dépend de | Critère d'acceptation | Preuve | Relecteur | h |
 |---|---|---|---|---|---|---|---|---|---|
 | SO-00 | Inventaire PC, VMware | P4-S2 | S | P0 | — | — | P0-01, P0-02 | Anouar | 1 |
-| SO-01 | Installer Windows Server 2022, rôles, WireGuard (kill-switch) | P1-S3 | S | P0-07d, P1 §4.2 | LO-02 | handshake ; `ping 10.100.0.33` | P1-S3-01 (dc) | Louki | 4 |
+| SO-01 | Installer Windows Server 2025, rôles, WireGuard (kill-switch) | P1-S3 | S | P0-07d, P1 §4.2 | LO-02 | handshake ; `ping 10.100.0.33` | P1-S3-01 (dc) | Louki | 4 |
 | SO-02 | Promotion AD, DNS, NTP, enregistrements, écoute DNS sur .34 seulement | — | S | P1 §5.2 | SO-01 | `nslookup` ne renvoie que .34 ; `w32tm` OK | P1-05-01 | Zakaria | 3 |
 | SO-02b | **PingCastle « avant » juste après la promotion** | P5-S4 | S | P5-S4a | SO-02 | rapport initial | P5-S4-01 | Anouar | 1 |
 | SO-03 | Pare-feu Windows restreint | P1-S5 | S | P1 §10.3 | LO-05 | `dcdiag /test:dns` OK ; refus journalisés | P1-S5-02 | Louki | 2 |

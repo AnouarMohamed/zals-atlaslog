@@ -45,7 +45,7 @@ tags: [zals, reference, adressage]
 | `atl-vpn-GRP04` | atl-vpn01 (remplacé par OPNsense) | OPNsense 26.x ⚠ | 2 | 3 Go | 40 Go | Louki | toutes | .2 / .33 / .65 / .161 (/.129) | WAN Bridged + VMnet2 |
 | `atl-siem-GRP04` | atl-siem01 | Ubuntu Server 24.04 LTS | 2 (4 si possible) | 4 Go | 50 Go | Louki | MGMT | 10.100.0.3 | VMnet2 uniquement |
 | `atl-admin-GRP04` | ajout (poste d'administration) | Ubuntu 24.04 + Xfce | 2 | 2 Go | 25 Go | Louki | MGMT | 10.100.0.4 | VMnet2 uniquement |
-| `atl-dc-GRP04` | atl-dc01 | Windows Server 2022 Éval. | 2 | 4 Go | 40 Go | Soufiane | PROD | 10.100.0.34 | NAT + WireGuard |
+| `atl-dc-GRP04` | atl-dc01 | Windows Server 2025 Éval. | 2 | 4 Go | 40 Go | Soufiane | PROD | 10.100.0.34 | NAT + WireGuard |
 | `atl-web-GRP04` | atl-web01 | Ubuntu Server 24.04 LTS | 1 | 1 Go | 15 Go | Zakaria | DMZ | 10.100.0.66 | NAT + WireGuard |
 | `atl-db-GRP04` | atl-db01 | Ubuntu Server 24.04 LTS | 1 | 1 Go | 20 Go + 10 Go (LUKS) | Zakaria | DMZ | 10.100.0.67 | NAT + WireGuard |
 | `atl-cli-GRP04` | atl-cli01 (client de test) | Ubuntu 24.04 + outils de test | 1 | 2 Go | 20 Go | Anouar | EXT | 10.100.0.162 | NAT + WireGuard |

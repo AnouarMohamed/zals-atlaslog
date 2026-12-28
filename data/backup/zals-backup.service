@@ -1,0 +1,9 @@
+[Unit]
+Description=ZALS PostgreSQL backup to USB and S3 with Restic
+Wants=network-online.target
+After=network-online.target postgresql.service
+RequiresMountsFor=/srv/backup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/zals-backup.sh

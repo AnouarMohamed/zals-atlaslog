@@ -1,0 +1,1159 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Encodage, langue, polices -------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Mise en page ---------------------------------------------------------
+\usepackage[a4paper,margin=2.1cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs,longtable,array,tabularx,multirow}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{listings}
+\usepackage[hidelinks,colorlinks=true,linkcolor=zalsblue,urlcolor=zalsblue,citecolor=zalsblue]{hyperref}
+
+% --- Couleurs et styles ---------------------------------------------------
+\definecolor{zalsblue}{RGB}{20,62,110}
+\definecolor{zalslight}{RGB}{235,241,248}
+\definecolor{zalsgreen}{RGB}{22,110,70}
+\definecolor{zalsorange}{RGB}{160,86,10}
+\definecolor{zalsred}{RGB}{150,35,45}
+
+\titleformat{\section}{\Large\bfseries\color{zalsblue}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{zalsblue}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{zalsblue}}{\thesubsubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{zalsblue}AtlasLog -- GRP04 / ZALS}
+\fancyhead[R]{\small\color{zalsblue}Analyse du projet -- 2026--2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\emergencystretch}{4em}
+\tolerance=2000
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\captionsetup{font=small,labelfont={bf,color=zalsblue}}
+
+\newcommand{\OK}{\textcolor{zalsgreen}{\textbf{Validé}}}
+\newcommand{\PART}{\textcolor{zalsorange}{\textbf{Partiel}}}
+\newcommand{\ENC}{\textcolor{zalsorange}{\textbf{En cours}}}
+\newcommand{\NON}{\textcolor{zalsred}{\textbf{Non démontré}}}
+\newcommand{\ATT}{\textcolor{zalsred}{\textbf{En attente}}}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{zalsblue!35},
+  backgroundcolor=\color{zalslight},
+  keywordstyle=\color{zalsblue}\bfseries,
+  commentstyle=\color{zalsgreen},
+  showstringspaces=false
+}
+
+\begin{document}
+
+% =========================================================================
+% PAGE DE GARDE
+% =========================================================================
+\begin{titlepage}
+\centering
+\thispagestyle{empty}
+{\large\color{zalsblue}\textbf{UNIVERSITÉ MUNDIAPOLIS}}\\[0.25cm]
+{\large 3ACI INFO -- Option Sécurité}\\[0.15cm]
+{\large Année universitaire 2026--2027}\\[1.1cm]
+\rule{\linewidth}{0.6pt}\\[0.45cm]
+{\Huge\bfseries Rapport d'analyse du projet AtlasLog}\\[0.35cm]
+{\Large Sécurisation de bout en bout d'une infrastructure hybride de PME}\\[0.3cm]
+{\large\color{zalsblue}\textbf{Groupe GRP04 -- Équipe ZALS}}\\[0.45cm]
+\rule{\linewidth}{0.6pt}\\[1.4cm]
+
+\begin{tabular}{r@{\hspace{0.7cm}}l}
+\textbf{Module :} & Sécurité des infrastructures et Cloud\\
+\textbf{Projet :} & Projet intégrateur\\
+\textbf{Enseignant encadrant :} & \textbf{M. Saad KHoudali}\\[0.15cm]
+\textbf{Équipe :} & Abdel-hamid Mahamat Louki\\
+ & Anouar Mohamed\\
+ & Soufiane Majd\\
+ & Zakaria Bouzoubaa\\[0.15cm]
+\textbf{Date du rapport :} & 28 décembre 2026\\
+\textbf{Base d'analyse :} & dépôt \texttt{zals-atlaslog}, branche \texttt{main}\\
+ & commit \texttt{dbd5017} du 27 décembre 2026\\
+\end{tabular}
+
+\vfill
+\fcolorbox{zalsblue!45}{zalslight}{\parbox{0.88\linewidth}{\small
+\textbf{Objet du document.} Ce rapport propose une analyse transverse du projet
+AtlasLog : architecture cible, choix techniques, état réel de réalisation,
+preuves archivées, écarts, limites et risques résiduels. Il s'appuie sur le
+contenu du dépôt Git, de l'index des preuves et du journal de bord ; il ne
+remplace pas les livrables officiels du cahier des charges.
+}}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =========================================================================
+\section*{Résumé exécutif}
+\addcontentsline{toc}{section}{Résumé exécutif}
+% =========================================================================
+
+Le projet \textbf{AtlasLog} (groupe \textbf{GRP04}, équipe \textbf{ZALS}) vise à
+concevoir, construire et auditer une infrastructure hybride de PME segmentée en
+zones de sécurité, avec administration centralisée, PKI interne à deux niveaux,
+supervision SIEM et sauvegardes hors site. Le dépôt \texttt{zals-atlaslog}
+regroupe l'architecture, les playbooks, le backlog, les preuves et les scripts
+qui accompagnent cette réalisation.
+
+L'analyse du dépôt au 28 décembre 2026 montre un projet \textbf{largement
+engagé mais non finalisé}. Les fondations architecturales sont solides et
+cohérentes : segmentation en cinq zones (MGMT, PROD, DMZ, EXT, APP), politique
+« deny-by-default », filtrage centralisé sur OPNsense complété par des
+pare-feu locaux, tunnels WireGuard par zone, PKI hors ligne, PostgreSQL chiffré
+par LUKS2 et sauvegardes 3-2-1 vérifiées. Plusieurs piliers sont toutefois
+encore en cours de validation ou reposent sur des preuves partielles : la
+matrice de flux complète, la capture Wireshark du chiffrement WireGuard, la
+vérification de bout en bout de la publication web, le durcissement et
+l'identité Active Directory, ainsi que les challenges et bonus.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}p{5.3cm}X@{}}
+\toprule
+\textbf{Indicateur} & \textbf{Constat au 28/12/2026} \\
+\midrule
+Dépôt Git & 173 commits sur \texttt{main} (du 9 au 27 décembre 2026), 4 membres contributeurs, 35 PR : 17 fusionnées, 16 ouvertes, 2 fermées. \\
+Preuves archivées & 245 fichiers dans \texttt{evidence/} : 186 captures PNG, 43 journaux TXT, 6 rapports JSON, 2 documents Markdown dont \texttt{INDEX.md}, 8 fichiers \texttt{.gitkeep}. \\
+Architecture & 10 VM sur 4 postes, 5 zones, 4 instances WireGuard, 28 lignes de flux (F01--F27 et F99), 14 écarts déclarés. \\
+Socles réseaux et PKI & PKI racine + émettrice hors ligne opérationnelle ; certificats web, PostgreSQL et GUI émis et vérifiés ; révocation testée. \\
+Réseau et périmètre & WireGuard opérationnel (handshakes des 4 peers), NAT configuré ; Wireshark, matrice complète et recette finale de publication encore ouverts. \\
+Systèmes & Lynis au-dessus du seuil de 75 sur \texttt{atl-siem} (78), \texttt{atl-admin} (81), \texttt{atl-web}/\texttt{atl-db} (76) et \texttt{atl-cli} (82). \\
+Données & LUKS2 deux slots, PostgreSQL TLS/SCRAM et bcrypt coût 12, sauvegarde USB + S3 et restauration contrôlée ; derniers compléments à collecter. \\
+Identité et cloud & Cloud AWS largement documenté (S3, VPC, CloudTrail/EventBridge/SNS) avec relectures en attente ; AD/PingCastle réalisés sur une branche non encore fusionnée. \\
+\bottomrule
+\end{tabularx}
+\caption{Synthèse des indicateurs clés du projet AtlasLog.}
+\end{table}
+
+\textbf{Appréciation générale.} La démarche documentaire est remarquable :
+traçabilité des preuves, index unique, journal de bord, revue croisée et
+protection de la branche \texttt{main}. Le principal enjeu n'est plus la
+conception mais la \textbf{consolidation des preuves} et la \textbf{fermeture
+des tâches partielles} avant la soutenance.
+
+% =========================================================================
+\section{Introduction et cadre de l'analyse}
+% =========================================================================
+
+\subsection{Contexte et objectifs du projet}
+
+Le cahier des charges du module \emph{Sécurité des infrastructures et Cloud}
+demande la sécurisation de bout en bout d'une infrastructure hybride de PME.
+Le groupe ZALS a choisi de bâtir un laboratoire réaliste autour d'une
+entreprise fictive, \textbf{AtlasLog}, avec un identifiant de groupe
+\texttt{GRP04} et un domaine Active Directory
+\texttt{grp04.atlaslog.local}. L'infrastructure répartit les machines sur les
+postes des quatre membres, reliés par des tunnels WireGuard et un réseau
+overlay Tailscale.
+
+Les objectifs poursuivis sont :
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+  \item segmenter le système d'information en zones de confiance et appliquer
+        une politique de filtrage \textbf{deny-by-default} ;
+  \item sécuriser l'administration avec une PKI interne à deux niveaux, des
+        accès SSH par clé et un poste d'administration dédié ;
+  \item protéger les données (LUKS2, bcrypt, TLS PostgreSQL, sauvegardes
+        chiffrées 3-2-1) ;
+  \item superviser l'activité (Suricata, Wazuh, journaux OPNsense) ;
+  \item maîtriser l'identité et le cloud (Active Directory, IAM AWS, audit
+        Prowler) ;
+  \item produire des preuves vérifiables et faire vivre un dépôt Git
+        reproductible.
+\end{itemize}
+
+\subsection{Méthode et périmètre de l'analyse}
+
+L'analyse a été conduite à partir de la branche \texttt{main} du dépôt
+\texttt{zals-atlaslog}, synchronisée avec \texttt{origin/main} au commit
+\texttt{dbd5017} du 27 décembre 2026. Toutes les références distantes ont été
+récupérées (\texttt{git fetch --prune}) et les branches ouvertes ont été
+inspectées afin de distinguer ce qui est intégré de ce qui reste en cours.
+Les 35 \emph{pull requests} du dépôt ont été recensées via l'interface GitHub.
+
+Le travail s'appuie sur :
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.15em]
+  \item le \textbf{dossier d'architecture} et les \textbf{valeurs de référence} ;
+  \item les \textbf{playbooks P0 à P6}, les challenges et les bonus ;
+  \item l'\textbf{index des preuves} et les fichiers de \texttt{evidence/} ;
+  \item le \textbf{journal de bord} et les décisions d'architecture ;
+  \item les \textbf{scripts et configurations} versionnés (PKI, durcissement,
+        sauvegardes, cloud) ;
+  \item la \textbf{revue des PR de Zakaria} et les branches distantes ouvertes.
+\end{enumerate}
+
+\textbf{Limites de méthode.} Les statuts présentés ci-après reflètent ce que
+les documents du dépôt affirment et démontrent. Aucune VM, aucun compte cloud
+et aucun équipement réseau n'a été re-testé lors de cette analyse. Les
+éléments en attente de relecture ou de capture sont signalés comme
+\emph{partiels} ou \emph{en attente}, jamais comme validés.
+
+\subsection{Organisation du dépôt et gouvernance}
+
+Le dépôt est privé et utilise une branche \texttt{main} protégée : toute
+modification passe par une branche et une \emph{pull request} relue par un autre
+membre. Un contrôle \texttt{gitleaks} est configuré en \emph{pre-commit} pour
+empêcher la fuite de secrets. Les identifiants de preuves suivent le schéma
+\texttt{P\{0-6\}-Sxx-nn} suivi de \texttt{\_<vm>}, \texttt{\_<AAAAMMJJ>} et
+\texttt{\_<prenom>}, et sont référencés dans \texttt{evidence/INDEX.md}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Élément} & \textbf{Contenu analysé} \\
+\midrule
+Documentation & \texttt{docs/} : 31 fichiers Markdown (architecture, playbook, backlog, rapport, annexes, décisions, journal). \\
+Preuves & \texttt{evidence/} : 245 fichiers répartis en P0 (12), P1 (94), P2 (47), P3 (33), P4 (4), P5 (1), P6 (52), BONUS (1). \\
+Code et configuration & \texttt{pki/} (25 fichiers), \texttt{systems/} (47), \texttt{cloud/} (21), \texttt{data/} (6), \texttt{inventory/} (3), \texttt{virtualization/} (3), \texttt{vars/} (1). \\
+Outils & \texttt{tools/check\_evidence.sh} (contrôle de nommage et de présence dans l'index), \texttt{tools/render.sh}. \\
+Contrôles GitHub & Modèles d'issue et de PR, \texttt{CODEOWNERS} ; pas de workflow CI versionné pour rejouer les contrôles. \\
+\bottomrule
+\end{tabularx}
+\caption{Périmètre documentaire analysé.}
+\end{table}
+
+% =========================================================================
+\section{Architecture proposée et analyse technique}
+% =========================================================================
+
+\subsection{Vue d'ensemble}
+
+L'architecture repose sur un \textbf{hub} hébergé sur le poste de Louki, qui
+porte OPNsense, le SIEM et le poste d'administration. Les autres postes
+n'hébergent que leurs VM métier et rejoignent OPNsense par des tunnels
+WireGuard. Ce choix permet de travailler avec des membres géographiquement
+distants tout en conservant un point de filtrage et de journalisation unique.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=zalsblue!70,rounded corners=3pt,align=center,
+              minimum width=4.4cm,minimum height=0.9cm,fill=zalslight,
+              inner sep=4pt},
+  side/.style={box,minimum width=3.9cm},
+  hub/.style={box,minimum width=3.9cm,minimum height=1.05cm,
+              fill=zalsblue!15,draw=zalsblue,very thick},
+  link/.style={{Latex[length=2mm]}-{Latex[length=2mm]},draw=zalsblue!80,thick},
+  lbl/.style={font=\scriptsize,text=zalsblue,fill=white,inner sep=1.5pt}
+]
+  \node[side] (inet) at (-4.4,2.4) {Internet / Box\\\scriptsize DDNS + UDP 51821--51824};
+  \node[hub] (opn) at (-4.4,0) {\textbf{atl-vpn-GRP04}\\\scriptsize OPNsense\\\scriptsize WireGuard, NAT, Suricata};
+  \node[side,dashed] (pki) at (-4.4,-2.4) {\textbf{PKI hors ligne}\\\scriptsize atl-rca + atl-ica (0 NIC)};
+
+  \node[box] (mgmt) at (5.2,2.4) {\textbf{MGMT} 10.100.0.0/27\\\scriptsize atl-siem .3 ; atl-admin .4};
+  \node[box] (prod) at (5.2,1.2) {\textbf{PROD} 10.100.0.32/27\\\scriptsize atl-dc .34};
+  \node[box] (dmz)  at (5.2,0)   {\textbf{DMZ} 10.100.0.64/27\\\scriptsize atl-web .66 ; atl-db .67};
+  \node[box] (ext)  at (5.2,-1.2) {\textbf{EXT} 10.100.0.160/27\\\scriptsize atl-cli .162};
+  \node[box,dashed] (app) at (5.2,-2.4) {\textbf{APP} (bonus) 10.100.0.128/27\\\scriptsize atl-k3s .130};
+
+  \draw[link] (inet) -- node[right,lbl,pos=0.5]{WAN} (opn);
+  \draw[link,dashed] (pki) -- node[right,lbl,pos=0.5,align=left]{USB chiffrée\\transfert public} (opn);
+  \draw[link] (opn.east) -- node[above,lbl,pos=0.52]{LAN (VMnet2)} (mgmt.west);
+  \draw[link] (opn.east) -- node[above,lbl,pos=0.52]{WG\_PROD} (prod.west);
+  \draw[link] (opn.east) -- node[above,lbl,pos=0.52]{WG\_DMZ} (dmz.west);
+  \draw[link] (opn.east) -- node[above,lbl,pos=0.52]{WG\_EXT} (ext.west);
+  \draw[link,dashed] (opn.east) -- node[above,lbl,pos=0.52]{WG\_APP (bonus)} (app.west);
+\end{tikzpicture}
+\caption{Vue simplifiée de l'architecture logique AtlasLog. Toute
+communication inter-zones traverse OPNsense ; seuls les flux strictement
+nécessaires sont autorisés. Les pointillés signalent la PKI hors ligne
+(transfert par USB) et le bonus APP (K3s) abandonné.}
+\label{fig:architecture}
+\end{figure}
+
+\textbf{Points forts.} La séparation des rôles est claire : OPNsense pour le
+filtrage, Suricata pour la détection, Wazuh pour la corrélation, les VM
+hors ligne pour la PKI, AWS pour la sauvegarde hors site. Le hub n'expose que
+les ports UDP nécessaires aux tunnels. Les flux web et base de données sont
+volontairement isolés en DMZ, avec un filtrage applicatif et un chiffrement de
+bout en bout entre les deux machines.
+
+\textbf{Points de vigilance.} Le PC de Louki est un point unique de
+défaillance : s'il est éteint, plus personne ne peut administrer ou superviser
+l'infrastructure. Le budget mémoire de ce poste dépasse la limite fixée par
+le cahier des charges (écart E-03), atténué par l'extinction de
+\texttt{atl-admin} hors séances. L'architecture suppose aussi que les tunnels
+UDP passent par les box des membres ; l'usage de Tailscale comme transport
+sous-jacent a été introduit comme solution pragmatique, mais toutes ses
+preuves ne sont pas encore archivées.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P1/P1-01-01-dashboard_atl-vpn-GRP04_20261220_louki.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P1/P1-01-01-interfaces_atl-vpn-GRP04_20261220_louki.png}
+\end{minipage}
+\caption{État observé d'OPNsense sur \texttt{atl-vpn-GRP04} (captures P1-01-01 du 20/12/2026) : tableau de bord (à gauche) et vue des interfaces (à droite). Le bandeau « Non sécurisé » de la GUI illustre la réserve LO-01 sur le certificat et l'accès HTTPS.}
+\label{fig:opnsense}
+\end{figure}
+
+\subsection{Segmentation et plan d'adressage}
+
+Le plan d'adressage imposé (\texttt{10.100.0.0/24}) est conservé pour les
+adresses clés (.2 OPNsense, .3 SIEM, .34 DC, .66 web, .67 DB). Les zones sont
+attribuées par plage de /27, avec une adaptation documentée (écart E-05) :
+l'attribution se fait par zone de sécurité et non par poste membre.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l l l l X@{}}
+\toprule
+\textbf{Sous-réseau} & \textbf{Zone} & \textbf{Interface OPNsense} & \textbf{Passerelle} & \textbf{Hôtes et transport} \\
+\midrule
+10.100.0.0/27  & MGMT & LAN (\texttt{em1}) & 10.100.0.2 & \texttt{atl-siem} .3, \texttt{atl-admin} .4 ; VMnet2 Host-only \\
+10.100.0.32/27 & PROD & WG\_PROD (\texttt{wg1}) & 10.100.0.33 & \texttt{atl-dc} .34 ; WireGuard \\
+10.100.0.64/27 & DMZ & WG\_DMZ (\texttt{wg2}) & 10.100.0.65 & \texttt{atl-web} .66, \texttt{atl-db} .67 ; WireGuard \\
+10.100.0.96/27 & réservé & -- & -- & non utilisé \\
+10.100.0.128/27 & APP (bonus) & WG\_APP (\texttt{wg0} côté plan) & 10.100.0.129 & \texttt{atl-k3s} .130 ; WireGuard (bonus abandonné) \\
+10.100.0.160/27 & EXT & WG\_EXT (\texttt{wg3}) & 10.100.0.161 & \texttt{atl-cli} .162 ; WireGuard \\
+\bottomrule
+\end{tabularx}
+\caption{Zones de sécurité et plan d'adressage logique.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l l l l X@{}}
+\toprule
+\textbf{VM} & \textbf{Rôle} & \textbf{Poste} & \textbf{Zone} & \textbf{Adresse} & \textbf{OS cible / constaté} \\
+\midrule
+\texttt{atl-vpn-GRP04} & Pare-feu, WG, NAT, Suricata & Louki & toutes & .2 / .33 / .65 / .161 & OPNsense 26.7.11p3 (observé) \\
+\texttt{atl-siem-GRP04} & Wazuh, journaux & Louki & MGMT & 10.100.0.3 & Ubuntu 24.04.5 LTS \\
+\texttt{atl-admin-GRP04} & Administration & Louki & MGMT & 10.100.0.4 & Ubuntu 24.04 + Xfce / Debian 13 constaté \\
+\texttt{atl-dc-GRP04} & AD DS, DNS, Kerberos & Soufiane & PROD & 10.100.0.34 & Windows Server 2022 cible ; 2025 constaté sur branche \\
+\texttt{atl-web-GRP04} & nginx, application Flask & Anouar & DMZ & 10.100.0.66 & Ubuntu Server 24.04.5 LTS \\
+\texttt{atl-db-GRP04} & PostgreSQL 16, LUKS2 & Anouar & DMZ & 10.100.0.67 & Ubuntu Server 24.04.5 LTS \\
+\texttt{atl-cli-GRP04} & Client de test, attaquant & Anouar & EXT & 10.100.0.162 & Ubuntu 24.04.5 LTS \\
+\texttt{atl-rca-GRP04} & AC racine hors ligne & Anouar & -- & aucune NIC & Ubuntu 24.04.3 LTS \\
+\texttt{atl-ica-GRP04} & AC émettrice hors ligne & Anouar & -- & aucune NIC & Ubuntu 24.04.5 LTS \\
+\texttt{atl-k3s-GRP04} & Bonus K3s (abandonné) & Anouar & APP & 10.100.0.130 & Ubuntu 24.04 + K3s \\
+\bottomrule
+\end{tabularx}
+\caption{Inventaire cible des machines virtuelles (source : valeurs de référence et inventaire daté).}
+\end{table}
+
+\textbf{Écarts constatés dans l'inventaire.} Le déploiement réel s'écarte du
+tableau cible sur plusieurs points documentés : \texttt{atl-web} et
+\texttt{atl-db} ont été construites sur le poste d'Anouar (KVM/libvirt) et non
+sur celui de Zakaria ; \texttt{atl-cli} dispose de 4 vCPU et 4 Gio de RAM
+contre 1 vCPU et 2 Go prévus ; les deux AC hors ligne dépassent les 512 Mo
+cibles (environ 2 Go). Ces écarts doivent être rapprochés du registre des
+écarts et présentés comme des adaptations d'exploitation.
+Par ailleurs, la fiche des valeurs de référence conserve en fin de document une
+section historique décrivant trois instances WireGuard avec des réseaux
+\texttt{10.100.10.x/27} et des ports 51820--51822, alors que les captures du
+27 décembre montrent quatre instances (\texttt{wg0} à \texttt{wg3}) et des
+adresses \texttt{10.100.0.33}, \texttt{.65}, \texttt{.161}. Cette
+incohérence documentaire est signalée dans la section~\ref{sec:limites}.
+
+\subsection{Transport : WireGuard et overlay Tailscale}
+
+Le plan initial prévoit un tunnel WireGuard par zone :
+\texttt{wg-prod} (UDP 51821, \texttt{10.100.0.33/27}, pair \texttt{atl-dc}
+\texttt{10.100.0.34/32}), \texttt{wg-dmz} (UDP 51822,
+\texttt{10.100.0.65/27}, pairs web et db), \texttt{wg-ext} (UDP 51823,
+\texttt{10.100.0.161/27}, pair \texttt{atl-cli}) et, en bonus,
+\texttt{wg-app} (UDP 51824). Une instance supplémentaire \texttt{atl-wg-mgmt}
+(\texttt{wg0}, UDP 51820, \texttt{10.100.10.1/27}) est présente dans
+l'implémentation observée.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l l l l X@{}}
+\toprule
+\textbf{Instance} & \textbf{Interface} & \textbf{Port UDP} & \textbf{Adresse OPNsense} & \textbf{Peers / observations} \\
+\midrule
+\texttt{atl-wg-mgmt} & \texttt{wg0} & 51820 & 10.100.10.1/27 & aucun pair actif documenté \\
+\texttt{atl-wg-prod} & \texttt{wg1} & 51821 & 10.100.0.33/27 & \texttt{atl-dc-GRP04} ; handshake 5 s, endpoint Tailscale \\
+\texttt{atl-wg-dmz} & \texttt{wg2} & 51822 & 10.100.0.65/27 & \texttt{atl-web-GRP04} et \texttt{atl-db-GRP04} ; handshakes 99 s et 106 s \\
+\texttt{atl-wg-ext} & \texttt{wg3} & 51823 & 10.100.0.161/27 & \texttt{atl-cli-GRP04} ; handshake 52 s, 1,82 Go envoyés \\
+\bottomrule
+\end{tabularx}
+\caption{Instances WireGuard constatées sur \texttt{atl-vpn-GRP04} (capture P1-S3-01 du 27/12/2026).}
+\end{table}
+
+Les quatre pairs disposent d'un handshake récent dans la capture P1-S3-02.
+Les endpoints observés sont des adresses Tailscale (\texttt{100.x}) : les
+tunnels WireGuard sont donc transportés par un overlay Tailscale, ce qui
+explique aussi les adresses \texttt{100.x} portées par les VM. Cette
+combinaison est pragmatique mais ajoute une dépendance externe non prévue
+dans l'architecture initiale ; elle est documentée dans
+\texttt{docs/tailscale-overlay.md}. Les preuves \texttt{P1-TS-02} (ping
+Tailscale) et \texttt{P1-TS-03} (règles de pare-feu sur \texttt{tailscale0})
+restent à fournir.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P1/P1-S3-01_instances-interfaces-wg_20261227_louki.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P1/P1-S3-02_handshake-4-peers_20261227_louki.png}
+\end{minipage}
+\caption{Configuration et état WireGuard sur \texttt{atl-vpn-GRP04} (P1-S3-01 et P1-S3-02, 27/12/2026) : quatre instances \texttt{wg0} à \texttt{wg3} et handshakes récents des quatre pairs.}
+\label{fig:wireguard}
+\end{figure}
+
+\textbf{Limites.} La capture Wireshark du trafic chiffré (\texttt{P1-S3-04})
+n'est pas archivée : le caractère chiffré du transport n'est donc pas encore
+prouvé visuellement. Les pings inter-postes montrent 4/4 réponses vers le DC
+et 3/4 vers le web (25 \% de perte), ce qui justifie un contrôle
+complémentaire. Enfin, un couplage fort existe entre Tailscale et WireGuard :
+en cas d'indisponibilité de l'overlay, les tunnels tombent.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{../../evidence/P1/P1-TS-01_tailscale-status_20261227_louki.png}
+\caption{Overlay Tailscale observé sur le hub (P1-TS-01, 27/12/2026) : quatre homologues (\texttt{atl-cli}, \texttt{atl-db}, \texttt{atl-web}, \texttt{atl-dc}) avec leurs adresses \texttt{100.x}. Les preuves P1-TS-02 et P1-TS-03 manquent encore.}
+\label{fig:tailscale}
+\end{figure}
+
+\subsection{OPNsense, matrice de flux et NAT}
+
+OPNsense est le point de filtrage central. La politique est
+\textbf{deny-by-default} sur chaque interface, avec journalisation des refus.
+La matrice de flux comporte 27 flux nommés (F01 à F27) et une règle par défaut
+F99. Les grandes catégories sont :
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+  \item \textbf{Administration} : SSH (F02) uniquement depuis
+        \texttt{atl-admin} (.4) vers les VM Linux ; RDP et outils AD (F03,
+        F04) depuis .4 vers le DC ; interface web OPNsense (F01) depuis .4.
+  \item \textbf{Journaux} : F06 autorise le flux TCP 1514 des agents vers
+        \texttt{atl-siem} (.3), seule exception au cloisonnement PROD/DMZ vers
+        MGMT ; F07 (1515) n'est ouvert que pour l'enrôlement ; F08 achemine
+        les journaux OPNsense en TCP 514.
+  \item \textbf{Publication web} : F12 et F13 redirigent respectivement
+        \texttt{10.100.0.161:443} vers \texttt{10.100.0.66:8443} et
+        \texttt{10.100.0.161:80} vers \texttt{10.100.0.66:8080} (NAT de
+        destination sur WG\_EXT).
+  \item \textbf{Base de données} : F11 autorise uniquement \texttt{atl-web}
+        (.66) vers \texttt{atl-db} (.67) en TCP 5432 ; F23 refuse toute autre
+        source.
+  \item \textbf{Cloisonnement} : F19 (PROD vers MGMT), F20 (DMZ vers PROD),
+        F21 (DMZ vers MGMT) et F22 (EXT vers tout sauf F12/F13) sont des
+        refus journalisés.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{1.8cm} L{2.6cm} X L{4.05cm}@{}}
+\toprule
+\textbf{Interface} & \textbf{Règle} & \textbf{Flux couvert} & \textbf{Statut de preuve} \\
+\midrule
+WAN & F18 / F25 & UDP 51821--51824 vers le hub ; blocage par défaut & Capture WAN (F18+F25) ; redirection box non testée \\
+LAN (MGMT) & F01--F05, F17, F99 & Administration et mises à jour ; blocage par défaut & Règles décrites ; preuves SSH/sudo partielles \\
+WG\_PROD & F06, F07, F09, F16, F19, F99 & Journaux vers SIEM, DNS/NTP, mises à jour, refus PROD vers MGMT & Promotion AD et DNS sur branche Soufiane ; F19 à prouver \\
+WG\_DMZ & F06, F09, F11, F14, F15, F20, F21, F99 & Web vers DB, journaux, mises à jour, S3, refus & Connexion PostgreSQL réelle et refus HBA démontrés \\
+WG\_EXT & F12, F13, F22 & Publication web via NAT ; refus du reste & NAT capturé ; recette finale de publication ouverte \\
+\bottomrule
+\end{tabularx}
+\caption{Synthèse de la politique de filtrage par interface.}
+\end{table}
+
+\textbf{Analyse critique.} Le double filtrage OPNsense + nftables/pare-feu
+Windows est une bonne pratique de défense en profondeur. Les règles sont
+lisibles et alignées sur les zones. Deux réserves techniques persistent :
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.15em]
+  \item \textbf{Publication web instable.} Le journal de bord indique des
+        succès HTTP 301 / HTTPS 200 (TLS 1.2/1.3, TLS 1.0/1.1 refusés), mais
+        aussi des échecs lors des derniers contrôles après modification des
+        règles, avec des ports directs filtrés et des expirations. La
+        matrice n'est donc pas encore stabilisée de bout en bout.
+  \item \textbf{Matrice de flux incomplète.} La preuve LO-05 en cours (PR
+        \#36) ne contient que la page des alias et un extrait de journal F22 ;
+        ni la matrice complète par interface, ni la sortie \texttt{flows.sh}
+        avec 100 \% de PASS, ni les refus journalisés étendus ne sont encore
+        archivés. Le script \texttt{tests/p1/flows.sh} et son résultat sont
+        absents du dépôt.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{../../evidence/P1/P1-08-01_atl-vpn-GRP04_20261227_louki.png}
+\caption{Règles de NAT de destination F12 et F13 sur l'interface WG\_EXT (P1-08-01, 27/12/2026) : publication HTTPS 443$\to$8443 et redirection HTTP 80$\to$8080 vers \texttt{atl-web}.}
+\label{fig:nat}
+\end{figure}
+
+\subsection{PKI à deux niveaux}
+
+La PKI repose sur deux VM hors ligne sans carte réseau, conformément à
+l'exigence P1-S1 : \texttt{atl-rca-GRP04} (AC racine RSA 4096, validité
+10 ans) et \texttt{atl-ica-GRP04} (AC émettrice RSA 4096, validité 5 ans,
+\texttt{pathlen:0}). La clé privée racine ne quitte jamais la VM racine ; les
+CSR des serveurs sont générées localement sur les VM concernées, puis
+signées par l'émettrice.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+\textbf{Certificat} & \textbf{Sujet / CN} & \textbf{Durée} & \textbf{Preuves et état} \\
+\midrule
+AC racine & AtlasLog Root CA GRP04 & 10 ans & P1-S1-01, P1-S1-02 ; auto-signature et CRL vérifiées ; sauvegarde chiffrée et relecture OK \\
+AC émettrice & AtlasLog Issuing CA GRP04 & 5 ans & P1-S1-02 ; chaîne vérifiée, contrainte pathlen:0, CRL valide \\
+Web & \texttt{atl-web-GRP04.grp04.atlaslog.local} & 397 jours & P1-S1-03 ; certificats émis, nginx vérifié en TLS 1.3, SAN web inclus \\
+PostgreSQL & \texttt{atl-db} (SAN IP 10.100.0.67) & 397 jours & P1-S1-03 / P3-S2-01 ; STARTTLS PostgreSQL vérifié avec SAN IP \\
+GUI OPNsense & \texttt{atl-vpn-GRP04...} / WebGUI & 397 jours & Certificat émis (série 2001) ; détail émetteur/SAN à joindre dans la capture Administration \\
+\bottomrule
+\end{tabularx}
+\caption{Hiérarchie et certificats de la PKI interne.}
+\end{table}
+
+La révocation a été testée avec succès : un certificat de test est accepté
+avant révocation, refusé après (\emph{certificate revoked}), puis la CRL
+finale est vérifiée sur le certificat public nginx (P1-S1-05). Les sauvegardes
+chiffrées des deux AC ont été relues et leurs empreintes SHA-256 sont
+consignées dans \texttt{pki/backup-checksums.sha256}. La PKI est l'un des
+socles les mieux documentés du projet.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{../../evidence/P1/P1-S1-02_atl-rca-GRP04_20261220_anouar.png}\\[3pt]
+\includegraphics[width=0.82\linewidth]{../../evidence/P1/P1-S1-05-crl_final_PC-ANOUAR_20261227_anouar.png}
+\caption{Vérifications PKI (P1-S1-02 et P1-S1-05) : chaîne racine $\to$ émettrice valide (haut) ; après révocation, le certificat de test est rejeté et le certificat public nginx reste valide avec la même CRL (bas).}
+\label{fig:pki}
+\end{figure}
+
+\subsection{Supervision et SIEM}
+
+Le SIEM repose sur Wazuh (manager, indexeur, tableau de bord) hébergé sur
+\texttt{atl-siem-GRP04} (4 Go de RAM, 2 à 4 vCPU). La collecte prévue est :
+agents Wazuh en TCP 1514, journaux OPNsense (pare-feu + Suricata) en syslog
+TCP 514, et aucune collecte depuis \texttt{atl-cli}, qui joue le rôle de zone
+externe non fiable. Le SOC et la corrélation (règle de détection : 5 échecs
+SSH suivis d'un succès depuis la même IP, alerte 100200) relèvent du challenge
+P1-C1.
+
+\textbf{État.} À ce stade, l'infrastructure SIEM n'est pas encore démontrée
+comme opérationnelle dans les preuves de \texttt{main} : aucune capture
+\texttt{P1-C1-*} n'est indexée, et la règle de corrélation 100200 n'est pas
+prouvée. Le durcissement de \texttt{atl-siem} est en revanche validé (Lynis
+64 $\to$ 78) et l'export XML de configuration d'OPNsense est archivé. Le
+challenge SIEM reste donc un chantier prioritaire pour la partie 1 du rapport
+d'audit.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{../../evidence/P1/P1-S2-04-wg-ext-ids_atl-vpn-GRP04_20261227_louki.png}
+\caption{Alertes Suricata observées sur OPNsense le 27/12/2026 à 21:18 (P1-S2-04) pour des sondes depuis \texttt{atl-cli} vers le web. Ces alertes partielles ne remplacent pas la preuve des six règles et de la corrélation Wazuh attendue pour LO-04 et LO-10.}
+\label{fig:suricata}
+\end{figure}
+
+\subsection{Web, PostgreSQL, LUKS et sauvegardes 3-2-1}
+
+\textbf{Chaîne applicative.} L'application Flask/Gunicorn écoute sur
+\texttt{127.0.0.1:5000} et n'est jamais exposée directement. nginx termine
+TLS sur 8443 (TLS 1.2/1.3 uniquement, suites modernes, HSTS) et redirige
+HTTP 8080 vers HTTPS. Les tests TLS locaux et distants confirment le refus de
+TLS 1.0/1.1 et la présence de TLS 1.2/1.3 sur le port publié.
+
+\textbf{Base de données.} PostgreSQL 16 écoute sur \texttt{10.100.0.67:5432}
+avec TLS côté serveur, authentification SCRAM-SHA-256 et \texttt{pg\_hba}
+limité à \texttt{10.100.0.66/32}. Le rapport indexé confirme une connexion
+\texttt{verify-full} depuis \texttt{atl-web} en TLS 1.3, 200 clients fictifs
+et 2 comptes, avec zéro empreinte hors format bcrypt coût 12. Le refus depuis
+une autre source (10.100.0.67) est également prouvé.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{../../evidence/P1/P1-S2-02-tls_final_atl-cli-GRP04_20261227_anouar.png}
+\caption{Recette de publication TLS du 27/12/2026 à 17:35 UTC (P1-S2-02) : HTTP 301 puis 200, refus de TLS 1.0 et 1.1, TLS 1.2 et 1.3 vérifiés. Ce succès doit être rapproché des échecs de retest ultérieurs signalés dans le journal de bord.}
+\label{fig:tls}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Pilier} & \textbf{Mesures et preuves vérifiées} \\
+\midrule
+LUKS2 & Volume de 10 Gio distinct, chiffrement LUKS2, deux slots Argon2id, clé de secours testée sur le slot 1, en-tête exporté hors VM. Le montage direct du volume fermé échoue avec \texttt{crypto\_LUKS} ; la réouverture restaure PostgreSQL et ses 200 clients. \\
+Intégrité applicative & Mots de passe bcrypt coût 12, compte applicatif \texttt{svc-web} sans privilège DDL, contrainte de rejet des formats non conformes. \\
+Sauvegarde 3-2-1 & \texttt{pg\_dump} exécuté par \texttt{zals-backup.sh}, copie locale sur support USB identifié par UUID et copie S3 (\texttt{atlaslog-backup-grp04/restic}) ; rétention 7 jours / 4 semaines. \\
+Restauration & Snapshots Restic listés sur USB et S3 ; \texttt{restic check} sans erreur ; dump restauré isolé et SHA-256 identique à la source ; bases live et restaurée comparées (200 clients, 2 comptes, MD5 identiques). \\
+Limites & L'invite de déchiffrement au démarrage (P3-S1-03) reste à capturer. La capture du résultat authentifié de l'application sur la base restaurée n'a pas été collectée (rapportée par Anouar). Le timer est actif et journalisé. \\
+\bottomrule
+\end{tabularx}
+\caption{Sécurité de la donnée : mesures et état des preuves.}
+\end{table}
+
+\textbf{Analyse.} La chaîne de protection des données est l'une des plus
+abouties du projet : le volume est chiffré au repos, la base n'accepte que le
+serveur web, les sauvegardes sont chiffrées et dédoublonnées, et une
+restauration a réellement été testée. Les réserves sont documentaires
+(capture de l'invite de démarrage, preuve visuelle du parcours applicatif sur
+la base restaurée) plutôt qu'architecturales.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{../../evidence/P3/P3-S1-01_atl-db-GRP04_20261227_anouar.png}
+\caption{Contrôle du volume de données LUKS2 sur \texttt{atl-db} (P3-S1-01, 27/12/2026) : chiffrement \texttt{aes-xts-plain64} et deux slots Argon2id.}
+\label{fig:luks}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{../../evidence/P3/P3-S3-02-restic-snapshots-both_atl-db-GRP04_20261227_anouar.png}\\[3pt]
+\includegraphics[width=0.82\linewidth]{../../evidence/P3/P3-S3-03-restored-db-compare_atl-db-GRP04_20261227_anouar.png}
+\caption{Sauvegarde et restauration (P3-S3-02 et P3-S3-03) : snapshots Restic présents sur le support USB et dans S3 (haut) ; comparaison de la base live et de la base restaurée avec les mêmes comptages et empreintes MD5 (bas).}
+\label{fig:restic}
+\end{figure}
+
+\subsection{Identité et Active Directory}
+
+Le socle identité prévoit un contrôleur de domaine Windows Server 2022,
+domaine \texttt{grp04.atlaslog.local}, avec OU structurées (Tier0, Tier1,
+Utilisateurs, Comptes-Service, Groupes, Serveurs), comptes nominatifs séparés
+des comptes d'administration, GPO de mots de passe (12 caractères, verrouillage
+5 tentatives / 15 min, historique 12), GPO NTLMv2 (\texttt{LmCompatibilityLevel
+= 5}), signatures SMB/LDAP, puis PingCastle avant/après, BloodHound et
+Kerberoasting.
+
+\textbf{État réel.} Sur \texttt{main}, le socle identité est très peu
+documenté (un seul fichier dans \texttt{evidence/P5/}). La branche distante
+\texttt{docs/soufiane/p1-s3-dc-avancement}, non fusionnée, contient des
+preuves datées du 27 décembre : promotion du DC, vérifications DNS/forwarder
+et NTP, captures PingCastle avant/après, groupes et tiering P5-S2-01, tests
+GPO P5-S1-02 et P5-S3-03. Le DC y apparaît sous \textbf{Windows Server 2025}
+(niveau fonctionnel \texttt{Windows2025Forest}) et non 2022, ce qui constitue
+un écart de version à régulariser. La branche n'étant pas fusionnée, ces
+travaux ne sont pas comptabilisés comme validés dans l'état consolidé.
+
+\subsection{Cloud AWS}
+
+Le socle cloud cible AWS \texttt{eu-west-3} (Paris) avec trois buckets
+(\texttt{atlaslog-docs-grp04}, \texttt{atlaslog-backup-grp04},
+\texttt{atlaslog-trail-grp04}), un VPC \texttt{10.60.0.0/16} avec sous-réseaux
+public (\texttt{10.60.1.0/24}) et privé (\texttt{10.60.11.0/24}), un endpoint
+S3 Gateway, CloudTrail multi-régions, une règle EventBridge et un topic SNS
+d'alerte e-mail, ainsi qu'un budget d'alerte.
+
+Les preuves P6 (52 fichiers) montrent :
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+  \item compte sécurisé : MFA root et utilisateur, aucune clé d'accès root,
+        utilisateur nominatif \texttt{anouar.mohamed}, budget de 1 USD et
+        contact e-mail actif ;
+  \item buckets privés : chiffrement SSE-S3, versioning activé, quatre
+        protections publiques, politiques refusant HTTP et les principaux
+        externes ; quatre refus \texttt{AccessDenied} documentés ;
+  \item réseau : VPC et sous-réseaux capturés, quatre groupes de sécurité
+        sans règle publique 22/3389, endpoint S3 Gateway disponible, aucune
+        route Internet sur le sous-réseau privé ;
+  \item journalisation : trail actif et validation des fichiers, règle
+        EventBridge et cible SNS, abonnement confirmé, test réel
+        \texttt{PutBucketPolicy} avec e-mail reçu et corrélation dans
+        CloudTrail Paris.
+\end{itemize}
+
+\textbf{Réserves.} Le trail utilisé est le trail préexistant
+\texttt{cloud-trail-grp01} (écart de nommage à relire). Le groupe
+administrateur est sans règle entrante (SSH admin en attente d'une IP
+publique stable du hub). Plusieurs relectures sont encore attendues
+(Soufiane, Louki, Zakaria) et l'alerte budgétaire n'est pas démontrée reçue.
+Le challenge Prowler et l'IAM de moindre privilège (MFA partout, no secrets)
+restent à consolider.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P6/P6-00-01-dashboard_console-aws_20261220_anouar.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P6/P6-S1-01-backup-encryption_console-aws_20261220_anouar.png}
+\end{minipage}
+\caption{Console AWS (P6) : tableau de bord IAM avec MFA actif (gauche) et chiffrement par défaut SSE-S3 du bucket de sauvegarde \texttt{atlaslog-backup-grp04} (droite).}
+\label{fig:aws}
+\end{figure}
+
+\subsection{Virtualisation, forensique et K3s}
+
+La virtualisation combine VMware Workstation Pro sur les PC de Louki,
+Soufiane et Zakaria, et KVM/QEMU/libvirt sur le PC Fedora d'Anouar, après
+accord de l'enseignant (écart E-14). La politique de snapshots (P4-S3) est
+rédigée : nommage horodaté, rétention de deux snapshots, snapshots sans
+mémoire sauf forensique, interdiction de restauration de snapshot sur le DC
+pour éviter le \emph{USN rollback}, chiffrement des snapshots PKI. Le registre
+des snapshots est versionné.
+
+Le challenge \textbf{Volatility 3} (dump mémoire du DC, analyse forensique) et
+le bonus \textbf{K3s durci} ne sont pas réalisés à ce stade. Le journal de
+bord indique explicitement que le bonus K3s est abandonné. L'isolation
+PROD vers MGMT (LO-07 / P4-S1) n'a pas de preuve dédiée dans \texttt{main}.
+
+% =========================================================================
+\section{État de réalisation et preuves}
+% =========================================================================
+
+\subsection{Répartition des preuves}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l r l@{}}
+\toprule
+\textbf{Domaine} & \textbf{Fichiers} & \textbf{Observations} \\
+\midrule
+P0 -- Préparation & 12 & Inventaire PC, OPNsense, VMnet2, CA hors ligne \\
+P1 -- Réseau et périmètre & 94 & WireGuard, PKI, HTTPS, NAT, Suricata, Tailscale \\
+P2 -- Systèmes & 47 & Lynis, SSH, services, sudo, checklist OPNsense \\
+P3 -- Données & 33 & LUKS2, PostgreSQL/TLS, bcrypt, sauvegardes et restauration \\
+P4 -- Virtualisation & 4 & Inventaire du poste Anouar, rapports KVM \\
+P5 -- Identité & 1 & Travaux AD sur branche non fusionnée \\
+P6 -- Cloud & 52 & IAM, S3, VPC, CloudTrail, EventBridge, SNS \\
+BONUS & 1 & -- \\
+\midrule
+\textbf{Total (hors INDEX.md)} & \textbf{244} & 186 PNG, 43 TXT, 6 JSON, 1 autre MD et 8 \texttt{.gitkeep} \\
+\bottomrule
+\end{tabular}
+\caption{Répartition des fichiers de preuve par partie du playbook.}
+\end{table}
+
+\subsection{État des socles P0 à P6}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l c X@{}}
+\toprule
+\textbf{Socle} & \textbf{État} & \textbf{Acquis, limites et points ouverts} \\
+\midrule
+P0 -- Préparation & \PART & Inventaire PC et VM, OPNsense installé et accessible, VMnet2 vérifié, PKI prête. Écarts E-02 à E-08 et E-13 à faire valider ; réservation DHCP et redirection UDP de la box non démontrées. \\
+P1 -- Réseau et périmètre & \PART & PKI à deux niveaux, TLS, NAT, WireGuard (4 peers) et Tailscale documentés. Limites : Wireshark P1-S3-04 manquant, matrice LO-05 partielle (PR \#36), Suricata non consolidé, publication web instable au dernier contrôle. \\
+P2 -- Systèmes & \PART & Lynis au-dessus de 75 sur les VM critiques et web/db ; lots de durcissement documentés. Restent : SSH de gestion depuis \texttt{atl-admin}, services/sudo web et db, audits des CA, validation de la checklist OPNsense, TOTP et durcissement Windows. \\
+P3 -- Données & \ENC & LUKS2, bcrypt, PostgreSQL TLS/SCRAM, sauvegardes USB + S3 et restauration contrôlée. Reste : invite de déchiffrement au démarrage, capture du parcours authentifié sur base restaurée ; challenges AppArmor, CIS, masquage, perte de clé et Object Lock sur branches ouvertes. \\
+P4 -- Virtualisation & \PART & Politique et registre de snapshots, inventaire KVM, décision hyperviseur. Restent : isolation PROD$\to$MGMT (LO-07), preuves de snapshots effectifs, Volatility 3 et chiffrement des VM. \\
+P5 -- Identité & \NON & Très peu de preuves dans \texttt{main}. Promotion AD, DNS, PingCastle et GPO réalisés sur la branche Soufiane non fusionnée ; écarts de version Windows Server 2025 et de méthode à régulariser ; challenges BloodHound et Kerberoasting non démontrés. \\
+P6 -- Cloud & \PART & S3 privé, VPC, groupes sans SSH/RDP public, CloudTrail/EventBridge/SNS testé, budget actif. Relectures en attente ; trail GRP01 réutilisé ; SSH admin en attente ; Prowler et IAM avancé à consolider. \\
+\bottomrule
+\end{tabularx}
+\caption{État de réalisation des socles au regard des preuves indexées.}
+\end{table}
+
+\subsection{Travaux réseau et SIEM (Louki)}
+
+\begin{longtable}{@{}L{1.55cm} L{4.15cm} L{1.85cm} L{6.85cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Tâche} & \textbf{Statut} & \textbf{Constat et preuves} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Tâche} & \textbf{Statut} & \textbf{Constat et preuves} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+LO-00 & Inventaire PC, VMware, VMnet2 & \OK & Poste PC-LOUKI documenté, VMnet2 Host-only sans adaptateur hôte ni DHCP ; preuves P0-01 à P0-03. \\
+LO-01 & Installation OPNsense & \PART & OPNsense 26.7.11p3 opérationnel, captures GUI (P1-01-01) ; restriction LAN, origine \texttt{atl-admin}, HTTPS et mises à jour non entièrement démontrés ; relecture en attente. \\
+LO-01b & DDNS et règle WAN F18 & \PART & Résolution \texttt{zals-grp04.ddns.net} et règle F18 capturées ; réservation DHCP et redirection UDP de la box non testées. \\
+LO-01c & Connectivité SIEM et admin & \OK & Ping 0 \% de perte depuis \texttt{atl-admin}, voisinage ARP confirmé sur \texttt{atl-siem} ; preuve P0-07-02. \\
+LO-02 & WireGuard, interfaces et peers & \PART & 4 instances et 4 handshakes récents capturés, pings 4/4 et 3/4 ; Wireshark P1-S3-04 manquant ; relecture Anouar en attente. \\
+LO-02b & NTP et Unbound (zone AD) & \ENC & Intégré aux travaux DNS/AD de la branche Soufiane ; non consolidé dans \texttt{main}. \\
+LO-03 & NAT de publication web & \PART & Règles F12/F13 configurées et capturées (P1-08-01) ; validations HTTP/HTTPS contradictoires selon les contrôles ; exigence P1-S2-04 encore ouverte. \\
+LO-04 & Suricata, 6 règles et alertes & \ENC & Corrélation d'alertes indexée (P1-S2-04) ; deux captures Suricata présentes localement mais non suivies ; aucune preuve consolidée des 6 règles et 6 alertes déclenchées. \\
+LO-05 & Matrice de flux et \texttt{flows.sh} & \PART & PR \#36 : alias OPNsense et journal F22 (refus EXT) ; matrice complète par interface, export et sortie \texttt{flows.sh} 100 \% PASS absents. \\
+LO-06 & Pare-feu locaux SIEM et admin & \OK & \texttt{nftables} actif, politique \texttt{drop} en entrée et transit, configurations exportées ; preuves P1-S5-02. \\
+LO-07 & Isolation PROD vers MGMT & \NON & Règle F19 décrite dans l'architecture ; aucune preuve P4-S1 de ping refusé et journalisé dans \texttt{main}. \\
+LO-08 & Durcissement Lynis SIEM et admin & \OK & \texttt{atl-siem} 64 $\to$ 78 ; \texttt{atl-admin} 65 $\to$ 81 après AIDE ; rapports et captures archivés. \\
+LO-09 & Checklist OPNsense (E-13) & \PART & 7/7 contrôles déclarés, 4 confirmés par capture ; réserves : désactivation de \texttt{root}, détail du certificat serveur, règles WG\_EXT et journalisation. Relecture Anouar attendue. \\
+LO-10 & Wazuh, agents, corrélation 100200 & \NON & Aucune preuve P1-C1 indexée ; socle SIEM non démontré. \\
+LO-11/13 & Bonus rotation WG, TOTP SSH, règle 100300 & \NON & Non démarrés ou non documentés. \\
+LO-14 & Chapitres réseau du rapport & \ENC & Présent rapport d'analyse ; chapitres définitifs du livrable 2 à consolider. \\
+\end{longtable}
+
+\subsection{Travaux des autres membres}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Membre et domaines} & \textbf{Acquis vérifiés et points ouverts} \\
+\midrule
+\textbf{Anouar} -- PKI, tests, cloud, KVM & PKI complète (P1-S1-01 à -05), révocation testée, sauvegardes chiffrées ; \texttt{atl-cli} durci (Lynis 59 $\to$ 76 $\to$ 82 après redémarrage) ; cloud AWS documenté ; web/db construits sur KVM, LUKS/PostgreSQL/sauvegardes prouvés. Restent : parcours VPN final, audits et preuves SSH des CA, challenges IAM/Prowler/Volatility, consolidation du rapport. \\
+\textbf{Zakaria} -- Web, base et données & Chaîne nginx/TLS, PostgreSQL TLS/bcrypt, LUKS2, sauvegardes et restauration prouvées ; 17 PR au total, dont 15 encore ouvertes (\#14, \#16 à \#20, \#22 à \#30), couvrant nginx, nftables, AppArmor, CIS, masquage, perte de clé LUKS, secrets, Object Lock et K3s. La plupart ne sont pas fusionnées dans \texttt{main} ; la revue du 27/12 cartographie SHA, dépendances et critères d'acceptation. \\
+\textbf{Soufiane} -- Identité et virtualisation & Politique de snapshots et registre livrés (P4-S3). Branche \texttt{docs/soufiane/p1-s3-dc-avancement} : DC promu, DNS/forwarder corrigés, PingCastle avant/après, groupes/tiering, tests GPO ; branche non fusionnée à consolider. Restent : GPO NTLM/SMB, remédiations PingCastle, Kerberoasting, BloodHound, DC sous version cible. \\
+\bottomrule
+\end{tabularx}
+\caption{Synthèse des contributions des autres membres.}
+\end{table}
+
+\subsection{Scores Lynis}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.85cm} c c L{2.55cm} X@{}}
+\toprule
+\textbf{VM} & \textbf{Avant} & \textbf{Après} & \textbf{Seuil = 75} & \textbf{Sources} \\
+\midrule
+\texttt{atl-siem-GRP04} & 64 & \textbf{78} & Atteint & Rapports 27/12 et captures Louki (LO-08) \\
+\texttt{atl-admin-GRP04} & 65 & \textbf{81} & Atteint (+16, ré-audit AIDE) & Rapports 27/12 et captures Louki (LO-08) \\
+\texttt{atl-web-GRP04} & 59 & \textbf{76} & Atteint & Rapports 27/12 et captures Anouar (Lynis 3.1.8) \\
+\texttt{atl-db-GRP04} & 59 & \textbf{76} & Atteint & Rapports 27/12 et captures Anouar (Lynis 3.1.8) \\
+\texttt{atl-cli-GRP04} & 59 & \textbf{82} & Atteint & Rapport post-redémarrage 21/12 (282 tests) \\
+\bottomrule
+\end{tabularx}
+\caption{Scores de durcissement Lynis consolidés. Les audits des deux AC existent mais leurs scores ne figurent pas dans la synthèse du rapport.}
+\end{table}
+
+\textbf{Analyse.} Toutes les VM Linux disposant d'un score consolidé
+dépassent le seuil de 75. Les progressions sont réelles et documentées, avec
+des réserves honnêtes (avertissements PKGS-7392 ou FIRE-4512 conservés,
+certains tests non exécutés). Le durcissement constitue l'un des volets les
+plus matures du projet.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P2/P2-lynis-apres-atl-siem-GRP04_louki.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../../evidence/P2/P2-lynis-apres-atl-admin-GRP04_louki.png}
+\end{minipage}
+\caption{Captures Lynis après durcissement (27/12/2026) : \texttt{atl-siem} à 78 (gauche) et \texttt{atl-admin} à 81 (droite), avec rappel des scores avant (64 et 65).}
+\label{fig:lynis}
+\end{figure}
+
+\subsection{Écarts et incidents}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+\textbf{ID} & \textbf{Écart} & \textbf{Statut} \\
+\midrule
+E-01 / E-02 & OPNsense remplace Debian/Ubuntu pour \texttt{atl-vpn01} ; dimensionnement 2 vCPU / 3 Go / 40 Go & E-01 validé (date à compléter) ; E-02 à valider \\
+E-03 & PC Louki : 9 Go de VM pour 16 Go, au-delà de la limite de 8 Go ; atténuation par extinction d'\texttt{atl-admin} & À valider \\
+E-04 & SIEM 2--4 vCPU / 4 Go / 50 Go au lieu de 2 vCPU / 2 Go / 25 Go (Wazuh) & À valider \\
+E-05 & /27 par zone de sécurité au lieu de par membre ; adresses imposées conservées & À valider \\
+E-06 & Zones réalisées par une instance WireGuard par zone, pas par réseaux virtuels distincts sur un même hyperviseur & À valider \\
+E-07 & Ajout de \texttt{atl-admin}, \texttt{atl-rca}, \texttt{atl-ica}, \texttt{atl-cli} & À valider \\
+E-08 & Le certificat « VPN » est celui de la GUI OPNsense, WireGuard n'utilisant pas X.509 & À valider \\
+E-09 / E-10 & Matrice appliquée aussi sur les pare-feu locaux ; flux web$\to$DB via OPNsense & Information \\
+E-11 / E-12 & Ubuntu Server 24.04 LTS ; VMware Workstation Pro au lieu de Player & Information \\
+E-13 & OPNsense (FreeBSD) hors Lynis, checklist dédiée LO-09 & Partiel, relecture en attente \\
+E-14 & KVM/QEMU sur le PC Fedora d'Anouar au lieu de VMware & Accord confirmé, preuve/date à compléter \\
+\bottomrule
+\end{tabularx}
+\caption{Écarts au cahier des charges et état de validation (synthèse).}
+\end{table}
+
+Deux incidents d'exploitation résolus sont également consignés : la saturation
+du disque d'\texttt{atl-siem} (partition racine à 100 \%, étendue de 28 à
+43 Go après suppression de snapshots et extension à chaud) et le conflit
+Netplan entre DHCP et adresse statique, résolu par désactivation du fichier
+DHCP. Ces incidents montrent une capacité de diagnostic et de remédiation
+concrète.
+
+\subsection{Gouvernance Git et qualité documentaire}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Indicateur} & \textbf{Valeur} \\
+\midrule
+Branche de référence & \texttt{main}, commit \texttt{dbd5017} (27/12/2026), 173 commits, 35 commits de fusion \\
+Pull requests & 35 au total : 17 fusionnées, 16 ouvertes, 2 fermées. Les PR ouvertes incluent les lots Zakaria et la PR \#36 (LO-05 partiel). \\
+Revue croisée & Chaque PR doit être relue par un autre membre ; \texttt{main} protégée ; \texttt{CODEOWNERS} présent. \\
+Sécurité du dépôt & \texttt{gitleaks} en \emph{pre-commit}, \texttt{.gitignore} couvrant secrets, exports cloud et disques ; aucun secret détecté dans les captures relues. \\
+Qualité des preuves & Index unique à 8 colonnes pour la revue principale ; \texttt{tools/check\_evidence.sh} vérifie le nommage et la présence dans l'index. \\
+Points de friction & L'index contient une section historique à 3 colonnes (lignes 9--22) et des noms de fichiers hors convention stricte (Lynis, E-13, Tailscale, NAT) ; le contrôle émet de nombreux diagnostics et n'est pas exécuté en CI. \\
+\bottomrule
+\end{tabularx}
+\caption{Gouvernance du dépôt et qualité documentaire.}
+\end{table}
+
+% =========================================================================
+\section{Écarts, limites et risques résiduels}
+\label{sec:limites}
+% =========================================================================
+
+\subsection{Incohérences et dettes documentaires}
+
+L'analyse a relevé plusieurs points à corriger avant le dépôt final :
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.2em]
+  \item \textbf{Valeurs de référence contradictoires.} La section historique
+        en fin de fiche décrit trois instances WireGuard sur
+        \texttt{10.100.10.x/27} (ports 51820--51822), en désaccord avec les
+        captures et l'inventaire qui montrent quatre instances
+        (\texttt{wg0}--\texttt{wg3}) et les adresses \texttt{10.100.0.33},
+        \texttt{.65}, \texttt{.161}. Il faut remplacer cette section par le
+        plan effectif.
+  \item \textbf{Inventaire VM.} Le poste d'hébergement réel de web et db
+        (PC-ANOUAR) et les tailles constatées (client 4 vCPU/4 Gio, CA
+        $\sim$2 Go) diffèrent du tableau cible ; la fiche de référence doit
+        refléter ces écarts ou renvoyer au registre.
+  \item \textbf{Windows Server 2025.} La branche Soufiane constate un DC sous
+        Windows Server 2025 alors que la cible est 2022 ; l'écart doit être
+        ajouté au registre ou la VM reconstruite.
+  \item \textbf{Index des preuves.} Le schéma principal à 8 colonnes coexiste
+        avec une section à 3 colonnes ; certains fichiers ne respectent pas le
+        motif de nommage. Un nettoyage ou une note explicative est nécessaire
+        pour éviter les faux positifs du contrôle.
+  \item \textbf{Trail CloudTrail GRP01.} La réutilisation du trail existant
+        \texttt{cloud-trail-grp01} est justifiée économiquement mais s'écarte
+        du nommage attendu ; elle doit être validée par le relecteur.
+  \item \textbf{Captures non suivies.} Deux captures Suricata
+        (\texttt{P1-S4-02} et \texttt{P1-S4-05}) sont présentes localement
+        mais non suivies ni indexées ; elles ne comptent pas dans les preuves
+        du dépôt.
+\end{enumerate}
+
+\subsection{Risques techniques}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{4.3cm} c X@{}}
+\toprule
+\textbf{Risque} & \textbf{Niveau} & \textbf{Mesure / action attendue} \\
+\midrule
+PC de Louki = point unique de défaillance & Élevé & Documenter la continuité (exports OPNsense, redondance Tailscale/hub) ; planifier les séances ; accepter ou réduire le risque. \\
+Publication web non stable & Élevé & Rejouer \texttt{flows.sh} et les tests HTTP/HTTPS après stabilisation des règles F12/F13/F22 ; archiver une capture finale concordante. \\
+Matrice de flux non complète & Élevé & Produire l'export OPNsense, les règles par interface, les preuves de refus étendues et la sortie \texttt{flows.sh} 100 \% PASS. \\
+Dépendance à Tailscale & Moyen & Archiver P1-TS-02 et P1-TS-03 ; documenter la procédure de repli ; vérifier les règles de pare-feu \texttt{tailscale0}. \\
+Budget mémoire du hub (E-03) & Moyen & Faire valider l'écart ; maintenir \texttt{atl-admin} éteinte hors séances ; surveiller la RAM d'OPNsense et du SIEM. \\
+Identité AD non consolidée & Moyen & Fusionner la branche Soufiane, régulariser Windows Server 2025, finaliser les GPO et PingCastle après. \\
+Secrets et sauvegardes & Moyen & Poursuivre le contrôle gitleaks, vérifier la rotation des clés et la conservation hors ligne des sauvegardes PKI. \\
+Relectures en attente & Moyen & Planifier les revues croisées (Anouar pour Louki, Louki pour PKI/cloud, etc.) avant chaque jalon. \\
+\bottomrule
+\end{tabularx}
+\caption{Risques résiduels principaux et actions associées.}
+\end{table}
+
+\subsection{Plan d'action priorisé}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}c p{4.2cm} X@{}}
+\toprule
+\textbf{Priorité} & \textbf{Action} & \textbf{Livrable attendu} \\
+\midrule
+1 & Finaliser LO-05 et la publication web & Matrice par interface, export, \texttt{flows.sh} 100 \% PASS, refus journalisés, capture HTTP 301 / HTTPS 200 stable. \\
+2 & Fusionner et régulariser l'identité & PR Soufiane, preuves P1-05 et P5 indexées, GPO NTLM/SMB, PingCastle après, version DC alignée. \\
+3 & Compléter WireGuard et Tailscale & Capture Wireshark P1-S3-04, \texttt{tailscale ping}, règles \texttt{tailscale0}, pings manquants. \\
+4 & Consolider Suricata et SIEM & 6 règles actives, 6 alertes déclenchées, corrélation 100200 Wazuh. \\
+5 & Clore les réserves systèmes et données & Checklist OPNsense relue, SSH/sudo web et db depuis \texttt{atl-admin}, invite LUKS au démarrage, preuve applicative sur base restaurée. \\
+6 & Nettoyer la documentation et l'index & Valeurs de référence corrigées, index homogène, noms de preuves conformes, rapport d'audit final consolidé. \\
+\bottomrule
+\end{tabularx}
+\caption{Plan d'action priorisé pour la clôture du projet.}
+\end{table}
+
+% =========================================================================
+\section{Conclusion}
+% =========================================================================
+
+AtlasLog est un projet ambitieux et globalement bien pensé. L'architecture
+répond aux exigences du cahier des charges avec des choix techniques cohérents
+et justifiés : OPNsense comme point de filtrage et de journalisation,
+WireGuard pour la segmentation, Wazuh et Suricata pour la supervision, une PKI
+hors ligne, LUKS2 et Restic pour les données, AWS pour le hors site. La
+qualité de la démarche documentaire et la rigueur des preuves témoignent
+d'une véritable culture d'audit.
+
+Le projet n'est cependant pas encore au stade de la validation complète. Les
+socles données, PKI et durcissement sont les plus avancés ; le réseau et la
+publication web sont fonctionnels mais leur recette finale doit être
+stabilisée ; l'identité, le SIEM et les challenges restent à consolider, et
+plusieurs travaux importants se trouvent sur des branches non fusionnées. La
+priorité pour l'équipe est donc de transformer les preuves existantes en
+preuves \emph{complètes, cohérentes et relues}, puis de finaliser le rapport
+d'audit avec remédiations.
+
+\begin{center}
+\fcolorbox{zalsblue!45}{zalslight}{\parbox{0.9\linewidth}{\centering\small
+\textbf{Message clé.} Une architecture solide et une documentation
+remarquable ; l'effort restant porte sur la consolidation des preuves, la
+fermeture des tâches partielles et la relecture croisée avant soutenance.
+}}
+\end{center}
+
+% =========================================================================
+\appendix
+\section{Inventaire des machines virtuelles}
+% =========================================================================
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{2.85cm} L{2.4cm} L{1.3cm} L{1.4cm} L{2.1cm} L{3.9cm}@{}}
+\toprule
+\textbf{VM} & \textbf{Rôle} & \textbf{Poste} & \textbf{Zone} & \textbf{Adresses} & \textbf{Remarques} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{VM} & \textbf{Rôle} & \textbf{Poste} & \textbf{Zone} & \textbf{Adresses} & \textbf{Remarques} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{atl-vpn-GRP04} & Pare-feu, VPN, NAT, IDS & Louki & toutes & .2 / .33 / .65 / .161 & WAN Bridged, LAN VMnet2 ; OPNsense 26.7.11p3 \\
+\texttt{atl-siem-GRP04} & Wazuh, journaux & Louki & MGMT & 10.100.0.3 & Ubuntu 24.04.5 ; 4 Go de RAM ; VMnet2 \\
+\texttt{atl-admin-GRP04} & Administration & Louki & MGMT & 10.100.0.4 & Debian 13 constaté ; 2 Go ; éteinte hors séances \\
+\texttt{atl-dc-GRP04} & AD DS, DNS, NTP & Soufiane & PROD & 10.100.0.34 & Windows Server 2025 sur branche ; tunnel wg-prod recréé \\
+\texttt{atl-web-GRP04} & nginx, Flask & Anouar & DMZ & 10.100.0.66 & Ubuntu 24.04.5 ; 1 vCPU / 1 Gio / 15 Gio ; Tailscale 100.66.160.42 \\
+\texttt{atl-db-GRP04} & PostgreSQL 16, LUKS2 & Anouar & DMZ & 10.100.0.67 & Ubuntu 24.04.5 ; 1 vCPU / 1 Gio ; disque données 10 Gio ; Tailscale 100.71.74.50 \\
+\texttt{atl-cli-GRP04} & Client de test & Anouar & EXT & 10.100.0.162 & Ubuntu 24.04.5 ; 4 vCPU / 4 Gio / 25 Gio (constaté) \\
+\texttt{atl-rca-GRP04} & AC racine hors ligne & Anouar & -- & aucune NIC & Ubuntu 24.04.3 ; 1 vCPU / 2 Gio ; 8 Gio \\
+\texttt{atl-ica-GRP04} & AC émettrice hors ligne & Anouar & -- & aucune NIC & Ubuntu 24.04.5 ; 1 vCPU / 2,2 Gio ; 8 Gio \\
+\texttt{atl-k3s-GRP04} & Bonus K3s (abandonné) & Anouar & APP & 10.100.0.130 & Non déployé ; bonus abandonné selon le journal \\
+\end{longtable}
+\endgroup
+
+% =========================================================================
+\section{Matrice de flux synthétique}
+% =========================================================================
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{1.0cm} L{4.65cm} L{4.1cm} L{1.25cm} L{3.85cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Source} & \textbf{Destination} & \textbf{Action} & \textbf{Justification / contrôle} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Source} & \textbf{Destination} & \textbf{Action} & \textbf{Justification / contrôle} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F01 & \texttt{atl-admin} .4 & OPNsense .2:443 & Pass & GUI d'administration (OPNsense LAN) \\
+F02 & \texttt{atl-admin} .4 & VM Linux (.3, .66, .67, .130):22 & Pass & Administration SSH (OPNsense + nftables) \\
+F03 & \texttt{atl-admin} .4 & DC .34:3389 & Pass & Administration AD (pare-feu Windows) \\
+F04 & \texttt{atl-admin} .4 & DC .34 : 53, 88, 389, 636, 445 & Pass & Outils AD, PingCastle, BloodHound \\
+F05 & \texttt{atl-admin} .4 & SIEM .3:443 & Pass & Tableau de bord Wazuh (nftables SIEM) \\
+F06 & DC, web, db, k3s & SIEM .3:1514 & Pass & Journaux des agents (seule exception vers MGMT) \\
+F07 & DC, web, db, k3s & SIEM .3:1515 & Pass temp. & Enrôlement des agents, règle désactivée ensuite \\
+F08 & OPNsense .2 & SIEM .3:514 & Pass & Journaux pare-feu et Suricata \\
+F09 & Chaque VM & Passerelle de zone (53, 123) & Pass & DNS et NTP locaux \\
+F10 & OPNsense (Unbound) & DC .34:53 & Pass & Résolution de la zone AD \\
+F11 & Web .66 & DB .67:5432 & Pass & Application vers base (OPNsense + nftables + pg\_hba) \\
+F12 & CLI .162 & 10.100.0.161:443 $\to$ .66:8443 & Pass (NAT) & Publication HTTPS \\
+F13 & CLI .162 & 10.100.0.161:80 $\to$ .66:8080 & Pass (NAT) & Redirection HTTP vers HTTPS \\
+F14 & DMZ (web, db) & Internet : 80, 443 & Pass restreint & Miroirs Ubuntu, paquets Wazuh \\
+F15 & DB .67 & S3 eu-west-3 : 443 & Pass restreint & Sauvegarde hors site \\
+F16 & DC .34 & Internet : 80, 443 & Pass & Windows Update \\
+F17 & MGMT (SIEM, admin) & Internet : 80, 443 & Pass & Mises à jour, CLI AWS, Prowler \\
+F18 & Internet & WAN OPNsense : UDP 51821--51824 & Pass & Tunnels WireGuard \\
+F19 & PROD & MGMT (hors F06/F07) & Refus + log & Isolation PROD vers MGMT \\
+F20 & DMZ & PROD & Refus + log & Cloisonnement \\
+F21 & DMZ & MGMT (hors F06/F07) & Refus + log & Cloisonnement \\
+F22 & EXT & Tout sauf F12/F13 & Refus + log & Zone non fiable \\
+F23 & Autre que web & DB .67:5432 & Refus + log & Base accessible au seul web \\
+F24 & Autre que admin & Toute VM : 22, 3389 & Refus + log & Administration réservée \\
+F25 & WAN & Tout le reste & Refus & Rien d'autre n'est publié sur Internet \\
+F26 & K3s .130 & DB .67:5432 & Pass & Application conteneurisée (bonus) \\
+F27 & CLI .162 & .161:8444 $\to$ k3s & Pass (NAT) & Publication K3s (bonus) \\
+F99 & Tout & Tout & Refus + log & Politique par défaut \\
+\end{longtable}
+\endgroup
+
+% =========================================================================
+\section{Glossaire}
+% =========================================================================
+
+\begin{description}[leftmargin=1.8em,style=nextline,itemsep=0.1em]
+  \item[AC / PKI] Autorité de certification / infrastructure à clés publiques (racine et émettrice).
+  \item[DMZ] Zone démilitarisée hébergeant les services publiés (web, base).
+  \item[EXT] Zone externe non fiable simulant Internet (\texttt{atl-cli}).
+  \item[MGMT] Zone d'administration et de supervision (OPNsense, SIEM, admin).
+  \item[PROD] Zone de production hébergeant le contrôleur de domaine.
+  \item[LUKS2] Standard de chiffrement de volumes Linux.
+  \item[Restic] Outil de sauvegarde chiffrée, dédoublonnée et versionnée.
+  \item[Lynis] Outil d'audit et de durcissement des systèmes Unix.
+  \item[Prowler] Outil d'audit de sécurité et de conformité cloud (AWS).
+  \item[Wazuh] Plateforme SIEM/XDR open source (agents, corrélation, SCA).
+  \item[Suricata] Moteur IDS/IPS réseau.
+  \item[FQDN] Nom de domaine pleinement qualifié.
+  \item[PR] \emph{Pull request} GitHub.
+  \item[Zero Trust] Modèle de sécurité vérifiant identité, appareil, lieu et état à chaque accès.
+\end{description}
+
+% =========================================================================
+\section{Références internes et reproduction}
+% =========================================================================
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+  \item Dépôt : \texttt{zals-atlaslog}, branche \texttt{main}, commit \texttt{dbd5017} (27 décembre 2026).
+  \item Architecture : \path{docs/01-Architecture/Dossier-architecture.md} ;
+        valeurs de référence : \path{docs/01-Architecture/Valeurs-de-reference.md}.
+  \item Index des preuves : \path{evidence/INDEX.md} ;
+        journal de bord : \path{docs/journal-de-bord.md}.
+  \item Suivi des tâches : \path{docs/03-Equipe-et-depot/Taches-par-membre.md}.
+  \item Revue des PR de Zakaria : \path{docs/04-Rapport-audit/Revue-Zakaria-20261227.md}.
+  \item Preuves LO-02, LO-08 et LO-09 : \path{docs/02-Playbook/Preuves-LO-02-WireGuard.md},
+        \path{Preuves-LO-08-durcissement.md}, \path{Preuves-LO-09-OPNsense.md}.
+  \item Registre des écarts : \path{docs/99-Annexes/Registre-ecarts.md}.
+\end{itemize}
+
+\textbf{Compilation du présent rapport.} Le document source est
+\path{docs/04-Rapport-audit/Rapport-analyse-projet-AtlasLog.tex}. Il se
+compile avec une distribution LaTeX standard (MiKTeX, TeX Live) :
+
+\begin{lstlisting}[language=bash]
+cd docs/04-Rapport-audit
+pdflatex Rapport-analyse-projet-AtlasLog.tex
+pdflatex Rapport-analyse-projet-AtlasLog.tex
+\end{lstlisting}
+
+Le PDF produit est \texttt{Rapport-analyse-projet-AtlasLog.pdf}. Les paquets
+utilisés sont courants : \texttt{babel} (français), \texttt{geometry},
+\texttt{booktabs}, \texttt{longtable}, \texttt{tabularx}, \texttt{xcolor},
+\texttt{tikz}, \texttt{graphicx}, \texttt{listings}, \texttt{fancyhdr} et \texttt{hyperref}.
+
+
+\input{Annexe-preuves.tex}
+\input{Annexe-fichiers.tex}
+
+\end{document}

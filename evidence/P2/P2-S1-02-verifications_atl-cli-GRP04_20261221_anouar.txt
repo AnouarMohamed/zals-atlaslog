@@ -1,0 +1,293 @@
+=== Export client : identity.txt ===
+2026-12-21T13:56:14+00:00
+atl-cli-GRP04
+6.8.0-155-generic
+uid=1000(anouar) gid=1000(anouar) groups=1000(anouar),4(adm),24(cdrom),30(dip),46(plugdev),101(lxd),988(zals-admins)
+
+=== Export client : access.txt ===
+port 22
+addressfamily any
+listenaddress [::]:22
+listenaddress 0.0.0.0:22
+usepam yes
+logingracetime 30
+x11displayoffset 10
+maxauthtries 3
+maxsessions 2
+clientaliveinterval 300
+clientalivecountmax 2
+requiredrsasize 1024
+streamlocalbindmask 0177
+unusedconnectiontimeout none
+permitrootlogin no
+ignorerhosts yes
+ignoreuserknownhosts no
+hostbasedauthentication no
+hostbasedusesnamefrompacketonly no
+pubkeyauthentication yes
+kerberosauthentication no
+kerberosorlocalpasswd yes
+kerberosticketcleanup yes
+gssapiauthentication no
+gssapicleanupcredentials yes
+gssapikeyexchange no
+gssapistrictacceptorcheck yes
+gssapistorecredentialsonrekey no
+gssapikexalgorithms gss-group14-sha256-,gss-group16-sha512-,gss-nistp256-sha256-,gss-curve25519-sha256-,gss-group14-sha1-,gss-gex-sha1-
+passwordauthentication no
+kbdinteractiveauthentication no
+printmotd no
+printlastlog yes
+x11forwarding no
+x11uselocalhost yes
+permittty yes
+permituserrc yes
+strictmodes yes
+tcpkeepalive no
+permitemptypasswords no
+compression yes
+gatewayports no
+usedns no
+allowtcpforwarding no
+allowagentforwarding no
+disableforwarding no
+allowstreamlocalforwarding yes
+streamlocalbindunlink no
+fingerprinthash SHA256
+exposeauthinfo no
+debianbanner yes
+pidfile /run/sshd.pid
+modulifile /etc/ssh/moduli
+xauthlocation /usr/bin/xauth
+ciphers chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
+macs umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
+banner /etc/issue.net
+forcecommand none
+chrootdirectory none
+trustedusercakeys none
+revokedkeys none
+securitykeyprovider internal
+authorizedprincipalsfile none
+versionaddendum none
+authorizedkeyscommand none
+authorizedkeyscommanduser none
+authorizedprincipalscommand none
+authorizedprincipalscommanduser none
+hostkeyagent none
+kexalgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256
+casignaturealgorithms ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+hostbasedacceptedalgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+hostkeyalgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+pubkeyacceptedalgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+loglevel VERBOSE
+syslogfacility AUTH
+authorizedkeysfile .ssh/authorized_keys .ssh/authorized_keys2
+hostkey /etc/ssh/ssh_host_rsa_key
+hostkey /etc/ssh/ssh_host_ecdsa_key
+hostkey /etc/ssh/ssh_host_ed25519_key
+allowgroups zals-admins
+acceptenv LANG
+acceptenv LC_*
+authenticationmethods publickey
+channeltimeout none
+subsystem sftp /usr/lib/openssh/sftp-server
+maxstartups 10:30:100
+persourcemaxstartups none
+persourcenetblocksize 32:128
+permittunnel no
+ipqos lowdelay throughput
+rekeylimit 0 0
+permitopen any
+permitlisten any
+permituserenvironment no
+pubkeyauthoptions none
+/etc/sudoers: parsed OK
+/etc/sudoers.d/10-zals: parsed OK
+/etc/sudoers.d/README: parsed OK
+zals-admins:x:988:anouar
+sudo:x:27:
+
+=== Export client : firewall.txt ===
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iifname "lo" accept
+		ct state established,related accept
+		ct state invalid drop
+		ip saddr 192.168.122.1 tcp dport 22 accept
+		udp sport 67 udp dport 68 accept
+		meta l4proto ipv6-icmp accept
+		limit rate 5/minute burst 5 packets log prefix "NFT-IN-DROP "
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+
+=== Export client : audit.txt ===
+enabled 1
+failure 1
+pid 125724
+rate_limit 0
+backlog_limit 8192
+lost 0
+backlog 0
+backlog_wait_time 60000
+backlog_wait_time_actual 0
+loginuid_immutable 0 unlocked
+-w /etc/passwd -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/sudoers -p wa -k privilege
+-w /etc/sudoers.d -p wa -k privilege
+-w /etc/ssh -p wa -k ssh_config
+-w /var/log/sudo.log -p wa -k sudo_log
+-w /etc/nftables.conf -p wa -k firewall_config
+-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=-1 -F key=exec-root
+
+=== Export client : packages.txt ===
+acct install ok installed 6.6.4-5ubuntu0.24.04.1
+apt-listchanges install ok installed 3.27
+apt-show-versions install ok installed 0.22.15
+audispd-plugins install ok installed 1:3.1.2-2.1ubuntu0.1
+auditd install ok installed 1:3.1.2-2.1ubuntu0.1
+debsums install ok installed 3.0.2.1
+libpam-pwquality install ok installed 1.4.5-3build1
+needrestart install ok installed 3.6-7ubuntu4.6
+rkhunter install ok installed 1.4.6-12
+sysstat install ok installed 12.6.1-2
+
+=== Export client : settings.txt ===
+net.ipv4.ip_forward = 0
+net.ipv4.conf.all.rp_filter = 2
+kernel.kptr_restrict = 2
+kernel.yama.ptrace_scope = 1
+fs.suid_dumpable = 0
+UMASK	027
+PASS_MAX_DAYS	90
+PASS_MIN_DAYS	1
+PASS_WARN_AGE	14
+inet_interfaces = loopback-only
+smtpd_banner = $myhostname ESMTP
+
+=== Export client : services.txt ===
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      100        127.0.0.1:25        0.0.0.0:*    users:(("master",pid=323842,fd=13))
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=634,fd=17))
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1120,fd=3),("systemd",pid=1,fd=127))
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=634,fd=15))
+LISTEN 0      100            [::1]:25           [::]:*    users:(("master",pid=323842,fd=14))
+LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=1120,fd=4),("systemd",pid=1,fd=128))
+State  Recv-Q Send-Q         Local Address:Port Peer Address:PortProcess
+UNCONN 0      0                 127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=634,fd=16))
+UNCONN 0      0              127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=634,fd=14))
+UNCONN 0      0      192.168.122.99%enp1s0:68        0.0.0.0:*    users:(("systemd-network",pid=571,fd=23))
+UNCONN 0      0                  127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=826,fd=5))
+UNCONN 0      0                      [::1]:323          [::]:*    users:(("chronyd",pid=826,fd=6))
+  UNIT                        LOAD   ACTIVE SUB     DESCRIPTION
+  auditd.service              loaded active running Security Auditing Service
+  chrony.service              loaded active running chrony, an NTP client/server
+  cron.service                loaded active running Regular background program processing daemon
+  dbus.service                loaded active running D-Bus System Message Bus
+  fwupd.service               loaded active running Firmware update daemon
+  getty@tty1.service          loaded active running Getty on tty1
+  networkd-dispatcher.service loaded active running Dispatcher daemon for systemd-networkd
+  packagekit.service          loaded active running PackageKit Daemon
+  polkit.service              loaded active running Authorization Manager
+  postfix@-.service           loaded active running Postfix Mail Transport Agent (instance -)
+  qemu-guest-agent.service    loaded active running QEMU Guest Agent
+  rsyslog.service             loaded active running System Logging Service
+  ssh.service                 loaded active running OpenBSD Secure Shell server
+  systemd-journald.service    loaded active running Journal Service
+  systemd-logind.service      loaded active running User Login Management
+  systemd-networkd.service    loaded active running Network Configuration
+  systemd-resolved.service    loaded active running Network Name Resolution
+  systemd-udevd.service       loaded active running Rule-based Manager for Device Events and Files
+  unattended-upgrades.service loaded active running Unattended Upgrades Shutdown
+  upower.service              loaded active running Daemon for power management
+  user@1000.service           loaded active running User Manager for UID 1000
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+21 loaded units listed.
+UNIT FILE                              STATE   PRESET
+acct.service                           enabled enabled
+apparmor.service                       enabled enabled
+auditd.service                         enabled enabled
+blk-availability.service               enabled enabled
+chrony.service                         enabled enabled
+cloud-config.service                   enabled enabled
+cloud-final.service                    enabled enabled
+cloud-init-local.service               enabled enabled
+cloud-init.service                     enabled enabled
+console-setup.service                  enabled enabled
+cron.service                           enabled enabled
+dmesg.service                          enabled enabled
+e2scrub_reap.service                   enabled enabled
+finalrd.service                        enabled enabled
+getty@.service                         enabled enabled
+gpu-manager.service                    enabled enabled
+grub-common.service                    enabled enabled
+grub-initrd-fallback.service           enabled enabled
+keyboard-setup.service                 enabled enabled
+lvm2-monitor.service                   enabled enabled
+networkd-dispatcher.service            enabled enabled
+nftables.service                       enabled enabled
+open-iscsi.service                     enabled enabled
+open-vm-tools.service                  enabled enabled
+pollinate.service                      enabled enabled
+postfix.service                        enabled enabled
+rsyslog.service                        enabled enabled
+secureboot-db.service                  enabled enabled
+setvtrgb.service                       enabled enabled
+snapd.apparmor.service                 enabled enabled
+snapd.autoimport.service               enabled enabled
+snapd.core-fixup.service               enabled enabled
+snapd.recovery-chooser-trigger.service enabled enabled
+snapd.system-shutdown.service          enabled enabled
+ssl-cert.service                       enabled enabled
+sysstat.service                        enabled enabled
+systemd-networkd-wait-online.service   enabled enabled
+systemd-networkd.service               enabled enabled
+systemd-pstore.service                 enabled enabled
+systemd-resolved.service               enabled enabled
+thermald.service                       enabled enabled
+ua-reboot-cmds.service                 enabled enabled
+ubuntu-advantage.service               enabled enabled
+ufw.service                            enabled enabled
+unattended-upgrades.service            enabled enabled
+vgauth.service                         enabled enabled
+
+46 unit files listed.
+NEXT                            LEFT LAST                              PASSED UNIT                           ACTIVATES
+Mon 2026-12-21 14:00:00 +00 3min 43s Mon 2026-12-21 13:50:03 +00     6min ago sysstat-collect.timer          sysstat-collect.service
+Mon 2026-12-21 14:35:50 +00    39min Mon 2026-12-21 13:15:21 +00    40min ago fwupd-refresh.timer            fwupd-refresh.service
+Mon 2026-12-21 22:15:17 +00       8h Mon 2026-12-21 10:52:53 +00  3h 3min ago apt-daily.timer                apt-daily.service
+Tue 2026-12-22 00:00:00 +00      10h -                                      - apt-show-versions.timer        apt-show-versions.service
+Tue 2026-12-22 00:00:00 +00      10h Mon 2026-12-21 09:15:57 +00            - dpkg-db-backup.timer           dpkg-db-backup.service
+Tue 2026-12-22 00:00:00 +00      10h Mon 2026-12-21 09:15:57 +00            - logrotate.timer                logrotate.service
+Tue 2026-12-22 00:07:00 +00      10h -                                      - sysstat-summary.timer          sysstat-summary.service
+Tue 2026-12-22 02:29:03 +00      12h -                                      - dailyaidecheck.timer           dailyaidecheck.service
+Tue 2026-12-22 05:55:24 +00      15h Mon 2026-12-21 10:35:01 +00 3h 21min ago man-db.timer                   man-db.service
+Tue 2026-12-22 06:53:41 +00      16h Mon 2026-12-21 09:58:03 +00 3h 58min ago apt-daily-upgrade.timer        apt-daily-upgrade.service
+Tue 2026-12-22 08:19:53 +00      18h Mon 2026-12-21 13:01:36 +00    54min ago motd-news.timer                motd-news.service
+Tue 2026-12-22 09:37:03 +00      19h Mon 2026-12-21 09:37:03 +00 4h 19min ago update-notifier-download.timer update-notifier-download.service
+Tue 2026-12-22 09:46:49 +00      19h Mon 2026-12-21 09:46:49 +00  4h 9min ago systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Fri 2026-12-25 01:15:27 +00   3 days Wed 2026-12-09 12:44:53 +00            - update-notifier-motd.timer     update-notifier-motd.service
+Sun 2026-12-27 03:10:45 +00   5 days Mon 2026-12-21 09:16:26 +00            - e2scrub_all.timer              e2scrub_all.service
+Mon 2026-12-28 00:06:15 +00   6 days Mon 2026-12-21 10:01:31 +00 3h 54min ago fstrim.timer                   fstrim.service
+-                                  - -                                      - apport-autoreport.timer        apport-autoreport.service
+-                                  - -                                      - snapd.snap-repair.timer        snapd.snap-repair.service
+-                                  - -                                      - ua-timer.timer                 ua-timer.service
+
+19 timers listed.

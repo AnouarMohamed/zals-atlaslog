@@ -1,0 +1,62 @@
+PC-ANOUAR / libvirt local inventory
+2026-12-27T13:19:49Z
+ Id   Name                 State
+-------------------------------------
+ 1    ubuntu24.04          running
+ -    atl-cloud-GRP01      shut off
+ -    atl-ica-GRP04        shut off
+ -    atl-rca-GRP04        shut off
+ -    kali                 shut off
+ -    tpt-metasploitable   shut off
+
+ Id   Name   State
+--------------------
+
+ Name       MAC address          Protocol     Address
+-------------------------------------------------------------------------------
+ vnet0      52:54:00:b2:d3:fa    ipv4         192.168.122.99/24
+
+
+Client diagnostics (SSH with previously known host key)
+AtlasLog GRP04 - Authorized access only.
+Activity may be logged and monitored.
+atl-cli-GRP04
+2026-12-27T13:19:49Z
++ ip -brief link show type wireguard
+wg-ext-test      UNKNOWN        <POINTOPOINT,NOARP,UP,LOWER_UP> 
++ ip -brief addr show dev wg-ext-test
+wg-ext-test      UNKNOWN        10.100.0.162/32 
++ ip route get 10.100.0.161
+10.100.0.161 dev wg-ext-test src 10.100.0.162 uid 1000 
+    cache 
++ set +x
+
+$ ip route get 10.100.0.4
+10.100.0.4 via 192.168.122.1 dev enp1s0 src 192.168.122.99 uid 1000 
+    cache 
+$ nc -vz -w 3 10.100.0.4 22
+nc: connect to 10.100.0.4 port 22 (tcp) timed out: Operation now in progress
+nc exit=1
+
+$ ip route get 10.100.0.66
+10.100.0.66 via 192.168.122.1 dev enp1s0 src 192.168.122.99 uid 1000 
+    cache 
+$ nc -vz -w 3 10.100.0.66 22
+nc: connect to 10.100.0.66 port 22 (tcp) timed out: Operation now in progress
+nc exit=1
+
+$ ip route get 10.100.0.67
+10.100.0.67 via 192.168.122.1 dev enp1s0 src 192.168.122.99 uid 1000 
+    cache 
+$ nc -vz -w 3 10.100.0.67 22
+nc: connect to 10.100.0.67 port 22 (tcp) timed out: Operation now in progress
+nc exit=1
+
+AtlasLog peers on Tailscale (hostname / online / primary routes)
+atl-vpn-GRP04	true	
+atl-dc-GRP04	true	
+
+Submitted application DB_HOST (public configuration only)
+31e6bb368bada81fcc393033d424f10b7bc8462b
+DB_HOST=10.100.0.67
+DB_SSLMODE=verify-full

@@ -1,0 +1,10 @@
+atl-web-GRP04
+2026-12-27T16:16:59Z
+10.100.0.67 dev wg0 src 10.100.0.66 uid 0 
+    cache 
+Latest handshake epoch: 0
+App environment file: /etc/atlasapp/env
+Query: real PostgreSQL connection, verify-full
+DB_HOST=10.100.0.67 sslmode=verify-full
+PostgreSQL connection failed: connection timeout expired
+check_exit=1

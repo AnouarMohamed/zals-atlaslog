@@ -1,0 +1,20 @@
+AtlasLog GRP04 - Authorized access only.
+Activity may be logged and monitored.
+Warning: keyslot operation could fail as it requires more than available memory.
+Warning: keyslot operation could fail as it requires more than available memory.
+Version:       	2
+  0: luks2
+	Cipher:     aes-xts-plain64
+	PBKDF:      argon2id
+  1: luks2
+	Cipher:     aes-xts-plain64
+	PBKDF:      argon2id
+NAME      SIZE FSTYPE      MOUNTPOINTS         SERIAL
+sr0       366K iso9660                         QM00001
+vda        20G                                 ATLASLOGOS
+├─vda1     19G ext4        /                   
+├─vda14     4M                                 
+├─vda15   106M vfat        /boot/efi           
+└─vda16   913M ext4        /boot               
+vdb        10G crypto_LUKS                     ATLASLOGDBDATA
+└─pgdata   10G ext4        /var/lib/postgresql 

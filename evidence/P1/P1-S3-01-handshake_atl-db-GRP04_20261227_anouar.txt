@@ -1,0 +1,22 @@
++ hostname
+atl-db-GRP04
++ date -u +%FT%TZ
+2026-12-27T15:57:02Z
++ ip -brief -4 address show dev wg0
+wg0              UNKNOWN        10.100.0.67/27 
++ ping -I wg0 -c 2 -W 2 10.100.0.65
+PING 10.100.0.65 (10.100.0.65) from 10.100.0.67 wg0: 56(84) bytes of data.
+
+--- 10.100.0.65 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1048ms
+
++ true
++ wg show wg0 transfer
++ awk '{print "rx_bytes=" $2, "tx_bytes=" $3}'
+rx_bytes=0 tx_bytes=28268
+++ wg show wg0 latest-handshakes
+++ cut -f2
++ timestamp=0
++ set +x
+Latest handshake epoch: 0
+check_exit=1

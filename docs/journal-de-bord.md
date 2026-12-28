@@ -1,5 +1,73 @@
 # Journal de bord
 
+### 2026-12-27 — Matrice alias et règles par interface : preuves partielles `LO-05`
+
+- **Auteur** : Abdel-hamid Mahamat Louki (`louki-abdelhamid`)
+- **Relecteur** : Anouar Mohamed — relecture en attente
+- **Livrable / Référence** : `LO-05` (`P1-S5`, `P1 §10`, prérequis `LO-03`, preuves `P1-S5-01`, `P1-S5-03`) — **statut partiel, non validé**.
+- **Ce qui est constaté sur les captures** :
+  - [P1-S5-01](../evidence/P1/P1-S5-01_opnsense-alias-regles-matrice_20261227_louki.png) : page `Pare-feu: Alias` (onglet `Alias`), 19 alias visibles sur 34 déclarés : hôtes `H_ADMIN` (`10.100.0.4`), `H_CLI` (`10.100.0.162`), `H_DB` (`10.100.0.67`), `H_DC` (`10.100.0.34`), `H_K3S` (`10.100.0.130`), `H_PING_TARGETS`, `H_SIEM` (`10.100.0.3`), `H_SSH_TARGETS`, `H_WEB` (`10.100.0.66`) ; réseaux `NET_APP` (`10.100.0.128/27`), `NET_DMZ` (`10.100.0.64/27`), `NET_EXT` (`10.100.0.160/27`), `NET_MGMT` (`10.100.0.0/27`), `NET_PROD` (`10.100.0.32/27`), `RFC1918` ; ports `P_AD`, `P_HTTP_HTTPS` (`80 443`), `P_SSH_RDP` (`22 3389`), `P_WG`. Tous sont `Activé` et portent `Dernière mise à jour = 2026-12-20 16:52:23` (aucune modification le 27/12 démontrée). La capture ne montre **ni les règles par interface, ni l'export**.
+  - [P1-S5-03](../evidence/P1/P1-S5-03_flows-sh-pass-et-refus-journalises_20261227_louki.png) : page `Pare-feu: Fichiers journaux: Vue en direct`, filtre `dst contient "10.100.0.66"`. Flux `F12` (TCP `10.100.0.162` → `10.100.0.66:8443`) et `F13` (TCP → `:8080`) en `pass` sur `WG_EXT` (21:18:16 et 21:18:18) ; refus `F22 - Zone EXT non fiable (interdit + log)` journalisés en `block` sur `WG_EXT` pour TCP `10.100.0.162` → `10.100.0.66:22` et `:5000` (21:18:16 et 21:18:18). Lignes `WG_DMZ` `let out anything from firewall host itself` (réflexion NAT et UDP `10.100.0.65:41641` → `10.100.0.66:41641`). La capture **ne montre pas de sortie de `flows.sh`** et ne contient aucun résultat `PASS`.
+- **Limites et éléments manquants** : `tests/p1/flows.sh` et `tests/p1/resultats-20261227.md` absents (`tests/p1/` ne contient que `.gitkeep`) ; pas de capture des règles par interface avec `Fxx` et `Log` ; pas de capture de l'export (`network/opnsense/backup_config/config-atl-vpn-GRP04.grp04.atlaslog.local-20261227105357.xml`, chiffré, est ignoré par `.gitignore` et antérieur aux captures) ; refus journalisés démontrés pour deux flux seulement (`:22`, `:5000` vers `10.100.0.66`). Synthèse complète dans [Preuves LO-05 — matrice de flux](02-Playbook/Preuves-LO-05-matrice-flux.md).
+
+### 2026-12-27 — Documentation du réseau overlay Tailscale (`P1-TS`)
+
+- **Auteur** : Abdel-hamid Mahamat Louki (`louki-abdelhamid`)
+- **Action** : Documentation du réseau overlay Tailscale utilisé pour transporter les tunnels WireGuard entre `atl-vpn-GRP04`, `atl-cli-GRP04`, `atl-dc-GRP04`, ainsi que les peers `atl-web-GRP04` et `atl-db-GRP04`.
+- **Fichiers créés / mis à jour** : [tailscale-overlay.md](tailscale-overlay.md), `evidence/INDEX.md`, capture [P1-TS-01](../evidence/P1/P1-TS-01_tailscale-status_20261227_louki.png).
+- **Constat vérifié** : la capture OPNsense `VPN: Échelle de la queue: Statut` (onglet `Homologues`) liste 4 homologues Tailscale avec leurs IP : `atl-cli-grp04` (`100.80.154.13`), `atl-db-grp04` (`100.71.74.50`), `atl-web-grp04` (`100.66.160.42`), `atl-dc-grp04` (`100.79.226.79`). L'IP Tailscale propre à l'OPNsense (`100.82.28.102`) et l'état `active; direct` ne sont pas visibles sur cette capture.
+- **À compléter** : `P1-TS-02` (sortie de `tailscale ping 100.80.154.13`, pong annoncé à ~22 ms) et `P1-TS-03` (règles pare-feu OPNsense `UDP 51823`/`51821` sur `tailscale0`) ne sont pas encore archivées.
+
+### 2026-12-27 — Validation partielle `LO-02` (WireGuard) et état `LO-09`
+
+- **Auteur** : Abdel-hamid Mahamat Louki (`louki-abdelhamid`)
+- **Relecteur** : Anouar Mohamed
+- **Référence** : `LO-02` (`P1-S3`, `P1 §3-4`, preuves `P1-S3-01..04`) ; en complément de `LO-09` (`E-13`, checklist du 27/12/2026 — état dans l'entrée ci-dessous).
+- **Instances et interfaces WireGuard** vérifiées sur `atl-vpn-GRP04` (capture [P1-S3-01](../evidence/P1/P1-S3-01_instances-interfaces-wg_20261227_louki.png)) : WireGuard activé ; `atl-wg-mgmt` (`wg0`, port `51820`, tunnel `10.100.10.1/27`), `atl-wg-prod` (`wg1`, `51821`, `10.100.0.33/27`, peer `atl-dc-GRP04`), `atl-wg-dmz` (`wg2`, `51822`, `10.100.0.65/27`, peers `atl-db-GRP04` et `atl-web-GRP04`), `atl-wg-ext` / `WG_EXT` (`wg3`, `51823`, `10.100.0.161/27`, peer `atl-cli-GRP04`).
+- **Handshake des 4 peers** (capture [P1-S3-02](../evidence/P1/P1-S3-02_handshake-4-peers_20261227_louki.png)) : les 4 peers ont un handshake récent (5 à 106 s) via des endpoints Tailscale — `atl-dc-GRP04` (`100.79.226.79:51820`, 23.65 MB envoyés / 2.71 MB reçus), `atl-cli-GRP04` (`100.80.154.13:51823`, **1.82 GB envoyés / 138.04 MB reçus**), `atl-web-GRP04` (`100.66.160.42:55395`, 65.11 MB / 3.34 MB), `atl-db-GRP04` (`100.71.74.50:52465`, 23.91 MB / 468.01 KB). Les `AllowedIPs` (`10.100.0.162/32` pour `atl-cli`, `10.100.0.34/32` pour `atl-dc`) correspondent aux [Valeurs de référence](01-Architecture/Valeurs-de-reference.md) ; l'adresse Tailscale de l'OPNsense (`100.82.28.102`) n'est pas visible sur les captures.
+- **Tests de connectivité inter-postes** (capture [P1-S3-03](../evidence/P1/P1-S3-03_ping-inter-postes_20261227_louki.png)) : depuis `atl-admin-GRP04` : `ping -c 4 10.100.0.34` → 4/4 reçus, 0 % de perte (RTT moy. 33.755 ms) ; `ping -c 4 10.100.0.66` → 3/4 reçus, **25 % de perte** (RTT moy. 64.813 ms). Les tests `ping` vers `10.100.0.3` et `ping -S 10.100.0.161 10.100.0.162` ne figurent pas dans les captures archivées.
+- **Point restant** : capture **Wireshark** du trafic chiffré (`P1-S3-04`) **non réalisée** à ce stade — **à compléter**. `LO-02` reste donc **partiel** ; synthèse et limites dans [Preuves LO-02 — WireGuard](02-Playbook/Preuves-LO-02-WireGuard.md).
+
+### 2026-12-27 — Abdel-hamid Mahamat Louki
+
+#### Travaux réalisés
+
+* **LO-08 (Audit & durcissement Lynis — P2)** : **Validé ✅**
+  * `atl-siem-GRP04` (`10.100.0.3/27`, Ubuntu 24.04.5 LTS) : score Lynis **64 → 78** (objectif ≥ 75 atteint).
+  * `atl-admin-GRP04` (`10.100.0.4/27`, Debian 13 Trixie) : score Lynis **81** (263 tests effectués, objectif ≥ 75 atteint).
+  * Rapports exportés dans `systems/lynis/avant/` et `systems/lynis/apres/` (`*_20261227.txt`).
+* **LO-01c (Connectivité VMnet2 — P0-07-02)** : **Validé ✅**
+  * `atl-admin-GRP04` (`10.100.0.4/27`) : `ping -c 4 10.100.0.2` OK (0 % de perte, RTT moy. `0.800 ms`).
+  * `atl-siem-GRP04` (`10.100.0.3/27`) : voisinage ARP confirmé (`10.100.0.2` et `10.100.0.4` `REACHABLE` sur `ens33`).
+* **LO-03 (Destination NAT sur `WG_EXT` — P1 §8)** : **Configuré / En attente de test `P1-S2`**
+  * Règles créées sur OPNsense (`atl-vpn-GRP04`) :
+    * **F12 (HTTPS)** : `10.100.0.161:443` → `10.100.0.66:8443` (`atl-web`).
+    * **F13 (HTTP)** : `10.100.0.161:80` → `10.100.0.66:8080` (`atl-web`).
+  * Preuve `P1-08-01` archivée dans `evidence/P1/`.
+  * **Blocage** : tests `P1-S2` depuis `atl-cli` en attente de la liaison **Tailscale** par **Anouar**.
+* **LO-06 (Pare-feu local `nftables` — P1 §10.2)** : **Validé ✅**
+  * `nftables.service` activé au démarrage (`enabled`, `active`) sur `atl-siem-GRP04` et `atl-admin-GRP04`.
+  * Politique `drop` par défaut en `input`/`forward`, `accept` en `output`, loopback/established/ICMP/SSH autorisés.
+  * Configurations exportées dans `systems/hardening/atl-siem-GRP04/` et `systems/hardening/atl-admin-GRP04/`.
+  * Preuves `P1-S5-02` archivées dans `evidence/P1/`.
+
+#### Points en cours / Blocages
+
+* **LO-09 (Checklist de durcissement OPNsense — E-13)** : **Checklist renseignée — validation en attente**
+  * Le blocage HTTPS est levé : WebGUI en HTTPS sur le port 443. Selon la checklist du responsable, le certificat serveur est `atl-vpn.cert.pem` (SAN `DNS:atl-vpn-GRP04.grp04.atlaslog.local`, `IP:10.100.0.2`), émis par `AtlasLog Issuing CA GRP04`. La capture Administration montre HTTPS/443 et un certificat sélectionné libellé `atl-vpn-GRP04 WebGUI (CSR)` ; les détails d'émetteur, de SAN et le fichier `atl-vpn.cert.pem` restent à joindre.
+  * Checklist E-13 du 27/12/2026 renseignée par Abdel-hamid Mahamat Louki (7 contrôles cochés ; relecteur Anouar Mohamed). Captures archivées dans `evidence/P2/P2-E13_checklist-opnsense_20261227_*.png` et indexées dans `evidence/INDEX.md` ; synthèse et limites dans [Preuves LO-09 — OPNsense](02-Playbook/Preuves-LO-09-OPNsense.md).
+  * Confirmés par capture : compte nominatif `louki-abdelhamid` dans `admins`, SSH durci (interface MGMT, clé uniquement, root et mot de passe interdits, port 22), firmware 26.7.11p3 vérifié le 27/12 à 10:45 UTC, cible Syslog distante `10.100.0.3` active en TCP, export XML `config-atl-vpn-GRP04.grp04.atlaslog.local-20261227105357.xml`, blocage WAN par défaut F25.
+  * **Réserves avant clôture** : désactivation de `root` non démontrée (`root` toujours listé et session `root` visible sur les captures Administration) ; certificat serveur à détailler (nom, émetteur, SAN) ; règles `WG_EXT` `F22` et journalisation des règles non capturées (la capture fournie porte sur l'interface WAN : F18 UDP 51821-51824 et F25 ; F12/F13 figurent dans le NAT `P1-08-01`). `LO-09` reste à valider par Anouar.
+
+### 2026-12-27 — Louki — Session durcissement LO-08 (atl-siem-GRP04, atl-admin-GRP04)
+
+- Incident disque sur `atl-siem-GRP04` : partition racine `/` saturée à 100 % (28 Go, dont 21 Go dans `/var`), ce qui bloquait `ssh-copy-id`. Résolution : suppression des snapshots VMware, extension du disque virtuel de 30 Go à 45 Go, puis extension à chaud de la partition racine à 43 Go via `growpart /dev/sda 3`, `pvresize`, `lvextend -l +100%FREE` et `resize2fs` (~17 Go libres, ~60 % utilisés).
+- Configuration d'une clé SSH **Ed25519** protégée par passphrase sur `atl-admin-GRP04`, déployée vers `atl-siem-GRP04`, avec durcissement SSH/sudo (clé uniquement, root et mots de passe interdits, journalisation sudo) et bannière légale.
+- Redondance DNS : ajout d'`atl-dc-GRP04` (`10.100.0.34`) en DNS secondaire derrière OPNsense (`10.100.0.2`), avec le domaine de recherche `grp04.atlaslog.local`, sur `atl-siem-GRP04` via `01-zals.yaml` et sur `atl-admin-GRP04` via NetworkManager. Le conflit Netplan (`50-cloud-init.yaml` DHCP vs `01-zals.yaml` statique) a été résolu en désactivant le fichier DHCP.
+- Durcissement d'`atl-siem-GRP04` : score Lynis **64 → 78** ; `atl-admin-GRP04` : **65 → 81** après le ré-audit suivant l'initialisation d'**AIDE** (`aideinit`). Seuil ≥ 75 atteint sur les deux VM critiques : `LO-08` est validé.
+- Preuves importées : les quatre rapports texte sont dans `systems/lynis/avant/` et `systems/lynis/apres/` (`atl-siem-GRP04_20261227.txt` et `atl-admin-GRP04_20261227.txt`), et la capture après d'`atl-admin-GRP04` est ajoutée dans `evidence/P2/` avec mise à jour d'`evidence/INDEX.md`.
+- Documentation mise à jour : [Preuves LO-08 — durcissement](02-Playbook/Preuves-LO-08-durcissement.md), suivi dans [P2 — Systèmes d'exploitation](02-Playbook/P2-Systemes-socle.md), [Modèle de rapport d'audit](04-Rapport-audit/Modele-rapport-audit.md) et [Registre des écarts](99-Annexes/Registre-ecarts.md). Les captures Lynis conservent leur nom actuel, hors convention stricte `P2-S1-0x_<vm>_<AAAAMMJJ>_<prenom>.png`.
+
 ### 2026-12-27 — DC GRP04 : vérification avant promotion, tunnel wg-prod recréé
 
 - `01a-verification-avant-promotion.ps1` exécuté sur `ATL-DC-GRP04` : nom d'hôte et fuseau `Morocco Standard Time` conformes, rôles `AD-Domain-Services`, `DNS` et `RSAT-AD-PowerShell` installés, `Members` renseignés dans `00-config.ps1`, scripts `02` à `09` présents dans `C:\ZALS\identity\ad`. Forêt AD toujours pas créée.
@@ -447,7 +515,6 @@
 - Ubuntu 24.04.3 LTS, OpenSSL 3.0.13 et 3,1 Go disponibles sur la partition racine visibles. Les mises à jour et le redémarrage ne sont pas confirmés par cette capture.
 - Préparation réalisée via SSH temporaire à la demande d'Anouar, écart à l'installation sans SSH du playbook. Retirer SSH et l'interface réseau avant la génération des clés de la CA.
 - Prochaine étape, nommer la VM active pour GRP04, terminer la préparation et documenter son isolement réseau.
-
 ## 2026-12-21 — Anouar — Préparation du client atl-cli-GRP04
 
 - Client accessible en SSH sur son réseau NAT de préparation, adresse relevée 192.168.122.99. Ubuntu 24.04.5 LTS et renommage en atl-cli-GRP04 confirmés dans les sorties transmises.
@@ -473,6 +540,50 @@
 - Documentation des paramètres, tests transmis et limites dans systems/hardening/atl-cli-GRP04/README.md. Dernier score Lynis transmis : 74, seuil de 75 encore non atteint ; aucune clôture de P2.
 - Tableau services actualisé pour les confirmations Snap, Apport et Udisks2 reçues après le relevé intermédiaire. Captures finales et paramètres effectifs à collecter. Bannières exportées contenant encore la version Ubuntu, état conservé explicitement.
 
+## 2026-12-21 — Anouar — Complément de durcissement client préparé
+
+- Comparaison de la configuration exportée avec P2-S1b et P2-S2 ; contrôles restants regroupés dans systems/hardening/finish-client.sh, réservé à Ubuntu 24.04 x86_64 / atl-cli-GRP04. Documentation des mesures et exceptions dans finish-client.md.
+- Script avec inspection par défaut, sauvegardes root-only, garde de machine, validation de la politique SSH et restauration du drop-in en cas d’erreur de validation/reload. Pas de modification de pare-feu, routes, montage disque ou clés privées. Application et audit séparés pour permettre le test d’une nouvelle connexion avant le scan.
+- Bash syntaxe, refus des modes dangereux sur cet hôte et validation de la configuration candidate par le parseur OpenSSH local vérifiés ; contrôle gitleaks sans secret. L’application et le score restent à vérifier sur la VM, aucun déploiement revendiqué.
+- Tableau de remédiations créé dans systems/lynis/remediations-atl-cli-GRP04.md. Dernier score observé transmis toujours 74 ; objectif ≥75 et preuves finales encore ouverts.
+
+## 2026-12-21 — Anouar — Client durci, Lynis 76 et export vérifié
+
+- finish-client.sh --apply exécuté à 13:50:55 UTC sur atl-cli-GRP04, Ubuntu 24.04. Nouvelle connexion par clé avant audit, puis score Lynis réel 76 avec 282 tests. Seuil requis de 75 atteint sur le client ; ne clôture pas les deux CA ni AN-09.
+- Capture originale du hostname et du résultat conservée dans evidence/P2/P2-S1-02_atl-cli-GRP04_20261221_anouar.png. Rapport complet importé dans systems/lynis/apres/atl-cli-GRP04_20261221.txt, codes ANSI de présentation et espaces finaux retirés sans modification des résultats.
+- Export courant assemblé dans evidence/P2/P2-S1-02-verifications_atl-cli-GRP04_20261221_anouar.txt : identité, SSH/sudo, nftables/iptables, audit, paquets, paramètres et services/timers. Quinze fichiers de configuration mis à jour à partir de l’export réel. Archive et rapport DAT brut conservés hors Git, pas de secret trouvé par gitleaks sur l’export.
+- Vérifié : SSH publickey avec AllowGroups zals-admins, groupe sudo vide, sudoers valides, audit actif avec neuf règles et lost=0, paramètres noyau ciblés, sysstat avec timers. Des captures spécifiques P2-S2/P2-S4 et vérifications après redémarrage restent à collecter.
+- Deux warnings maintenus : PKGS-7392 nomme krb5-locales, libgssapi-krb5-2, libk5crypto3, libkrb5-3 et libkrb5support0 ; mises à jour encore à traiter. FIRE-4512 reste documenté avec la vue nftables effective, aucun test désactivé. VPN, services optionnels, validation finale depuis atl-admin et relecture encore ouverts.
+
+## 2026-12-21 — Anouar — Paramètres SSH en capture et suivi des paquets
+
+- Capture originale P2-S2-01 ajoutée sans modification, montrant le hostname et les paramètres effectifs sshd -T : publickey seul, root et mots de passe interdits, AllowGroups zals-admins, trois essais, bannière. Tests depuis atl-admin encore en attente du tunnel.
+- Sorties transmises : apt-get upgrade indique 0 upgraded / 0 not upgraded. Installed et Candidate correspondent à 1.20.1-6ubuntu2.13 pour les cinq paquets Kerberos précédemment signalés, depuis noble-security. Constats ajoutés au tableau de remédiations ; le rapport Lynis antérieur à 76 reste inchangé.
+
+## 2026-12-21 — Anouar — Preuve sudo P2-S4-01 du client
+
+- Capture originale conservée dans evidence/P2/P2-S4-01_atl-cli-GRP04_20261221_anouar.png. Hostname, politique 10-zals et six paramètres lisibles ; zals-admins contient anouar, groupe sudo vide.
+- sudo -l -U nobody indique que ce compte non privilégié n’est pas autorisé. Journal sudo avec deux commandes, hostname, utilisateur et horodatage visible. Complète les tests précédents de nouvelle session, sudo whoami et compte temporaire supprimé. Relecture Louki encore requise.
+
+## 2026-12-21 — Anouar — Contrôles ciblés après redémarrage client
+
+- Redémarrage du seul client puis reconnexion SSH confirmés par Anouar. Deux captures originales ajoutées et indexées sous P2-S1-02-postboot-*.
+- Résultats visibles : nftables/auditd actifs, sudo whoami=root, ip_forward=0, kptr_restrict=2 ; SSH PasswordAuthentication no, AuthenticationMethods publickey, AllowGroups zals-admins ; règles nftables inchangées et chargées. Pas d’assertion sur des paramètres non montrés.
+- Accès SSH depuis le NAT Fedora et sortie permissive conservés pendant la préparation. Le parcours final depuis atl-admin, les tests métier et la clôture des politiques réseau attendent toujours le VPN.
+
+## 2026-12-21 — Anouar — Audit client après reboot, indice 82
+
+- Archive de vérification du client relue, identité d’export du 21 décembre à 15:15:13 UTC. Rapport Lynis 3.1.8 complet après reboot importé séparément de celui à 76 : 82/100, 282 tests, seul warning FIRE-4512. Images originales du résumé et du hostname/score conservées sans modification, indexées P2-S1-02-postboot.
+- PKGS-7392 absent du nouveau rapport. Inventaire confirmant les cinq paquets Kerberos en 1.20.1-6ubuntu2.13 ; résultats antérieurs conservés comme historique. Aucun test Lynis désactivé pour augmenter l’indice.
+- Export courant de SSH/sudo, pare-feu, audit, paquets, paramètres et services ajouté en TXT. Neuf règles audit actives avec lost=0, timers sysstat présents, 19 services running et 46 unités service enabled. Quinze configurations inchangées par rapport aux copies déjà versionnées, après le nettoyage de présentation documenté.
+- Inventaire du client actualisé : libvirt ubuntu24.04, hostname atl-cli-GRP04, Ubuntu 24.04.5 LTS / noyau 6.8.0-155-generic, IP NAT 192.168.122.99. Allocations hyperviseur conservées avec source du 20 décembre, états CA non réinterprétés.
+- Seuil de 75 validé sur le client ; arrêt des itérations de score. VPN et administration finale, preuves métier, décisions de services restantes, CA hors ligne et relecture continuent séparément.
+
+## 2026-12-21 — Anouar — Test fonctionnel de la journalisation audit
+
+- Fichier temporaire vide créé avec mktemp sous /etc/ssh/ puis supprimé ; aucune configuration SSH existante modifiée. ausearch sur le chemin exact montre CREATE/openat et DELETE/unlinkat avec success=yes, key=ssh_config, auid=anouar et uid/euid=root, événements 24363 et 24373 à 15:20:22.
+- Résultat relu dans la sortie transmise par Anouar. La journalisation locale de modifications du répertoire SSH est démontrée ; réception SIEM distante non testée. Aucun nouveau scan Lynis requis pour ce test.
+
 ## 2026-12-21 — Louki — DDNS et vue WAN F18, preuve partielle LO-01b
 
 - Capture fournie : nslookup zals-grp04.ddns.net 8.8.8.8 résout vers la même IP publique que celle retournée par api.ipify.org. Cette IP est lisible dans l’image ; elle n’est pas masquée.
@@ -486,6 +597,12 @@
 - Chaque capture montre hostnamectl --static, ip -br a et quatre réponses au ping vers 10.100.0.2 sans perte. Adresses invitées ens33 : admin 10.100.0.4/27, SIEM 10.100.0.3/27.
 - Les deux images portaient initialement le même nom de fichier sur des branches différentes. Elles ont été renommées sans modification de leur contenu pour éviter un remplacement lors de l’intégration.
 - Les captures prouvent la connectivité invitée observée. Elles ne montrent pas le raccordement VMnet2 dans l’hyperviseur ni la totalité de l’installation ; ces preuves restent à fournir avant clôture de LO-01c. Voir [la relecture](02-Playbook/Preuves-LO-01c-connectivite.md).
+
+## 2026-12-27 — Anouar — Audits des CA hors ligne
+
+- atl-ica-GRP04 atteint 75 après un relevé initial à 65. Auditd, comptabilité système et politique nftables documentés. AIDE vérifie ensuite 3 364 entrées sans différence au premier contrôle.
+- atl-rca-GRP04 atteint 76 après des relevés à 59 puis 69. Les index APT et les paquets ont été transférés hors ligne. Le dernier paquet compté par apt-check, libdrm-amdgpu1, est arrivé comme nouvelle dépendance de la mise à jour de fwupd. Le relevé apt-check transmis après installation ne liste plus de mise à jour de sécurité standard. Le rapport Lynis final ne contient plus PKGS-7392 et conserve FIRE-4512.
+- Les captures et extraits TXT des deux CA figurent dans l’index des preuves. Les trois VM d’Anouar atteignent le seuil Lynis de 75. Les autres validations AN-09, dont les tests d’administration liés au VPN et la relecture de l’équipe, restent ouvertes.
 
 ## Modèle d’entrée
 

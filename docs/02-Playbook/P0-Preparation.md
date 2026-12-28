@@ -158,7 +158,7 @@ Suivre intégralement [Depot-GitHub](../03-Equipe-et-depot/Depot-GitHub.md) §1 
 
 **Étapes**
 1. **Vérifier l'absence de CGNAT** : comparer l'adresse WAN affichée par la box avec celle de `https://ifconfig.me` (navigateur du PC de Louki). Si elles diffèrent ou si l'adresse de la box commence par `100.64.` à `100.127.`, il y a du CGNAT : **bloquant**, prévenir le groupe (repli : demander une IP publique au fournisseur, ou réseau local commun).
-2. **DDNS** : créer un nom gratuit (ex. DuckDNS) → `{{DDNS_HUB}}`. Le jeton DDNS va dans `<VAULT:opnsense/ddns-token>`. La mise à jour automatique sera faite par OPNsense en P1-01.
+2. **DDNS** : créer un nom gratuit (ex. DuckDNS) → `zals-grp04.ddns.net`. Le jeton DDNS va dans `<VAULT:opnsense/ddns-token>`. La mise à jour automatique sera faite par OPNsense en P1-01.
 3. **Réservation DHCP** : sera faite en P1-01 quand l'adresse MAC du WAN d'OPNsense sera connue → `{{WAN_HUB}}`.
 4. **Redirection de ports** (à faire en P1-01, après la réservation) : UDP **51821 à 51824** → `{{WAN_HUB}}`.
 

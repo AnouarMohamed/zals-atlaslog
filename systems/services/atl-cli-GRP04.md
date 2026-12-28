@@ -2,6 +2,8 @@
 
 Relevé intermédiaire du 21 décembre 2026 à 13:14:02 UTC : [ports, services actifs et démarrage](../../evidence/P2/P2-S3-02-partiel_atl-cli-GRP04_20261221_anouar.txt). Les captures correspondantes sont liées dans evidence/INDEX.md. Le relevé indique 21 services actifs et 49 unités service activées au démarrage ; ces deux nombres ne décrivent pas le même état.
 
+Relevé après redémarrage du 21 décembre à 15:15:13 UTC : [export courant](../../evidence/P2/P2-S1-02-postboot-verifications_atl-cli-GRP04_20261221_anouar.txt). Il montre 19 services running et 46 unités service enabled ; les états oneshot et timers ne se déduisent pas du seul nombre running. Audit et nftables ont des captures postboot séparées. Les décisions encore en attente ci-dessous restent ouvertes ; cette collecte ne les clôture pas.
+
 | Service | Utile ? | Décision | Justification / état |
 |---|---|---|---|
 | ssh | oui | garder | Administration par clé, test de connexion réussi dans les sorties transmises. Écoute TCP 22 IPv4/IPv6 ; accès temporaire depuis l’hôte Fedora filtré par nftables. Restriction finale à atl-admin en attente du VPN. |

@@ -1,0 +1,16 @@
+test_home (tests.p1.test_web.WebServiceTest.test_home) ... ok
+test_home_rejects_post (tests.p1.test_web.WebServiceTest.test_home_rejects_post) ... ok
+test_unknown_route (tests.p1.test_web.WebServiceTest.test_unknown_route) ... ok
+test_access (tests.p3.test_app.ApplicationTests.test_access) ... ok
+test_limits (tests.p3.test_app.ApplicationTests.test_limits) ... ok
+test_login_and_logout (tests.p3.test_app.ApplicationTests.test_login_and_logout) ... ok
+test_password_format (tests.p3.test_db_config.DatabaseConfigTest.test_password_format) ... ok
+test_web_access (tests.p3.test_db_config.DatabaseConfigTest.test_web_access) ... ok
+test_display_modes (tests.p3.test_masking.MaskingTests.test_display_modes) ... ok
+test_file (tests.p3.test_credentials.CredentialTests.test_file) ... ok
+test_legacy (tests.p3.test_credentials.CredentialTests.test_legacy) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.530s
+
+OK

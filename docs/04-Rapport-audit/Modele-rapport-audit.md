@@ -18,7 +18,7 @@ tags: [zals, rapport, audit, modele]
 | Partie | Socle | Challenges | Bonus | Indicateur principal avant → après |
 |---|---|---|---|---|
 | 1 Réseau et périmètre | ☐ complet | _/2 | _/1 | flux non maîtrisés : X → 0 ; règles IDS : 0 → 6 |
-| 2 Systèmes | ☐ | _/2 | _/1 | Lynis moyen : XX → YY |
+| 2 Systèmes | ☐ | _/2 | _/1 | Lynis (LO-08) : atl-siem 64 → 78 ✅ ; atl-admin 65 → 81 ✅ |
 | 3 Donnée | ☐ | _/2 | _/1 | données en clair au repos : oui → non |
 | 4 Virtualisation | ☐ | _/1 | _/1 | — |
 | 5 Identité | ☐ | _/3 | _/1 | PingCastle : XX → YY |
@@ -50,9 +50,9 @@ Infrastructure sans segmentation ni chiffrement entre sites (situation de dépar
 |---|---|---|---|
 | P1-S1 PKI 2 niveaux | racine hors ligne, émettrice, certificats web/vpn | `P1-S1-01` à `-05` | ✅ |
 | P1-S2 HTTPS seul | nginx TLS 1.2+, 301, NAT 443→8443 | `P1-S2-01` à `-04` | |
-| P1-S3 WireGuard | 3 instances, 4 peers, Wireshark | `P1-S3-01` à `-04` | |
+| P1-S3 WireGuard | 4 instances, 4 peers, pings inter-postes ; Wireshark à compléter | `P1-S3-01` à `-03` (capture Wireshark `P1-S3-04` manquante) | Partiel |
 | P1-S4 Suricata | 6 règles, 6 alertes | `P1-S4-01` à `-07` | |
-| P1-S5 Matrice | OPNsense + nftables + Windows, tests | `P1-S5-01` à `-04` | |
+| P1-S5 Matrice | OPNsense + nftables + Windows, tests ; alias OPNsense et refus F22 journalisés vers `10.100.0.66` ; règles par interface, export et `flows.sh` à compléter | `P1-S5-01`, `-03` (règles par interface et sortie `flows.sh` manquantes) ; `P1-S5-02` partiel (siem, admin) | Partiel |
 | P1-C1 SIEM | Wazuh, corrélation 100200 | `P1-C1-01` à `-03` | |
 | P1-C2 Zero Trust | 3 politiques | dossier §27 | |
 | P1-B1 | OCSP stapling, rotation WG | `P1-B1-*` | |
@@ -75,16 +75,29 @@ Infrastructure sans segmentation ni chiffrement entre sites (situation de dépar
 |---|---|---|---|---|
 | atl-web | | | | `P2-S1-01/02` |
 | atl-db | | | | |
-| atl-siem | | | | |
-| atl-admin | | | | |
+| atl-siem-GRP04 | 64 | **78** | Mesures CIS / Zero Trust (SSH, sudo, auditd, fail2ban, noyau, DNS) | `P2-lynis-avant/après-atl-siem-GRP04_louki.png` ; [synthèse LO-08](../02-Playbook/Preuves-LO-08-durcissement.md) |
+| atl-admin-GRP04 | 65 | **81** | Mesures CIS / Zero Trust + AIDE | `P2-lynis-avant/après-atl-admin-GRP04_louki.png` ; [synthèse LO-08](../02-Playbook/Preuves-LO-08-durcissement.md) |
 | atl-cli | | | | |
 | atl-rca | | | | |
 | atl-ica | | | | |
+
+Les rapports texte correspondants sont importés dans `systems/lynis/avant/` et `systems/lynis/apres/` (`atl-siem-GRP04_20261227.txt`, `atl-admin-GRP04_20261227.txt`). Les scores des autres VM restent à renseigner par leurs responsables.
+
+#### 3.1.1 Suivi LO-08 — seuil Lynis ≥ 75
+
+| VM critique | Score après | Seuil ≥ 75 | Statut |
+|---|---|---|---|
+| `atl-siem-GRP04` | 78 | ✅ | Validé |
+| `atl-admin-GRP04` | 81 | ✅ | Validé (ré-audit après AIDE) |
+
+**Statut `LO-08` : validé** pour les deux VM critiques : `atl-siem-GRP04` (64 → 78) et `atl-admin-GRP04` (65 → 81), captures et rapports texte à l'appui. Détail des remédiations et incidents (saturation disque, conflit Netplan) : [Preuves LO-08 — durcissement](../02-Playbook/Preuves-LO-08-durcissement.md) et [Registre des écarts — incidents](../99-Annexes/Registre-ecarts.md#3-incidents-techniques-et-résolutions).
 
 ### 3.2 Remédiations (extrait par VM, détail en annexe)
 ### 3.3 SSH, services, sudo
 ### 3.4 AppArmor (P2-C1), CIS (P2-C2), TOTP et Windows (P2-B1)
 ### 3.5 Durcissement d'OPNsense (checklist, écart E-13)
+
+Checklist du 27/12/2026 renseignée par Abdel-hamid Mahamat Louki pour `atl-vpn-GRP04` (`10.100.0.2`, OPNsense 26.7.11p3 ; relecteur Anouar Mohamed, relecture en attente) : [Preuves LO-09 — OPNsense](../02-Playbook/Preuves-LO-09-OPNsense.md). 4 contrôles confirmés par capture (SSH durci, firmware/services, Syslog vers `atl-siem-GRP04`, export XML) ; réserves sur la désactivation de `root`, les détails du certificat serveur et les règles `WG_EXT` `F22` + journalisation. **Statut `LO-09` : en attente de validation.**
 
 ## 4. Partie 3 — Sécurité de la donnée
 ### 4.1 LUKS (état initial : données en clair) → `P3-S1-*`

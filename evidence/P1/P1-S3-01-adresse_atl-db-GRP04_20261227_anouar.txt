@@ -1,0 +1,14 @@
+Created symlink /etc/systemd/system/multi-user.target.wants/wg-quick@wg0.service → /usr/lib/systemd/system/wg-quick@.service.
+atl-db-GRP04
+wg0              UNKNOWN        10.100.0.67/27 
+AsZ3dRLI/EtMCGlaYrGIi4m25lMFCHKD/AcbwXKJcDY=
+Latest handshake epoch: 0
+/etc/sudoers: parsed OK
+/etc/sudoers.d/10-zals: parsed OK
+/etc/sudoers.d/90-cloud-init-users: parsed OK
+/etc/sudoers.d/README: parsed OK
+permitrootlogin no
+passwordauthentication no
+banner /etc/issue.net
+allowgroups zals-admins
+authenticationmethods publickey

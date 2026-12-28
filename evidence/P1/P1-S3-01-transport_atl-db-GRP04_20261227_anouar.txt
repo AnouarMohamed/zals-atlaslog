@@ -1,0 +1,28 @@
+atl-db-GRP04
+2026-12-27T16:16:22Z
+Tailscale IPv4: 100.71.74.50
+{
+  "HostName": "atl-vpn-GRP04",
+  "Online": true
+}
+{
+  "CorpDNS": false,
+  "RouteAll": false,
+  "ExitNodeID": "",
+  "AdvertiseRoutes": null,
+  "RunSSH": false
+}
+pong from atl-vpn-grp04 (100.82.28.102) via [transport detail omitted] in 10ms
+100.82.28.102 dev tailscale0 table 52 src 100.71.74.50 uid 0 
+    cache 
+10.100.0.66 dev wg0 src 10.100.0.67 uid 0 
+    cache 
+Active endpoint: 100.82.28.102:51822
+PING 10.100.0.65 (10.100.0.65) from 10.100.0.67 wg0: 56(84) bytes of data.
+
+--- 10.100.0.65 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1045ms
+
+Latest WireGuard handshake epoch: 0
+Received bytes: 0 Sent bytes: 55500
+check_exit=1

@@ -1,0 +1,17 @@
+atl-cli-GRP04
+2026-12-27T15:56:42Z
+10.100.0.161    www.grp04.atlaslog.local
+10.100.0.161 dev wg-ext-test src 10.100.0.162 uid 0 
+    cache 
+/usr/local/share/ca-certificates/atlaslog-root-GRP04.crt: OK
++ curl --noproxy '*' -sS --connect-timeout 4 --max-time 7 -o /dev/null -w 'HTTP status=%{http_code} redirect=%{redirect_url}\n' http://www.grp04.atlaslog.local/
+curl: (7) Failed to connect to www.grp04.atlaslog.local port 80 after 192 ms: Couldn't connect to server
+HTTP status=000 redirect=
++ http_rc=7
++ curl --noproxy '*' -sS --connect-timeout 4 --max-time 7 -o /dev/null -w 'HTTPS status=%{http_code} verify=%{ssl_verify_result}\n' https://www.grp04.atlaslog.local/
+curl: (28) Failed to connect to www.grp04.atlaslog.local port 443 after 4002 ms: Timeout was reached
+HTTPS status=000 verify=0
++ https_rc=28
++ set +x
+curl exit codes: HTTP=7 HTTPS=28
+check_exit=1

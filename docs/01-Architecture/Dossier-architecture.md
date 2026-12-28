@@ -115,7 +115,7 @@ flowchart TB
 | atl-rca, atl-ica | **aucune** | — | Transfert de fichiers par clé USB connectée à la VM |
 
 > [!warning] Verrouillage de la carte NAT
-> La carte NAT est une porte directe vers Internet. Sur chaque VM concernée, le pare-feu local n'autorise en sortie sur cette carte **que** : DHCP vers VMware, DNS vers la passerelle VMware (pour résoudre `{{DDNS_HUB}}`), et l'UDP vers le hub. Tout le reste passe par `wg0` donc par OPNsense. Sans cette règle, une VM compromise pourrait sortir sans être vue.
+> La carte NAT est une porte directe vers Internet. Sur chaque VM concernée, le pare-feu local n'autorise en sortie sur cette carte **que** : DHCP vers VMware, DNS vers la passerelle VMware (pour résoudre `zals-grp04.ddns.net`), et l'UDP vers le hub. Tout le reste passe par `wg0` donc par OPNsense. Sans cette règle, une VM compromise pourrait sortir sans être vue.
 
 ### 6.2 Réglages VMware communs
 
@@ -233,7 +233,7 @@ Voir [Valeurs-de-reference — §3. Inventaire des VM](Valeurs-de-reference.md) 
 
 | Paramètre | Valeur | Raison |
 |---|---|---|
-| Endpoint | `{{DDNS_HUB}}:<port>` | L'IP publique de la box peut changer : nom DDNS |
+| Endpoint | `zals-grp04.ddns.net:<port>` | L'IP publique de la box peut changer : nom DDNS |
 | Ports | 51821 (prod), 51822 (dmz), 51823 (ext), 51824 (app) | Une instance par zone |
 | `AllowedIPs` côté OPNsense | `/32` de la VM | Une clé = une adresse (anti-usurpation) |
 | `AllowedIPs` côté VM | `0.0.0.0/0` | Tout le trafic, y compris Internet, passe par OPNsense |

@@ -1,0 +1,108 @@
+AtlasLog GRP04. Access to this private system is restricted to authorized users.
+By continuing you consent to monitoring and audit logging. Unauthorized access is prohibited under the project security policy.
+Host: atl-db-GRP04
+2026-12-27T15:54:25Z
+/home/anouar/atl-db.cert.pem: OK
+Updating certificates in /etc/ssl/certs...
+rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+1 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+Signed leaf matches the existing service private key
+Key metadata: 600 postgres:postgres /etc/postgresql/16/main/server.key
++ pg=/etc/postgresql/16/main
++ install -d -m 0700 /root/atlaslog-pg-tls
++ [[ -f /etc/postgresql/16/main/conf.d/90-atlaslog-bootstrap.conf ]]
++ mv /etc/postgresql/16/main/conf.d/90-atlaslog-bootstrap.conf /root/atlaslog-pg-tls/
++ trap 'rc=$?; if (( rc != 0 )); then rollback; fi; rm -f "$tmp"; exit "$rc"' EXIT
++ install -m 0644 /etc/postgresql/16/main/99-zals.conf.pending /etc/postgresql/16/main/conf.d/99-zals.conf
++ postgres=(runuser -u postgres -- /usr/lib/postgresql/16/bin/postgres -D /var/lib/postgresql/16/main -c "config_file=$pg/postgresql.conf")
+++ runuser -u postgres -- /usr/lib/postgresql/16/bin/postgres -D /var/lib/postgresql/16/main -c config_file=/etc/postgresql/16/main/postgresql.conf -C ssl
++ test on = on
+++ runuser -u postgres -- /usr/lib/postgresql/16/bin/postgres -D /var/lib/postgresql/16/main -c config_file=/etc/postgresql/16/main/postgresql.conf -C listen_addresses
++ test 10.100.0.67 = 10.100.0.67
+++ runuser -u postgres -- /usr/lib/postgresql/16/bin/postgres -D /var/lib/postgresql/16/main -c config_file=/etc/postgresql/16/main/postgresql.conf -C ssl_cert_file
++ test /etc/postgresql/16/main/server.crt = /etc/postgresql/16/main/server.crt
++ runuser -u postgres -- test -r /etc/postgresql/16/main/server.key
+++ runuser -u postgres -- psql -XAt -v ON_ERROR_STOP=1 -d postgres -c 'SELECT (SELECT count(*) FROM pg_file_settings WHERE error IS NOT NULL) || '\''|'\'' || (SELECT count(*) FROM pg_hba_file_rules WHERE error IS NOT NULL)'
++ checks='1|1'
+PostgreSQL file/HBA parse errors: 1|1
++ printf 'PostgreSQL file/HBA parse errors: %s\n' '1|1'
++ test '1|1' = '0|0'
++ rc=1
++ ((  rc != 0  ))
++ rollback
++ [[ -f /root/atlaslog-pg-tls/90-atlaslog-bootstrap.conf ]]
++ mv /root/atlaslog-pg-tls/90-atlaslog-bootstrap.conf /etc/postgresql/16/main/conf.d/
++ rm -f /etc/postgresql/16/main/conf.d/99-zals.conf
++ systemctl restart postgresql@16-main
++ rm -f /tmp/user/0/tmp.YsMg5OsFoL
++ exit 1
+
+Activation finale après préflight SSL sur socket local
+AtlasLog GRP04. Access to this private system is restricted to authorized users.
+By continuing you consent to monitoring and audit logging. Unauthorized access is prohibited under the project security policy.
++ hostname
+atl-db-GRP04
++ date -u +%FT%TZ
+2026-12-27T15:55:46Z
++ pg=/etc/postgresql/16/main
++ unit=postgresql@16-main
++ backup=/root/atlaslog-pg-tls/90-atlaslog-bootstrap.conf
++ mountpoint -q /var/lib/postgresql
++ test -f /etc/postgresql/16/main/conf.d/90-atlaslog-bootstrap.conf
++ mv /etc/postgresql/16/main/conf.d/90-atlaslog-bootstrap.conf /root/atlaslog-pg-tls/90-atlaslog-bootstrap.conf
++ trap rollback EXIT
++ sed 's/^listen_addresses.*/listen_addresses = '\'''\''/' /etc/postgresql/16/main/99-zals.conf.pending
++ chmod 0644 /etc/postgresql/16/main/conf.d/99-zals.conf
++ postgres=(runuser -u postgres -- /usr/lib/postgresql/16/bin/postgres -D /var/lib/postgresql/16/main -c "config_file=$pg/postgresql.conf")
+++ runuser -u postgres -- /usr/lib/postgresql/16/bin/postgres -D /var/lib/postgresql/16/main -c config_file=/etc/postgresql/16/main/postgresql.conf -C ssl
++ test on = on
+++ runuser -u postgres -- /usr/lib/postgresql/16/bin/postgres -D /var/lib/postgresql/16/main -c config_file=/etc/postgresql/16/main/postgresql.conf -C listen_addresses
++ test '' = ''
+++ sql -c 'SELECT count(*) FROM pg_file_settings WHERE error IS NOT NULL'
+++ runuser -u postgres -- psql -XAt -v ON_ERROR_STOP=1 -d postgres -c 'SELECT count(*) FROM pg_file_settings WHERE error IS NOT NULL'
++ test 0 = 0
+++ sql -c 'SELECT count(*) FROM pg_hba_file_rules WHERE error IS NOT NULL AND NOT (type='\''hostssl'\'' AND error='\''hostssl record cannot match because SSL is disabled'\'')'
+++ runuser -u postgres -- psql -XAt -v ON_ERROR_STOP=1 -d postgres -c 'SELECT count(*) FROM pg_hba_file_rules WHERE error IS NOT NULL AND NOT (type='\''hostssl'\'' AND error='\''hostssl record cannot match because SSL is disabled'\'')'
++ test 0 = 0
++ systemctl reload postgresql@16-main
++ for i in {1..10}
+++ sql -c 'SHOW ssl'
+++ runuser -u postgres -- psql -XAt -v ON_ERROR_STOP=1 -d postgres -c 'SHOW ssl'
++ [[ on == on ]]
++ break
+++ sql -c 'SHOW ssl'
+++ runuser -u postgres -- psql -XAt -v ON_ERROR_STOP=1 -d postgres -c 'SHOW ssl'
++ test on = on
+++ sql -c 'SELECT count(*) FROM pg_hba_file_rules WHERE error IS NOT NULL'
+++ runuser -u postgres -- psql -XAt -v ON_ERROR_STOP=1 -d postgres -c 'SELECT count(*) FROM pg_hba_file_rules WHERE error IS NOT NULL'
++ test 0 = 0
++ install -m 0644 /etc/postgresql/16/main/99-zals.conf.pending /etc/postgresql/16/main/conf.d/99-zals.conf
+++ runuser -u postgres -- /usr/lib/postgresql/16/bin/postgres -D /var/lib/postgresql/16/main -c config_file=/etc/postgresql/16/main/postgresql.conf -C listen_addresses
++ test 10.100.0.67 = 10.100.0.67
+++ runuser -u postgres -- /usr/lib/postgresql/16/bin/postgres -D /var/lib/postgresql/16/main -c config_file=/etc/postgresql/16/main/postgresql.conf -C ssl
++ test on = on
+++ sql -c 'SELECT count(*) FROM pg_file_settings WHERE error IS NOT NULL AND NOT (name='\''listen_addresses'\'' AND error='\''setting could not be applied'\'')'
+++ runuser -u postgres -- psql -XAt -v ON_ERROR_STOP=1 -d postgres -c 'SELECT count(*) FROM pg_file_settings WHERE error IS NOT NULL AND NOT (name='\''listen_addresses'\'' AND error='\''setting could not be applied'\'')'
++ test 0 = 0
++ systemctl restart postgresql@16-main
+++ sql -c 'SHOW listen_addresses'
+++ runuser -u postgres -- psql -XAt -v ON_ERROR_STOP=1 -d postgres -c 'SHOW listen_addresses'
++ test 10.100.0.67 = 10.100.0.67
+++ sql -c 'SHOW ssl'
+++ runuser -u postgres -- psql -XAt -v ON_ERROR_STOP=1 -d postgres -c 'SHOW ssl'
++ test on = on
+++ sql -c 'SELECT count(*) FROM pg_file_settings WHERE error IS NOT NULL'
+++ runuser -u postgres -- psql -XAt -v ON_ERROR_STOP=1 -d postgres -c 'SELECT count(*) FROM pg_file_settings WHERE error IS NOT NULL'
++ test 0 = 0
+++ sql -c 'SELECT count(*) FROM pg_hba_file_rules WHERE error IS NOT NULL'
+++ runuser -u postgres -- psql -XAt -v ON_ERROR_STOP=1 -d postgres -c 'SELECT count(*) FROM pg_hba_file_rules WHERE error IS NOT NULL'
++ test 0 = 0
++ ss -lnt 'sport = :5432'
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      200      10.100.0.67:5432      0.0.0.0:*          
++ rollback
++ rc=0
++ ((  rc != 0  ))
++ exit 0

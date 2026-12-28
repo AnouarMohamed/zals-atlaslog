@@ -593,7 +593,7 @@
 
 ## 2026-12-21 — Louki — Connectivité LAN admin et SIEM, preuve partielle LO-01c
 
-- Deux captures originales conservées séparément : [atl-admin-GRP04](../evidence/P0/P0-07-02_atl-admin-GRP04_20261221_louki.png) depuis la PR #10 et [atl-siem-GRP04](../evidence/P0/P0-07-02_atl-siem-GRP04_20261221_louki.png) depuis la PR #12.
+- Deux captures originales : atl-admin-GRP04 depuis la PR #10, remplacée ensuite par le [relevé du 27 décembre](../evidence/P0/P0-07-02_atl-admin-GRP04_20261227_louki.png), et [atl-siem-GRP04](../evidence/P0/P0-07-02_atl-siem-admin-GRP04_20261221_louki.png) depuis la PR #12.
 - Chaque capture montre hostnamectl --static, ip -br a et quatre réponses au ping vers 10.100.0.2 sans perte. Adresses invitées ens33 : admin 10.100.0.4/27, SIEM 10.100.0.3/27.
 - Les deux images portaient initialement le même nom de fichier sur des branches différentes. Elles ont été renommées sans modification de leur contenu pour éviter un remplacement lors de l’intégration.
 - Les captures prouvent la connectivité invitée observée. Elles ne montrent pas le raccordement VMnet2 dans l’hyperviseur ni la totalité de l’installation ; ces preuves restent à fournir avant clôture de LO-01c. Voir [la relecture](02-Playbook/Preuves-LO-01c-connectivite.md).

@@ -66,5 +66,5 @@ tags: [zals, atlaslog, index]
 
 > [!note] Légende utilisée partout
 > - ⚠ **À VÉRIFIER** : valeur ou chemin d'interface qui dépend de la version installée. Vérifiez sur votre écran avant d'appliquer et corrigez la page si besoin (commit `docs:`).
-> - `GRP04` : identifiant fourni par l'enseignant (ex. `GRP03`). `04` : son numéro seul (ex. `03`). `grp04` : en minuscules (ex. `grp03`).
+> - `GRP04` : identifiant officiel du groupe. `04` : son numéro seul. `grp04` : en minuscules, pour le DNS et le cloud.
 > - `<VAULT:nom>` : secret rangé dans le coffre KeePassXC, **jamais** écrit dans le dépôt.

@@ -15,7 +15,7 @@
 > [!warning] Écart entre le nom des captures et leur contenu
 > - `P1-S5-01_opnsense-alias-regles-matrice_20261227_louki.png` montre uniquement la page **`Pare-feu: Alias`** (onglet `Alias`) : ni les règles par interface, ni l'export.
 > - `P1-S5-03_flows-sh-pass-et-refus-journalises_20261227_louki.png` montre uniquement la page OPNsense **`Pare-feu: Fichiers journaux: Vue en direct`** filtrée sur la destination `10.100.0.66` : aucune sortie de `flows.sh`, aucune ligne normalisée `[Fxx] … => PASS`, aucun décompte « 100 % PASS ».
-> - Le script `tests/p1/flows.sh` et le fichier `tests/p1/resultats-20261227.md` n'existent pas dans le dépôt (`tests/p1/` ne contient que `.gitkeep`).
+> - Le script `tests/p1/flows.sh` et le fichier `tests/p1/resultats-20261227.md` n'existent pas dans le dépôt.
 
 ## 1. Alias OPNsense — `P1-S5-01`
 

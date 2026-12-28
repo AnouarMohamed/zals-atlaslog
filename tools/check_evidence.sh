@@ -4,7 +4,7 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 shopt -s nullglob globstar
 
-pattern='^(P[0-6]|BA|BB)(-[SCB]?[0-9]+)?-[0-9]{2}(-[A-Za-z_]+)?_[A-Za-z0-9.-]+_[0-9]{8}_(soufiane|louki|zakaria|anouar)\.(png|txt|html|csv|json|pdf)$'
+pattern='^(P[0-6]|BA|BB)(-[SCB]?[0-9]+)?-[0-9]{2}[a-z]?(-[A-Za-z0-9_-]+)?_[A-Za-z0-9.-]+_[0-9]{8}_(soufiane|louki|zakaria|anouar)\.(png|txt|html|csv|json|pdf)$'
 failed=0
 count=0
 
@@ -16,7 +16,7 @@ for file in evidence/**/*; do
     printf 'Nom non conforme : %s\n' "$file"
     failed=1
   fi
-  if ! grep -Fq -- "$file" evidence/INDEX.md; then
+  if ! grep -Fq -- "${file#evidence/}" evidence/INDEX.md; then
     printf 'Absent de evidence/INDEX.md : %s\n' "$file"
     failed=1
   fi

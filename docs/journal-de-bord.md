@@ -68,6 +68,20 @@
 - Preuves importées : les quatre rapports texte sont dans `systems/lynis/avant/` et `systems/lynis/apres/` (`atl-siem-GRP04_20261227.txt` et `atl-admin-GRP04_20261227.txt`), et la capture après d'`atl-admin-GRP04` est ajoutée dans `evidence/P2/` avec mise à jour d'`evidence/INDEX.md`.
 - Documentation mise à jour : [Preuves LO-08 — durcissement](02-Playbook/Preuves-LO-08-durcissement.md), suivi dans [P2 — Systèmes d'exploitation](02-Playbook/P2-Systemes-socle.md), [Modèle de rapport d'audit](04-Rapport-audit/Modele-rapport-audit.md) et [Registre des écarts](99-Annexes/Registre-ecarts.md). Les captures Lynis conservent leur nom actuel, hors convention stricte `P2-S1-0x_<vm>_<AAAAMMJJ>_<prenom>.png`.
 
+### 2026-12-27 — DC GRP04 : vérification avant promotion, tunnel wg-prod recréé
+
+- `01a-verification-avant-promotion.ps1` exécuté sur `ATL-DC-GRP04` : nom d'hôte et fuseau `Morocco Standard Time` conformes, rôles `AD-Domain-Services`, `DNS` et `RSAT-AD-PowerShell` installés, `Members` renseignés dans `00-config.ps1`, scripts `02` à `09` présents dans `C:\ZALS\identity\ad`. Forêt AD toujours pas créée.
+- 2 contrôles bloquants relevés par le script : aucun service `WireGuardTunnel*` sur le DC (`wg.exe show all` vide, seul `WireGuardManager` est présent) et DNS OPNsense `10.100.0.33:53` injoignable.
+- Tunnel `wg-prod` supprimé puis recréé le 2026-12-27 avec une nouvelle paire de clés générée sur le DC (clé privée jamais versionnée) : adresse `10.100.0.34/27`, clé publique serveur inchangée, endpoint `zals-grp04.ddns.net:51821`, `AllowedIPs = 0.0.0.0/0`, keepalive 25, sans DNS forcé sur l'interface. Nouvelle clé publique du DC consignée dans `inventory/wireguard-public-keys.md` et transmise à Louki pour remplacer l'ancienne dans le peer `atl-dc-GRP04` de l'instance `wg-prod` d'OPNsense (`AllowedIPs 10.100.0.34/32`) ; handshake et redirection UDP 51821 restent à vérifier après cette mise à jour.
+- Promotion toujours bloquée dans l'attente du tunnel `wg-prod` fonctionnel. Snapshot avant promotion à prendre, mot de passe DSRM au coffre KeePassXC et plan P5 à confirmer. Aucune tâche clôturée par cette entrée.
+
+### 2026-12-21 — DC GRP04 préparé, promotion AD en attente du tunnel wg-prod
+
+- `atl-dc-GRP04` sous Windows Server 2025 : nom d'hôte et fuseau `Morocco Standard Time` conformes, rôles `AD-Domain-Services`, `DNS` et `RSAT-AD-PowerShell` installés, forêt AD pas encore créée.
+- Tunnel `wg-prod` configuré côté DC : endpoint `zals-grp04.ddns.net:51821`, clé publique serveur `W/9meobiq/99sC2Ux/6/CjtxyyOzNIZREbhTD7zYcmI=`, adresse `10.100.0.34/27`, `AllowedIPs = 0.0.0.0/0`, keepalive 25. Service `WireGuardTunnel$wg-prod` démarré.
+- Aucun handshake : `0 B reçu` côté DC ; sur l'OPNsense le peer `atl-dc-GRP04` est sans endpoint avec `Reçu = 0`, et le peer `atl-cli-GRP04` est également à `Reçu = 0`. La clé publique enregistrée côté OPNsense diffère de celle du DC (`…K1UfS0…PDpI1…` au lieu de `…K1UFs0…PDpl1…`) ; la redirection UDP 51821 de la box reste à confirmer.
+- Promotion bloquée tant que `10.100.0.33:53` n'est pas joignable (contrôle DNS ; l'ICMP n'est pas autorisé sur WG_PROD). Snapshot avant promotion, mot de passe DSRM au coffre et plan P5 à confirmer. Aucune tâche clôturée par cette entrée.
+
 ### 2026-12-21 — matériel du poste capturé et inventaire antérieur intégré
 
 - Capture matérielle fournie par Anouar, morgoth sous Fedora 43, i7-8650U, huit CPU logiques, VT-x, RAM 31 Gio et 83 Gio libres sur /home. Image conservée sans modification, inventaire hôte actualisé.

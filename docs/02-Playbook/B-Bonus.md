@@ -137,7 +137,7 @@ Test depuis atl-admin : la connexion demande la phrase de la clé **puis** « Ve
 
 | Mesure | Mise en œuvre | Justification |
 |---|---|---|
-| Windows LAPS (intégré à Windows Server 2022 avec les mises à jour d'avril 2023) | `Update-LapsADSchema` ; GPO `Configuration ordinateur → Modèles d'administration → Système → LAPS` : sauvegarder le mot de passe DSRM dans AD ⚠ | mot de passe DSRM du DC géré et tourné |
+| Windows LAPS (intégré aux versions récentes de Windows Server) | `Update-LapsADSchema` ; GPO `Configuration ordinateur → Modèles d'administration → Système → LAPS` : sauvegarder le mot de passe DSRM dans AD ⚠ | mot de passe DSRM du DC géré et tourné |
 | UAC renforcé | GPO Options de sécurité : « Contrôle de compte d'utilisateur : comportement de l'invite d'élévation pour les administrateurs » = « Demander des informations d'identification sur le bureau sécurisé » | limite les élévations silencieuses |
 | Microsoft Defender actif + protection contre les falsifications | `Get-MpComputerStatus` | antivirus |
 | Spooler désactivé, SMBv1 désactivé | fait en P5 | surface réduite |

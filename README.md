@@ -11,6 +11,7 @@ AtlasLog est une entreprise fictive de logistique. Le groupe ZALS a conçu, dép
 | **Cadre** | Projet intégrateur, module *Sécurité des infrastructures et du cloud* |
 | **Formation** | Dernière année du cycle ingénieur, Sécurité et gestion des risques, Université Mundiapolis |
 | **Encadrement** | Pr. Saad Khoudali |
+| **Rapport final** | [Rapport du projet intégrateur (PDF, 164 pages)](docs/04-Rapport-projet-integrateur/Rapport-Projet-Integrateur_AtlasLog_GRP04-ZALS.pdf) |
 | **Cahier des charges** | [docs/cahier_de_charges_projet_integrateur.pdf](docs/cahier_de_charges_projet_integrateur.pdf) |
 
 **Sommaire** : [Architecture](#architecture) · [Résultats](#résultats) · [Contenu du dépôt](#contenu-du-dépôt) · [Documentation](#documentation) · [Preuves](#preuves) · [Limites connues](#limites-connues) · [Équipe](#équipe) · [Contribuer](#contribuer)
@@ -156,7 +157,7 @@ La zone APP (`10.100.0.128/27`) est réservée au bonus K3s, non déployé. Le p
 
 ```text
 zals-atlaslog/
-├── docs/             Architecture, playbook, journal de bord, décisions, rapports
+├── docs/             Architecture, playbook, journal de bord, décisions, rapport final
 ├── evidence/         Captures et relevés, classés par partie (P0 à P6), avec un index
 ├── inventory/        Postes, machines virtuelles, clés publiques WireGuard
 ├── pki/              Configurations OpenSSL, certificats publics, listes de révocation
@@ -173,6 +174,7 @@ zals-atlaslog/
 
 | Pour… | Lire |
 |---|---|
+| Lire le projet de bout en bout | [Rapport final](docs/04-Rapport-projet-integrateur/Rapport-Projet-Integrateur_AtlasLog_GRP04-ZALS.pdf) |
 | Avoir une vue d'ensemble | [Index du projet](docs/00-INDEX.md) |
 | Comprendre les choix techniques | [Dossier d'architecture](docs/01-Architecture/Dossier-architecture.md) · [Décisions](docs/decisions) |
 | Reproduire une étape | Playbook : [P0 Préparation](docs/02-Playbook/P0-Preparation.md) · [P1 Réseau](docs/02-Playbook/P1-Reseau-socle.md) · [P2 Systèmes](docs/02-Playbook/P2-Systemes-socle.md) · [P3 Données](docs/02-Playbook/P3-Donnees-socle.md) · [P4 Virtualisation](docs/02-Playbook/P4-Virtualisation-socle.md) · [P5 Identité](docs/02-Playbook/P5-Identite-socle.md) · [P6 Cloud](docs/02-Playbook/P6-Cloud-socle.md) |

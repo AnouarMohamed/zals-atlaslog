@@ -44,7 +44,8 @@ tags: [zals, atlaslog, index]
 - [Taches-par-membre](03-Equipe-et-depot/Taches-par-membre.md) — backlog complet (responsable, relecteur, dépendances, critère, preuve)
 - [Depot-GitHub](03-Equipe-et-depot/Depot-GitHub.md) — arborescence, branches, commits, PR, revue croisée, secrets, modèles
 
-### 4. Rapport d'audit
+### 4. Rapport
+- [Rapport final du projet intégrateur](04-Rapport-projet-integrateur/Rapport-Projet-Integrateur_AtlasLog_GRP04-ZALS.pdf) — livrable complet du groupe (PDF)
 - [Modele-rapport-audit](04-Rapport-audit/Modele-rapport-audit.md) — structure du livrable 2 du CdC, prête à remplir
 
 ### Annexes

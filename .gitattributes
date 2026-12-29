@@ -1,2 +1,3 @@
 # Rapports PingCastle : sorties d’outil, exclues des statistiques de langages de GitHub.
-identity/pingcastle/**/*.html linguist-generated=true -linguist-detectable
+identity/pingcastle/avant/*.html linguist-generated=true linguist-detectable=false
+identity/pingcastle/apres/*.html linguist-generated=true linguist-detectable=false

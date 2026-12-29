@@ -46,7 +46,7 @@ tags: [zals, atlaslog, index]
 
 ### 4. Rapport
 - [Rapport final du projet intégrateur](04-Rapport-projet-integrateur/Rapport-Projet-Integrateur_AtlasLog_GRP04-ZALS.pdf) — livrable complet du groupe (PDF)
-- [Modele-rapport-audit](04-Rapport-audit/Modele-rapport-audit.md) — structure du livrable 2 du CdC, prête à remplir
+- [Modele-rapport-audit](04-Rapport-audit/Modele-rapport-audit.md) — trame du livrable 2 du CdC, utilisée pour préparer le rapport final
 
 ### Annexes
 - [Registre-ecarts](99-Annexes/Registre-ecarts.md) — écarts au cahier des charges et questions à l'enseignant
